@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantasound.local/schemas/recording-manifest-v1.json",
+  "title": "QuantaSound recording manifest row",
+  "type": "object",
+  "required": ["recording_id", "group_id", "dataset", "source_id", "audio_uri", "sample_rate", "channels", "duration_s", "labels", "license", "split"],
+  "properties": {
+    "recording_id": {"type": "string", "minLength": 1},
+    "group_id": {"type": "string", "minLength": 1, "description": "Leakage boundary such as source recording, speaker, video, or recording session."},
+    "dataset": {"type": "string", "minLength": 1},
+    "dataset_version": {"type": ["string", "null"]},
+    "source_id": {"type": "string", "minLength": 1},
+    "audio_uri": {"type": "string", "minLength": 1},
+    "sha256": {"type": ["string", "null"], "pattern": "^[a-fA-F0-9]{64}$"},
+    "sample_rate": {"type": "integer", "minimum": 1},
+    "channels": {"type": "integer", "minimum": 1},
+    "duration_s": {"type": "number", "exclusiveMinimum": 0},
+    "labels": {"type": "array", "items": {"type": "string", "pattern": "^/m/"}, "uniqueItems": true},
+    "label_source": {"type": ["string", "null"]},
+    "license": {"type": "string", "minLength": 1},
+    "attribution": {"type": ["string", "null"]},
+    "split": {"enum": ["train", "validation", "test", "official_train", "official_validation", "official_test", "unassigned"]},
+    "synthetic": {"type": "boolean", "default": false},
+    "mixture_sources": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}
