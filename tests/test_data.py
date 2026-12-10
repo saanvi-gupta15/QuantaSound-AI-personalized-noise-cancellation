@@ -1,6 +1,11 @@
 import unittest
 
 import numpy as np
+import json
+import tempfile
+from pathlib import Path
+from scipy.io import wavfile
+from quantasound.dataset import ManifestAudioDataset, load_manifest
 
 from quantasound.data import assert_group_disjoint, mix_sources_at_snr, split_by_group
 
@@ -40,6 +45,21 @@ class DataFoundationTests(unittest.TestCase):
             mix_sources_at_snr([np.zeros(10), np.ones(10)], [0])
         with self.assertRaises(ValueError):
             mix_sources_at_snr([np.ones((2, 5)), np.ones((2, 5))], [0])
+
+    def test_weak_manifest_labels_only_mark_reviewed_classes_observed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            wavfile.write(root/"clip.wav",16000,np.ones(16000,dtype=np.float32)*0.1)
+            row={"recording_id":"r1","group_id":"g1","audio_uri":"clip.wav",
+                 "labels":["/m/a"],"observed_labels":["/m/a","/m/b"],
+                 "label_completeness":"weak","split":"train"}
+            manifest=root/"manifest.jsonl"
+            manifest.write_text(json.dumps(row)+"\n",encoding="utf-8")
+            records=load_manifest(manifest)
+            taxonomy=[{"class_id":"/m/a"},{"class_id":"/m/b"},{"class_id":"/m/c"}]
+            _,target,observed=ManifestAudioDataset(records,taxonomy,"train",root)[0]
+            self.assertEqual(target.tolist(),[1.0,0.0,0.0])
+            self.assertEqual(observed.tolist(),[1.0,1.0,0.0])
 
 
 if __name__ == "__main__":

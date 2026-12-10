@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from sklearn.metrics import f1_score, hamming_loss, precision_recall_fscore_support, average_precision_score
+from sklearn.metrics import f1_score, precision_recall_fscore_support, average_precision_score
 from torch import nn
 from torch.utils.data import DataLoader
 
@@ -22,28 +22,35 @@ def seed_everything(seed: int) -> None:
 
 
 def evaluate(model: nn.Module, loader: DataLoader, thresholds: torch.Tensor, device: torch.device) -> dict:
-    model.eval(); truths=[]; probabilities=[]
+    model.eval(); truths=[]; probabilities=[]; masks=[]
     with torch.no_grad():
-        for features, targets in loader:
+        for features, targets, observed in loader:
             logits=model(features.to(device))
             truths.append(targets.numpy())
             probabilities.append(torch.sigmoid(logits).cpu().numpy())
+            masks.append(observed.numpy().astype(bool))
     if not truths: raise ValueError("Evaluation split is empty")
-    y=np.concatenate(truths); p=np.concatenate(probabilities); pred=p >= thresholds.cpu().numpy()
-    per_precision,per_recall,per_f1,support=precision_recall_fscore_support(y,pred,average=None,zero_division=0)
-    ap=[]
+    y=np.concatenate(truths); p=np.concatenate(probabilities); mask=np.concatenate(masks)
+    pred=p >= thresholds.cpu().numpy(); per_class=[]; aps=[]; flat_y=[]; flat_pred=[]
     for j in range(y.shape[1]):
-        ap.append(float(average_precision_score(y[:,j],p[:,j])) if y[:,j].sum() else None)
-    valid=[value for value in ap if value is not None]
-    return {"micro_f1":float(f1_score(y,pred,average="micro",zero_division=0)),
-            "macro_f1":float(f1_score(y,pred,average="macro",zero_division=0)),
-            "hamming_loss":float(hamming_loss(y,pred)),
-            "exact_match":float(np.mean(np.all(y==pred,axis=1))),
-            "mean_average_precision":float(np.mean(valid)) if valid else None,
-            "per_class":[{"precision":float(per_precision[i]),"recall":float(per_recall[i]),
-                          "f1":float(per_f1[i]),"support":int(support[i]),"average_precision":ap[i]}
-                         for i in range(y.shape[1])],
-            "thresholds":thresholds.tolist()}
+        known=mask[:,j]
+        if not known.any():
+            per_class.append({"precision":None,"recall":None,"f1":None,"support":0,"average_precision":None})
+            aps.append(None); continue
+        precision,recall,f1,support=precision_recall_fscore_support(y[known,j],pred[known,j],average="binary",zero_division=0)
+        ap=float(average_precision_score(y[known,j],p[known,j])) if y[known,j].sum() else None
+        per_class.append({"precision":float(precision),"recall":float(recall),"f1":float(f1),"support":int(support),"average_precision":ap})
+        aps.append(ap); flat_y.extend(y[known,j].tolist()); flat_pred.extend(pred[known,j].tolist())
+    valid_ap=[value for value in aps if value is not None]
+    scored_f1=[row["f1"] for row in per_class if row["f1"] is not None]
+    all_known=mask.all(axis=1)
+    exact=float(np.mean(np.all(y[all_known]==pred[all_known],axis=1))) if all_known.any() else None
+    return {"micro_f1":float(f1_score(flat_y,flat_pred,zero_division=0)) if flat_y else None,
+            "macro_f1":float(np.mean(scored_f1)) if scored_f1 else None,
+            "hamming_loss":float(np.mean(np.asarray(flat_y)!=np.asarray(flat_pred))) if flat_y else None,
+            "exact_match_fully_observed_rows":exact,
+            "mean_average_precision":float(np.mean(valid_ap)) if valid_ap else None,
+            "per_class":per_class,"thresholds":thresholds.tolist()}
 
 
 def run(manifest: Path, taxonomy_path: Path, output_dir: Path, epochs: int = 20,
@@ -62,18 +69,22 @@ def run(manifest: Path, taxonomy_path: Path, output_dir: Path, epochs: int = 20,
     test_loader=DataLoader(test_set,batch_size=batch_size,shuffle=False,num_workers=0)
     device=torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model=QuantaSoundCNN(len(taxonomy)).to(device)
-    criterion=nn.BCEWithLogitsLoss(); optimizer=torch.optim.Adam(model.parameters(),lr=learning_rate)
+    optimizer=torch.optim.Adam(model.parameters(),lr=learning_rate)
     best=float("inf"); best_state=None; patience=5; stale=0; history=[]
     for epoch in range(epochs):
         model.train(); losses=[]
-        for features,targets in train_loader:
-            features,targets=features.to(device),targets.to(device)
-            optimizer.zero_grad(set_to_none=True); loss=criterion(model(features),targets)
+        for features,targets,observed in train_loader:
+            features,targets,observed=features.to(device),targets.to(device),observed.to(device)
+            optimizer.zero_grad(set_to_none=True)
+            elementwise=nn.functional.binary_cross_entropy_with_logits(model(features),targets,reduction="none")
+            loss=(elementwise*observed).sum()/observed.sum().clamp_min(1)
             loss.backward(); optimizer.step(); losses.append(float(loss.detach().cpu()))
         model.eval(); val_losses=[]
         with torch.no_grad():
-            for features,targets in val_loader:
-                val_losses.append(float(criterion(model(features.to(device)),targets.to(device)).cpu()))
+            for features,targets,observed in val_loader:
+                observed=observed.to(device)
+                elementwise=nn.functional.binary_cross_entropy_with_logits(model(features.to(device)),targets.to(device),reduction="none")
+                val_losses.append(float(((elementwise*observed).sum()/observed.sum().clamp_min(1)).cpu()))
         val_loss=float(np.mean(val_losses)); history.append({"epoch":epoch+1,"train_loss":float(np.mean(losses)),"validation_loss":val_loss})
         if val_loss < best:
             best=val_loss; best_state={k:v.detach().cpu().clone() for k,v in model.state_dict().items()}; stale=0
@@ -83,16 +94,17 @@ def run(manifest: Path, taxonomy_path: Path, output_dir: Path, epochs: int = 20,
     assert best_state is not None
     model.load_state_dict(best_state)
     # Thresholds are selected on validation predictions only.
-    model.eval(); ys=[]; ps=[]
+    model.eval(); ys=[]; ps=[]; masks=[]
     with torch.no_grad():
-        for features,targets in val_loader:
-            ys.append(targets.numpy()); ps.append(torch.sigmoid(model(features.to(device))).cpu().numpy())
-    y=np.concatenate(ys); p=np.concatenate(ps)
+        for features,targets,observed in val_loader:
+            ys.append(targets.numpy()); ps.append(torch.sigmoid(model(features.to(device))).cpu().numpy()); masks.append(observed.numpy().astype(bool))
+    y=np.concatenate(ys); p=np.concatenate(ps); mask=np.concatenate(masks)
     grid=np.arange(0.1,0.91,0.05)
     thresholds=[]
     for j in range(y.shape[1]):
-        if y[:,j].sum()==0: thresholds.append(0.5); continue
-        scores=[f1_score(y[:,j],p[:,j]>=threshold,zero_division=0) for threshold in grid]
+        known=mask[:,j]
+        if not known.any() or y[known,j].sum()==0: thresholds.append(0.5); continue
+        scores=[f1_score(y[known,j],p[known,j]>=threshold,zero_division=0) for threshold in grid]
         thresholds.append(float(grid[int(np.argmax(scores))]))
     threshold_tensor=torch.tensor(thresholds)
     validation_metrics=evaluate(model,val_loader,threshold_tensor,device)

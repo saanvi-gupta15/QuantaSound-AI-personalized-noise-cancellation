@@ -56,6 +56,6 @@ python -m src.quantasound.train --manifest data/manifests/recordings.jsonl --epo
 streamlit run app.py
 ```
 
-The custom CNN, STFT/log-Mel frontend, random initialization, training loop, and inference are implemented in this repository. There is no pretrained model loader or model download. The initial model creates 527 output logits to match the registry; classes with insufficient labels require masked/curated data before their metrics can support recognition claims. Missing weak labels must not be treated as reliable negatives. This initial trainer uses fully observed multilabel targets, so curate a fully labeled practical subset (or extend the loss to honor observed-label masks) before training on incomplete weak-label corpora.
+The custom CNN, STFT/log-Mel frontend, random initialization, training loop, and inference are implemented in this repository. There is no pretrained model loader or model download. The model creates 527 output logits to match the registry. Manifest rows must identify labels as `complete` or `weak`; weak rows list `observed_labels`. Training loss and evaluation metrics mask unobserved classes, and missing weak labels are never treated as negatives. Classes with no held-out support remain unvalidated.
 
 The app intentionally shows no predictions until a locally trained checkpoint exists. Checkpoints and raw datasets are excluded from Git; preserve the run report, training config, and source manifest with experiment artifacts.

@@ -3,7 +3,7 @@
   "$id": "https://quantasound.local/schemas/recording-manifest-v1.json",
   "title": "QuantaSound recording manifest row",
   "type": "object",
-  "required": ["recording_id", "group_id", "dataset", "source_id", "audio_uri", "sample_rate", "channels", "duration_s", "labels", "license", "split"],
+  "required": ["recording_id", "group_id", "dataset", "source_id", "audio_uri", "sample_rate", "channels", "duration_s", "labels", "label_completeness", "license", "split"],
   "properties": {
     "recording_id": {"type": "string", "minLength": 1},
     "group_id": {"type": "string", "minLength": 1, "description": "Leakage boundary such as source recording, speaker, video, or recording session."},
@@ -16,6 +16,8 @@
     "channels": {"type": "integer", "minimum": 1},
     "duration_s": {"type": "number", "exclusiveMinimum": 0},
     "labels": {"type": "array", "items": {"type": "string", "pattern": "^/m/"}, "uniqueItems": true},
+    "label_completeness": {"enum": ["complete", "weak"]},
+    "observed_labels": {"type": "array", "items": {"type": "string", "pattern": "^/m/"}, "uniqueItems": true, "description": "For weak rows, list classes reviewed as present or absent; positives must be included. Unlisted classes are unknown."},
     "label_source": {"type": ["string", "null"]},
     "license": {"type": "string", "minLength": 1},
     "attribution": {"type": ["string", "null"]},
