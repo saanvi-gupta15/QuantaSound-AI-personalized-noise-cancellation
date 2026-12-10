@@ -5,6 +5,7 @@ import torch
 
 from quantasound.features import log_mel_spectrogram, resample_mono
 from quantasound.model import QuantaSoundCNN
+from quantasound.baseline import summarize_log_mel
 
 
 class FromScratchModelTests(unittest.TestCase):
@@ -30,6 +31,11 @@ class FromScratchModelTests(unittest.TestCase):
         self.assertEqual(resampled.size,16000)
         self.assertEqual(tuple(features.shape),(1,128,251))
         self.assertTrue(torch.isfinite(features).all())
+
+    def test_random_forest_feature_summary_is_finite_and_fixed_width(self):
+        summary=summarize_log_mel(np.ones((1,128,251),dtype=np.float32))
+        self.assertEqual(summary.shape,(512,))
+        self.assertTrue(np.isfinite(summary).all())
 
 
 if __name__=="__main__": unittest.main()

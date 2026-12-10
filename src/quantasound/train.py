@@ -2,8 +2,10 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import random
+import time
 from pathlib import Path
 
 import numpy as np
@@ -22,10 +24,15 @@ def seed_everything(seed: int) -> None:
 
 
 def evaluate(model: nn.Module, loader: DataLoader, thresholds: torch.Tensor, device: torch.device) -> dict:
-    model.eval(); truths=[]; probabilities=[]; masks=[]
+    model.eval(); truths=[]; probabilities=[]; masks=[]; batch_latencies=[]; examples=0
     with torch.no_grad():
         for features, targets, observed in loader:
+            if device.type == "cuda": torch.cuda.synchronize(device)
+            started=time.perf_counter()
             logits=model(features.to(device))
+            if device.type == "cuda": torch.cuda.synchronize(device)
+            batch_latencies.append((time.perf_counter()-started)*1000/max(1,len(features)))
+            examples+=len(features)
             truths.append(targets.numpy())
             probabilities.append(torch.sigmoid(logits).cpu().numpy())
             masks.append(observed.numpy().astype(bool))
@@ -39,18 +46,28 @@ def evaluate(model: nn.Module, loader: DataLoader, thresholds: torch.Tensor, dev
             aps.append(None); continue
         precision,recall,f1,support=precision_recall_fscore_support(y[known,j],pred[known,j],average="binary",zero_division=0)
         ap=float(average_precision_score(y[known,j],p[known,j])) if y[known,j].sum() else None
-        per_class.append({"precision":float(precision),"recall":float(recall),"f1":float(f1),"support":int(support),"average_precision":ap})
+        tn=int(np.sum((y[known,j]==0)&(~pred[known,j])))
+        fp=int(np.sum((y[known,j]==0)&pred[known,j]))
+        fn=int(np.sum((y[known,j]==1)&(~pred[known,j])))
+        tp=int(np.sum((y[known,j]==1)&pred[known,j]))
+        per_class.append({"precision":float(precision),"recall":float(recall),"f1":float(f1),"support":int(y[known,j].sum()),"average_precision":ap,
+                          "confusion_matrix":{"tn":tn,"fp":fp,"fn":fn,"tp":tp}})
         aps.append(ap); flat_y.extend(y[known,j].tolist()); flat_pred.extend(pred[known,j].tolist())
     valid_ap=[value for value in aps if value is not None]
     scored_f1=[row["f1"] for row in per_class if row["f1"] is not None]
     all_known=mask.all(axis=1)
     exact=float(np.mean(np.all(y[all_known]==pred[all_known],axis=1))) if all_known.any() else None
-    return {"micro_f1":float(f1_score(flat_y,flat_pred,zero_division=0)) if flat_y else None,
+    result={"micro_f1":float(f1_score(flat_y,flat_pred,zero_division=0)) if flat_y else None,
             "macro_f1":float(np.mean(scored_f1)) if scored_f1 else None,
             "hamming_loss":float(np.mean(np.asarray(flat_y)!=np.asarray(flat_pred))) if flat_y else None,
             "exact_match_fully_observed_rows":exact,
             "mean_average_precision":float(np.mean(valid_ap)) if valid_ap else None,
             "per_class":per_class,"thresholds":thresholds.tolist()}
+    result["inference_latency_ms_per_clip_mean"]=float(np.mean(batch_latencies)) if batch_latencies else None
+    result["inference_latency_ms_per_clip_p95"]=float(np.percentile(batch_latencies,95)) if batch_latencies else None
+    result["evaluation_examples"]=examples
+    result["peak_cuda_memory_mb"]=(torch.cuda.max_memory_allocated(device)/(1024**2) if device.type=="cuda" else None)
+    return result
 
 
 def run(manifest: Path, taxonomy_path: Path, output_dir: Path, epochs: int = 20,
@@ -70,7 +87,7 @@ def run(manifest: Path, taxonomy_path: Path, output_dir: Path, epochs: int = 20,
     device=torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model=QuantaSoundCNN(len(taxonomy)).to(device)
     optimizer=torch.optim.Adam(model.parameters(),lr=learning_rate)
-    best=float("inf"); best_state=None; patience=5; stale=0; history=[]
+    best=float("inf"); best_state=None; best_optimizer_state=None; patience=5; stale=0; history=[]
     for epoch in range(epochs):
         model.train(); losses=[]
         for features,targets,observed in train_loader:
@@ -87,7 +104,8 @@ def run(manifest: Path, taxonomy_path: Path, output_dir: Path, epochs: int = 20,
                 val_losses.append(float(((elementwise*observed).sum()/observed.sum().clamp_min(1)).cpu()))
         val_loss=float(np.mean(val_losses)); history.append({"epoch":epoch+1,"train_loss":float(np.mean(losses)),"validation_loss":val_loss})
         if val_loss < best:
-            best=val_loss; best_state={k:v.detach().cpu().clone() for k,v in model.state_dict().items()}; stale=0
+            best=val_loss; best_state={k:v.detach().cpu().clone() for k,v in model.state_dict().items()}
+            best_optimizer_state=copy.deepcopy(optimizer.state_dict()); stale=0
         else:
             stale+=1
             if stale >= patience: break
@@ -110,7 +128,7 @@ def run(manifest: Path, taxonomy_path: Path, output_dir: Path, epochs: int = 20,
     validation_metrics=evaluate(model,val_loader,threshold_tensor,device)
     test_metrics=evaluate(model,test_loader,threshold_tensor,device)
     output_dir.mkdir(parents=True,exist_ok=True)
-    torch.save({"model_state_dict":best_state,"num_classes":len(taxonomy),
+    torch.save({"model_state_dict":best_state,"optimizer_state_dict":best_optimizer_state,"num_classes":len(taxonomy),
                 "class_ids":[r["class_id"] for r in taxonomy],
                 "display_names":[r["display_name"] for r in taxonomy],
                 "thresholds":thresholds,"feature_config":{"sample_rate":16000,"duration_s":4.0,
@@ -120,6 +138,15 @@ def run(manifest: Path, taxonomy_path: Path, output_dir: Path, epochs: int = 20,
             "validation_metrics":validation_metrics,"test_metrics":test_metrics,
             "device":str(device),"seed":seed,"pretrained_weights":False,"model":"QuantaSoundCNN"}
     (output_dir/"training_report.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
+    try:
+        import matplotlib.pyplot as plt
+        fig,axis=plt.subplots(figsize=(8,4))
+        axis.plot([row["epoch"] for row in history],[row["train_loss"] for row in history],label="Train")
+        axis.plot([row["epoch"] for row in history],[row["validation_loss"] for row in history],label="Validation")
+        axis.set(xlabel="Epoch",ylabel="Masked BCE loss",title="QuantaSound training history")
+        axis.grid(alpha=0.25); axis.legend(); fig.tight_layout(); fig.savefig(output_dir/"loss_curves.png",dpi=150); plt.close(fig)
+    except ImportError:
+        report["loss_curve_plot"]="not generated: install matplotlib"
     return report
 
 

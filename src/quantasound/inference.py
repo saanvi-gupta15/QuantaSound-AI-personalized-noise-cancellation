@@ -34,7 +34,7 @@ def predict_audio(audio: np.ndarray, sample_rate: int, model, checkpoint: dict,
     with torch.inference_mode():
         probabilities=torch.sigmoid(model(features.unsqueeze(0).to(device))).cpu().numpy()[0]
     thresholds=checkpoint["thresholds"]
-    predictions=[]
+    predictions=[]; uncertain=[]
     for index,(row,probability,threshold) in enumerate(zip(taxonomy,probabilities,thresholds)):
         if probability >= threshold and row["recognition_validated"] == "true":
             predictions.append({"class_id":row["class_id"],"display_name":row["display_name"],
@@ -42,7 +42,12 @@ def predict_audio(audio: np.ndarray, sample_rate: int, model, checkpoint: dict,
                                 "recognition_status":"validated",
                                 "separation_available":row["separation_available"]=="true",
                                 "cancellation_available":row["cancellation_available"]=="true"})
+        elif probability >= threshold or abs(float(probability)-float(threshold)) <= 0.08:
+            uncertain.append({"class_id":row["class_id"],"display_name":row["display_name"],
+                              "probability":float(probability),"threshold":float(threshold),
+                              "recognition_status":row["recognition_status"]})
     return {"schema_version":"1.0","sample_rate":16000,"taxonomy_version":"audioset-527",
             "model_version":"team-trained-cnn","predictions":predictions,
+            "uncertain_candidates":uncertain,"uncertain":bool(uncertain),
             "probabilities":{row["class_id"]:float(value) for row,value in zip(taxonomy,probabilities)},
             "inference_ms":(time.perf_counter()-started)*1000}

@@ -23,7 +23,9 @@
     "attribution": {"type": ["string", "null"]},
     "split": {"enum": ["train", "validation", "test", "official_train", "official_validation", "official_test", "unassigned"]},
     "synthetic": {"type": "boolean", "default": false},
-    "mixture_sources": {"type": "array", "items": {"type": "string"}}
+    "mixture_sources": {"type": "array", "items": {"type": "string"}},
+    "mixture_snr_db": {"type": "array", "items": {"type": "number"}},
+    "source_gains_rms": {"type": "array", "items": {"type": "number", "minimum": 0}}
   },
   "additionalProperties": false
 }
