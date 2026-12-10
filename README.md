@@ -44,3 +44,18 @@ Sound classification identifies labels in a mixture; it does not separate their 
 - **Ayantika:** audio/ML/DSP/personalization research and paper coordination.
 
 This Saanvi implementation is on `feature/audio-data-foundation`; teammates should use their own branches and integrate through reviewed handoffs.
+
+## Train the custom model
+
+Install dependencies into a Python 3.11+ environment, prepare the manifest described by `data/manifests/recordings.schema.json`, and place accessible WAV recordings at the manifest paths. Keep original recording/source groups in one split. The trainer requires non-empty train, validation, and test sets; it selects per-class thresholds on validation and reports final metrics on the held-out test split.
+
+```powershell
+python -m pip install -r requirements.txt
+python scripts/build_taxonomy.py
+python -m src.quantasound.train --manifest data/manifests/recordings.jsonl --epochs 20
+streamlit run app.py
+```
+
+The custom CNN, STFT/log-Mel frontend, random initialization, training loop, and inference are implemented in this repository. There is no pretrained model loader or model download. The initial model creates 527 output logits to match the registry; classes with insufficient labels require masked/curated data before their metrics can support recognition claims. Missing weak labels must not be treated as reliable negatives. This initial trainer uses fully observed multilabel targets, so curate a fully labeled practical subset (or extend the loss to honor observed-label masks) before training on incomplete weak-label corpora.
+
+The app intentionally shows no predictions until a locally trained checkpoint exists. Checkpoints and raw datasets are excluded from Git; preserve the run report, training config, and source manifest with experiment artifacts.

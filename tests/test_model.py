@@ -1,0 +1,35 @@
+import unittest
+
+import numpy as np
+import torch
+
+from quantasound.features import log_mel_spectrogram, resample_mono
+from quantasound.model import QuantaSoundCNN
+
+
+class FromScratchModelTests(unittest.TestCase):
+    def test_custom_cnn_has_independent_class_logits_and_gradients(self):
+        model=QuantaSoundCNN(num_classes=7)
+        x=torch.randn(2,1,128,251)
+        output=model(x)
+        self.assertEqual(tuple(output.shape),(2,7))
+        output.sum().backward()
+        self.assertIsNotNone(model.classifier[-1].weight.grad)
+
+    def test_initialization_is_random_and_repeatable_with_seed(self):
+        torch.manual_seed(20); first=QuantaSoundCNN(3).classifier[-1].weight.detach().clone()
+        torch.manual_seed(20); second=QuantaSoundCNN(3).classifier[-1].weight.detach().clone()
+        torch.manual_seed(21); third=QuantaSoundCNN(3).classifier[-1].weight.detach().clone()
+        self.assertTrue(torch.equal(first,second))
+        self.assertFalse(torch.equal(first,third))
+
+    def test_log_mel_shape_and_audio_resampling(self):
+        audio=np.sin(2*np.pi*440*np.arange(8000)/8000).astype(np.float32)
+        resampled=resample_mono(audio,8000)
+        features=log_mel_spectrogram(audio,8000)
+        self.assertEqual(resampled.size,16000)
+        self.assertEqual(tuple(features.shape),(1,128,251))
+        self.assertTrue(torch.isfinite(features).all())
+
+
+if __name__=="__main__": unittest.main()
