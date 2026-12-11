@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import time
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -56,3 +58,83 @@ def predict_audio(audio: np.ndarray, sample_rate: int, model, checkpoint: dict,
             "probabilities":{row["class_id"]:float(value) for row,value in zip(taxonomy,probabilities)
                              if row["class_id"] in trained_ids},
             "inference_ms":(time.perf_counter()-started)*1000}
+
+
+@lru_cache(maxsize=2)
+def _cached_bundle(checkpoint_path: str, checkpoint_mtime: int,
+                   taxonomy_path: str, taxonomy_mtime: int):
+    """Cache model loading while refreshing when either artifact changes."""
+    return load_model(Path(checkpoint_path), Path(taxonomy_path), "cpu")
+
+
+def predict_for_processing(audio: np.ndarray, sample_rate: int, audio_id: str | None = None,
+                           *, model_bundle=None) -> dict:
+    """Return a JSON-ready sound context for Rayna's processing module.
+
+    Scores are independent, uncalibrated multi-label sigmoid outputs. A class
+    crossing its threshold can be reported as a research candidate even when
+    the registry has not approved it for automatic control.
+    """
+    if model_bundle is None:
+        root = Path(__file__).resolve().parents[2]
+        checkpoint_path = root / "models/esc50_custom_cnn.pt"
+        taxonomy_path = root / "data/taxonomy/quantasound_taxonomy.csv"
+        model_bundle = _cached_bundle(str(checkpoint_path), checkpoint_path.stat().st_mtime_ns,
+                                      str(taxonomy_path), taxonomy_path.stat().st_mtime_ns)
+    model, checkpoint, taxonomy, device = model_bundle
+    result = predict_audio(audio, sample_rate, model, checkpoint, taxonomy, device)
+    trained_ids = set(result["trained_class_ids"])
+    trained_rows = [(index, row) for index, row in enumerate(taxonomy)
+                    if row["class_id"] in trained_ids]
+    names = [row["display_name"] for _, row in trained_rows]
+    if len(names) != len(set(names)):
+        raise ValueError("Trained display names must be unique for the friendly probabilities map")
+
+    probabilities = {row["display_name"]: result["probabilities"][row["class_id"]]
+                     for _, row in trained_rows}
+    candidates = []
+    for index, row in trained_rows:
+        class_id = row["class_id"]
+        score = result["probabilities"][class_id]
+        threshold = float(checkpoint["thresholds"][index])
+        if score < threshold:
+            continue
+        validated = row["recognition_validated"] == "true"
+        candidates.append({
+            "class_id": class_id,
+            "noise_type": row["display_name"],
+            "confidence": score,
+            "threshold": threshold,
+            "recognition_status": "validated" if validated else "research_candidate",
+            "separation_available": row["separation_available"] == "true",
+            "cancellation_available": row["cancellation_available"] == "true",
+        })
+    candidates.sort(key=lambda item: item["confidence"], reverse=True)
+    primary = candidates[0] if candidates else None
+    samples = np.asarray(audio)
+    if audio_id is None:
+        digest = hashlib.sha256(samples.tobytes() + str(sample_rate).encode("ascii")).hexdigest()[:16]
+        audio_id = f"audio:{digest}"
+    duration = samples.shape[0] / sample_rate
+    return {
+        "schema_version": "1.0",
+        "audio_id": audio_id,
+        "sample_rate": sample_rate,
+        "classifier_sample_rate": result["sample_rate"],
+        "analysis_window_start_s": 0.0,
+        "analysis_window_end_s": min(4.0, duration),
+        "noise_type": primary["noise_type"] if primary else None,
+        "confidence": primary["confidence"] if primary else None,
+        "confidence_kind": "uncalibrated_sigmoid_score",
+        "probabilities": probabilities,
+        "probabilities_by_class_id": result["probabilities"],
+        "detected_sounds": [item["noise_type"] for item in candidates],
+        "detections": candidates,
+        "status": (primary["recognition_status"] if primary else "no_detection"),
+        # Classifier scores cannot establish a correlated reference or safe
+        # processing configuration; Rayna must make that decision downstream.
+        "automatic_control_allowed": False,
+        "model_version": result["model_version"],
+        "taxonomy_version": result["taxonomy_version"],
+        "inference_ms": result["inference_ms"],
+    }

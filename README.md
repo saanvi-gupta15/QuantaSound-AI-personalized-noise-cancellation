@@ -96,3 +96,13 @@ The first held-out source-group experiment measured **micro F1 0.4137** and **me
 The dataset audit writes class-level positive/observed and distinct source-group counts per split, identifies coverage gaps and missing files, and estimates model/storage needs before training. The trainer exports validation and test metrics, per-class 2×2 confusion counts, latency and CUDA memory where available, the best optimizer/model checkpoint, and a loss-curve plot. Audio recording is available through the browser microphone when a trained checkpoint is installed.
 
 The Random Forest baseline uses mean, standard deviation, and 10th/90th percentile summaries of the same custom log-Mel features. It fits one binary forest per class using only rows where that class is observed, so its validation and held-out metrics use the same split and weak-label mask as the CNN. Report per-class support with aggregate metrics; do not treat unobserved classes as negatives.
+
+## Classifier handoff to Rayna
+
+`predict_for_processing(audio, sample_rate, audio_id=None)` in `src/quantasound/inference.py` returns a JSON-ready context with `noise_type`, `confidence`, full trained-class `probabilities`, a multi-label `detections` list, stable class IDs, and capability/status flags. It uses the unchanged deployed ESC-50 checkpoint. Scores are uncalibrated research candidates and do not assert that cancellation is available. See [Rayna's classifier handoff](docs/RAYNA_CLASSIFIER_HANDOFF.md) and the actual [demo JSON](reports/esc50/rayna_demo_prediction.json).
+
+```powershell
+python -m scripts.predict_for_rayna data/raw/ESC-50-master/audio/1-13572-A-46.wav --audio-id scene_001 --output artifacts/scene_001_prediction.json
+```
+
+Zero-retraining pooling and class-prior adjustments were evaluated with the validation split; the small held-out F1 increase came with lower top-choice accuracy, so they were not deployed. A separate fine-tune of the team's own checkpoint improved aggregate held-out results but reduced F1 for 10 classes; the original checkpoint remains installed per the no-degradation requirement. Both experiments are exploratory because this test split has already been inspected. Reproduce the comparisons with `python -m scripts.evaluate_esc50_postprocessing` and `python -m scripts.finetune_esc50`; see `reports/esc50/improvement_review.json` for the decision.

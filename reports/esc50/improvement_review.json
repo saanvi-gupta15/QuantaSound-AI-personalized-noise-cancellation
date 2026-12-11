@@ -1,0 +1,58 @@
+{
+  "decision": "Keep the original ESC-50 checkpoint deployed because the fine-tuned candidate regressed on 10 of 47 held-out classes.",
+  "deployed_checkpoint": "models/esc50_custom_cnn.pt",
+  "candidate_checkpoint": "artifacts/esc50_specaugment_finetune/quantasound_cnn.pt",
+  "candidate_checkpoint_tracked_in_git": false,
+  "test_split_already_inspected": true,
+  "results_are_exploratory": true,
+  "original_test": {
+    "clips": 383,
+    "micro_f1": 0.41371158392434987,
+    "mean_average_precision": 0.4961609493245768,
+    "top1_correct": 194,
+    "top1_accuracy": 0.5065274151436031,
+    "top3_correct": 285,
+    "top3_accuracy": 0.7441253263707572
+  },
+  "zero_retraining_selected_by_validation": {
+    "method": "Mean of first and last 4-second windows with prior log-odds adjustment alpha 0.5",
+    "test_micro_f1": 0.42483660130718953,
+    "test_top1_accuracy": 0.4856396866840731,
+    "decision": "Not deployed: small F1 increase accompanied by lower top-1 accuracy."
+  },
+  "fine_tuned_candidate": {
+    "method": "Continue training the team's own checkpoint with SpecAugment at learning rate 0.0001; choose epoch 6 by validation micro F1.",
+    "validation_micro_f1": 0.5640362225097024,
+    "test_micro_f1": 0.5082592121982211,
+    "test_mean_average_precision": 0.5419381265450526,
+    "test_top1_correct": 227,
+    "test_top1_accuracy": 0.5926892950391645,
+    "test_top3_correct": 324,
+    "test_top3_accuracy": 0.8459530026109661,
+    "classes_improved_f1": 31,
+    "classes_regressed_f1": 10,
+    "example_regression": {
+      "class": "Bird vocalization, bird call, bird song",
+      "held_out_positives": 6,
+      "old_f1": 0.5,
+      "candidate_f1": 0.0
+    },
+    "decision": "Not deployed under the user's no-degradation instruction."
+  },
+  "preprocessing_audit": {
+    "same_function_for_train_and_inference": "src/quantasound/features.py:log_mel_spectrogram",
+    "input_integer_pcm_scaled_to_unit_range": true,
+    "classifier_sample_rate_hz": 16000,
+    "window_s": 4.0,
+    "n_fft": 1024,
+    "hop_length": 256,
+    "n_mels": 128,
+    "first_window_only_in_deployed_model": true
+  },
+  "esc50_mapping_audit": {
+    "mapped_categories": 47,
+    "distinct_audioset_ids": 47,
+    "duplicate_mapped_ids": 0,
+    "unmapped_categories": ["can_opening", "drinking_sipping", "washing_machine"]
+  }
+}
