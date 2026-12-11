@@ -25,12 +25,16 @@ def load_taxonomy(path: Path) -> list[dict[str, str]]:
 def load_manifest(path: Path) -> list[dict[str, Any]]:
     records = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
     seen: dict[str, str] = {}
+    recording_ids: set[str] = set()
     for row in records:
         required = {"recording_id", "group_id", "audio_uri", "labels", "label_completeness", "split"}
         if not required.issubset(row):
             raise ValueError(f"Manifest row missing fields: {sorted(required - row.keys())}")
         if not row["group_id"] or not row["recording_id"]:
             raise ValueError("recording_id and group_id must be non-empty")
+        if row["recording_id"] in recording_ids:
+            raise ValueError(f"Duplicate recording ID: {row['recording_id']}")
+        recording_ids.add(row["recording_id"])
         if row["label_completeness"] not in {"complete", "weak"}:
             raise ValueError("label_completeness must be complete or weak")
         if row["label_completeness"] == "weak" and "observed_labels" not in row:

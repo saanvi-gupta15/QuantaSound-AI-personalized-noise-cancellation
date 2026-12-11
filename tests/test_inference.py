@@ -24,6 +24,10 @@ class InferenceContractTests(unittest.TestCase):
         self.assertEqual([p["class_id"] for p in result["predictions"]],["/m/a"])
         self.assertEqual(set(result["probabilities"]),{"/m/a","/m/b"})
         self.assertIn("inference_ms",result)
+        checkpoint["trained_class_ids"]=["/m/a"]
+        filtered=predict_audio(audio,16000,model,checkpoint,taxonomy,torch.device("cpu"))
+        self.assertEqual(filtered["uncertain_candidates"],[])
+        self.assertEqual(set(filtered["probabilities"]),{"/m/a"})
 
 
 if __name__=="__main__": unittest.main()

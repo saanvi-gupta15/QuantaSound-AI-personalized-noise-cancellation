@@ -1,0 +1,1063 @@
+[
+  {
+    "recording_id": "ESC-50:2-76408-C-22.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/2-76408-C-22.wav",
+    "true_labels": [
+      "Clapping"
+    ],
+    "predicted_labels": [
+      "Laughter",
+      "Cough",
+      "Dog",
+      "Chicken, rooster",
+      "Knock"
+    ],
+    "label_errors": 6,
+    "top_candidates": [
+      {
+        "class": "Knock",
+        "score": 0.5330199599266052
+      },
+      {
+        "class": "Cough",
+        "score": 0.4223552942276001
+      },
+      {
+        "class": "Laughter",
+        "score": 0.2627086937427521
+      },
+      {
+        "class": "Dog",
+        "score": 0.24147851765155792
+      },
+      {
+        "class": "Chicken, rooster",
+        "score": 0.1802818775177002
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:1-223162-A-25.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/1-223162-A-25.wav",
+    "true_labels": [
+      "Walk, footsteps"
+    ],
+    "predicted_labels": [
+      "Breathing",
+      "Sneeze",
+      "Shatter",
+      "Clicking"
+    ],
+    "label_errors": 5,
+    "top_candidates": [
+      {
+        "class": "Sneeze",
+        "score": 0.26712095737457275
+      },
+      {
+        "class": "Knock",
+        "score": 0.2309667468070984
+      },
+      {
+        "class": "Cough",
+        "score": 0.22880534827709198
+      },
+      {
+        "class": "Clicking",
+        "score": 0.21690575778484344
+      },
+      {
+        "class": "Shatter",
+        "score": 0.2130846232175827
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:2-76408-D-22.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/2-76408-D-22.wav",
+    "true_labels": [
+      "Clapping"
+    ],
+    "predicted_labels": [
+      "Laughter",
+      "Cough",
+      "Dog",
+      "Knock"
+    ],
+    "label_errors": 5,
+    "top_candidates": [
+      {
+        "class": "Cough",
+        "score": 0.49746936559677124
+      },
+      {
+        "class": "Knock",
+        "score": 0.3990126848220825
+      },
+      {
+        "class": "Dog",
+        "score": 0.2818574607372284
+      },
+      {
+        "class": "Laughter",
+        "score": 0.24672748148441315
+      },
+      {
+        "class": "Chicken, rooster",
+        "score": 0.145332470536232
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:3-125418-A-24.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/3-125418-A-24.wav",
+    "true_labels": [
+      "Cough"
+    ],
+    "predicted_labels": [
+      "Laughter",
+      "Dog",
+      "Chicken, rooster",
+      "Tick"
+    ],
+    "label_errors": 5,
+    "top_candidates": [
+      {
+        "class": "Chicken, rooster",
+        "score": 0.27971795201301575
+      },
+      {
+        "class": "Tick",
+        "score": 0.20765596628189087
+      },
+      {
+        "class": "Laughter",
+        "score": 0.17484620213508606
+      },
+      {
+        "class": "Cough",
+        "score": 0.16702479124069214
+      },
+      {
+        "class": "Dog",
+        "score": 0.13492907583713531
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:4-144083-A-16.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/4-144083-A-16.wav",
+    "true_labels": [
+      "Wind"
+    ],
+    "predicted_labels": [
+      "Thunderstorm",
+      "Train",
+      "Helicopter",
+      "Fixed-wing aircraft, airplane"
+    ],
+    "label_errors": 5,
+    "top_candidates": [
+      {
+        "class": "Helicopter",
+        "score": 0.263428270816803
+      },
+      {
+        "class": "Thunderstorm",
+        "score": 0.2090064138174057
+      },
+      {
+        "class": "Wind",
+        "score": 0.20642203092575073
+      },
+      {
+        "class": "Train",
+        "score": 0.16433750092983246
+      },
+      {
+        "class": "Fixed-wing aircraft, airplane",
+        "score": 0.1011776551604271
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:5-211197-A-24.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/5-211197-A-24.wav",
+    "true_labels": [
+      "Cough"
+    ],
+    "predicted_labels": [
+      "Laughter",
+      "Dog",
+      "Chicken, rooster",
+      "Tick"
+    ],
+    "label_errors": 5,
+    "top_candidates": [
+      {
+        "class": "Tick",
+        "score": 0.4170529544353485
+      },
+      {
+        "class": "Chicken, rooster",
+        "score": 0.15426065027713776
+      },
+      {
+        "class": "Dog",
+        "score": 0.1270725429058075
+      },
+      {
+        "class": "Cough",
+        "score": 0.12269514054059982
+      },
+      {
+        "class": "Laughter",
+        "score": 0.11486475169658661
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:1-19118-A-24.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/1-19118-A-24.wav",
+    "true_labels": [
+      "Cough"
+    ],
+    "predicted_labels": [
+      "Sneeze",
+      "Shatter",
+      "Clicking"
+    ],
+    "label_errors": 4,
+    "top_candidates": [
+      {
+        "class": "Knock",
+        "score": 0.28078630566596985
+      },
+      {
+        "class": "Cough",
+        "score": 0.23677460849285126
+      },
+      {
+        "class": "Sneeze",
+        "score": 0.22404244542121887
+      },
+      {
+        "class": "Shatter",
+        "score": 0.15670010447502136
+      },
+      {
+        "class": "Clicking",
+        "score": 0.15461690723896027
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:1-23222-B-19.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/1-23222-B-19.wav",
+    "true_labels": [
+      "Thunderstorm"
+    ],
+    "predicted_labels": [
+      "Wind",
+      "Train",
+      "Helicopter"
+    ],
+    "label_errors": 4,
+    "top_candidates": [
+      {
+        "class": "Wind",
+        "score": 0.2548118233680725
+      },
+      {
+        "class": "Helicopter",
+        "score": 0.22974808514118195
+      },
+      {
+        "class": "Thunderstorm",
+        "score": 0.19461441040039062
+      },
+      {
+        "class": "Train",
+        "score": 0.1862093061208725
+      },
+      {
+        "class": "Fixed-wing aircraft, airplane",
+        "score": 0.07075588405132294
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:1-76831-E-42.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/1-76831-E-42.wav",
+    "true_labels": [
+      "Siren"
+    ],
+    "predicted_labels": [
+      "Laughter",
+      "Crowing, cock-a-doodle-doo",
+      "Frog"
+    ],
+    "label_errors": 4,
+    "top_candidates": [
+      {
+        "class": "Crowing, cock-a-doodle-doo",
+        "score": 0.16500264406204224
+      },
+      {
+        "class": "Frog",
+        "score": 0.13707409799098969
+      },
+      {
+        "class": "Laughter",
+        "score": 0.1050175130367279
+      },
+      {
+        "class": "Siren",
+        "score": 0.07556603848934174
+      },
+      {
+        "class": "Cat",
+        "score": 0.04558579623699188
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:2-107351-A-20.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/2-107351-A-20.wav",
+    "true_labels": [
+      "Baby cry, infant cry"
+    ],
+    "predicted_labels": [
+      "Laughter",
+      "Baby cry, infant cry",
+      "Cat",
+      "Chicken, rooster",
+      "Crowing, cock-a-doodle-doo"
+    ],
+    "label_errors": 4,
+    "top_candidates": [
+      {
+        "class": "Baby cry, infant cry",
+        "score": 0.39207491278648376
+      },
+      {
+        "class": "Chicken, rooster",
+        "score": 0.1686413735151291
+      },
+      {
+        "class": "Cat",
+        "score": 0.15770874917507172
+      },
+      {
+        "class": "Crowing, cock-a-doodle-doo",
+        "score": 0.15164324641227722
+      },
+      {
+        "class": "Laughter",
+        "score": 0.13781079649925232
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:2-76408-B-22.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/2-76408-B-22.wav",
+    "true_labels": [
+      "Clapping"
+    ],
+    "predicted_labels": [
+      "Laughter",
+      "Cough",
+      "Dog"
+    ],
+    "label_errors": 4,
+    "top_candidates": [
+      {
+        "class": "Cough",
+        "score": 0.35902974009513855
+      },
+      {
+        "class": "Knock",
+        "score": 0.2797878086566925
+      },
+      {
+        "class": "Dog",
+        "score": 0.26316535472869873
+      },
+      {
+        "class": "Laughter",
+        "score": 0.15868225693702698
+      },
+      {
+        "class": "Pig",
+        "score": 0.13561394810676575
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:3-178096-A-6.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/3-178096-A-6.wav",
+    "true_labels": [
+      "Chicken, rooster"
+    ],
+    "predicted_labels": [
+      "Laughter",
+      "Dog",
+      "Chicken, rooster",
+      "Crowing, cock-a-doodle-doo",
+      "Frog"
+    ],
+    "label_errors": 4,
+    "top_candidates": [
+      {
+        "class": "Laughter",
+        "score": 0.43367713689804077
+      },
+      {
+        "class": "Frog",
+        "score": 0.34511634707450867
+      },
+      {
+        "class": "Chicken, rooster",
+        "score": 0.2217346876859665
+      },
+      {
+        "class": "Dog",
+        "score": 0.16404002904891968
+      },
+      {
+        "class": "Crowing, cock-a-doodle-doo",
+        "score": 0.15762878954410553
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:4-130584-A-4.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/4-130584-A-4.wav",
+    "true_labels": [
+      "Frog"
+    ],
+    "predicted_labels": [
+      "Laughter",
+      "Dog",
+      "Chicken, rooster"
+    ],
+    "label_errors": 4,
+    "top_candidates": [
+      {
+        "class": "Laughter",
+        "score": 0.20161499083042145
+      },
+      {
+        "class": "Chicken, rooster",
+        "score": 0.16089117527008057
+      },
+      {
+        "class": "Dog",
+        "score": 0.14940834045410156
+      },
+      {
+        "class": "Pig",
+        "score": 0.13266947865486145
+      },
+      {
+        "class": "Bird vocalization, bird call, bird song",
+        "score": 0.09196946769952774
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:4-157296-A-24.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/4-157296-A-24.wav",
+    "true_labels": [
+      "Cough"
+    ],
+    "predicted_labels": [
+      "Laughter",
+      "Dog",
+      "Chicken, rooster"
+    ],
+    "label_errors": 4,
+    "top_candidates": [
+      {
+        "class": "Laughter",
+        "score": 0.20999504625797272
+      },
+      {
+        "class": "Dog",
+        "score": 0.20995976030826569
+      },
+      {
+        "class": "Tick",
+        "score": 0.17162783443927765
+      },
+      {
+        "class": "Chicken, rooster",
+        "score": 0.15611864626407623
+      },
+      {
+        "class": "Pig",
+        "score": 0.13703860342502594
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:4-163609-B-16.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/4-163609-B-16.wav",
+    "true_labels": [
+      "Wind"
+    ],
+    "predicted_labels": [
+      "Wind",
+      "Thunderstorm",
+      "Train",
+      "Helicopter",
+      "Fixed-wing aircraft, airplane"
+    ],
+    "label_errors": 4,
+    "top_candidates": [
+      {
+        "class": "Thunderstorm",
+        "score": 0.30025994777679443
+      },
+      {
+        "class": "Wind",
+        "score": 0.2727374732494354
+      },
+      {
+        "class": "Helicopter",
+        "score": 0.19843387603759766
+      },
+      {
+        "class": "Train",
+        "score": 0.16883380711078644
+      },
+      {
+        "class": "Fixed-wing aircraft, airplane",
+        "score": 0.11249550431966782
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:5-217186-A-16.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/5-217186-A-16.wav",
+    "true_labels": [
+      "Wind"
+    ],
+    "predicted_labels": [
+      "Wind",
+      "Thunderstorm",
+      "Train",
+      "Helicopter",
+      "Fixed-wing aircraft, airplane"
+    ],
+    "label_errors": 4,
+    "top_candidates": [
+      {
+        "class": "Wind",
+        "score": 0.25859421491622925
+      },
+      {
+        "class": "Thunderstorm",
+        "score": 0.24780216813087463
+      },
+      {
+        "class": "Helicopter",
+        "score": 0.23487810790538788
+      },
+      {
+        "class": "Train",
+        "score": 0.19119660556316376
+      },
+      {
+        "class": "Fixed-wing aircraft, airplane",
+        "score": 0.11832630634307861
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:1-14262-A-37.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/1-14262-A-37.wav",
+    "true_labels": [
+      "Alarm clock"
+    ],
+    "predicted_labels": [
+      "Bird vocalization, bird call, bird song",
+      "Cricket"
+    ],
+    "label_errors": 3,
+    "top_candidates": [
+      {
+        "class": "Cricket",
+        "score": 0.3683525621891022
+      },
+      {
+        "class": "Bird vocalization, bird call, bird song",
+        "score": 0.18877336382865906
+      },
+      {
+        "class": "Snoring",
+        "score": 0.12608948349952698
+      },
+      {
+        "class": "Alarm clock",
+        "score": 0.07275063544511795
+      },
+      {
+        "class": "Breathing",
+        "score": 0.07015141099691391
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:1-15689-B-4.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/1-15689-B-4.wav",
+    "true_labels": [
+      "Frog"
+    ],
+    "predicted_labels": [
+      "Breathing",
+      "Snoring"
+    ],
+    "label_errors": 3,
+    "top_candidates": [
+      {
+        "class": "Snoring",
+        "score": 0.20652464032173157
+      },
+      {
+        "class": "Breathing",
+        "score": 0.18503330647945404
+      },
+      {
+        "class": "Bird vocalization, bird call, bird song",
+        "score": 0.05289808660745621
+      },
+      {
+        "class": "Cricket",
+        "score": 0.04854917526245117
+      },
+      {
+        "class": "Sneeze",
+        "score": 0.04027518257498741
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:1-18810-A-49.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/1-18810-A-49.wav",
+    "true_labels": [
+      "Sawing"
+    ],
+    "predicted_labels": [
+      "Breathing",
+      "Dog",
+      "Pig",
+      "Sawing"
+    ],
+    "label_errors": 3,
+    "top_candidates": [
+      {
+        "class": "Sawing",
+        "score": 0.689022421836853
+      },
+      {
+        "class": "Pig",
+        "score": 0.37075167894363403
+      },
+      {
+        "class": "Breathing",
+        "score": 0.19372864067554474
+      },
+      {
+        "class": "Dog",
+        "score": 0.1269201934337616
+      },
+      {
+        "class": "Sneeze",
+        "score": 0.07770416885614395
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:1-32318-A-0.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/1-32318-A-0.wav",
+    "true_labels": [
+      "Dog"
+    ],
+    "predicted_labels": [
+      "Laughter",
+      "Dog",
+      "Pig",
+      "Tick"
+    ],
+    "label_errors": 3,
+    "top_candidates": [
+      {
+        "class": "Dog",
+        "score": 0.5986881256103516
+      },
+      {
+        "class": "Tick",
+        "score": 0.23280669748783112
+      },
+      {
+        "class": "Pig",
+        "score": 0.16134464740753174
+      },
+      {
+        "class": "Laughter",
+        "score": 0.15963926911354065
+      },
+      {
+        "class": "Chicken, rooster",
+        "score": 0.11002027988433838
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:1-69760-A-16.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/1-69760-A-16.wav",
+    "true_labels": [
+      "Wind"
+    ],
+    "predicted_labels": [
+      "Rain",
+      "Helicopter"
+    ],
+    "label_errors": 3,
+    "top_candidates": [
+      {
+        "class": "Rain",
+        "score": 0.46346214413642883
+      },
+      {
+        "class": "Helicopter",
+        "score": 0.20002464950084686
+      },
+      {
+        "class": "Waves, surf",
+        "score": 0.09322108328342438
+      },
+      {
+        "class": "Fire",
+        "score": 0.08474559336900711
+      },
+      {
+        "class": "Engine",
+        "score": 0.06908261030912399
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:1-76831-A-42.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/1-76831-A-42.wav",
+    "true_labels": [
+      "Siren"
+    ],
+    "predicted_labels": [
+      "Cat",
+      "Crowing, cock-a-doodle-doo",
+      "Alarm clock",
+      "Siren"
+    ],
+    "label_errors": 3,
+    "top_candidates": [
+      {
+        "class": "Siren",
+        "score": 0.7335818409919739
+      },
+      {
+        "class": "Alarm clock",
+        "score": 0.5004550218582153
+      },
+      {
+        "class": "Crowing, cock-a-doodle-doo",
+        "score": 0.4420514404773712
+      },
+      {
+        "class": "Cat",
+        "score": 0.11809655278921127
+      },
+      {
+        "class": "Frog",
+        "score": 0.08792764693498611
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:1-76831-C-42.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/1-76831-C-42.wav",
+    "true_labels": [
+      "Siren"
+    ],
+    "predicted_labels": [
+      "Laughter",
+      "Frog"
+    ],
+    "label_errors": 3,
+    "top_candidates": [
+      {
+        "class": "Laughter",
+        "score": 0.20556998252868652
+      },
+      {
+        "class": "Frog",
+        "score": 0.10434327274560928
+      },
+      {
+        "class": "Dog",
+        "score": 0.04620099812746048
+      },
+      {
+        "class": "Pig",
+        "score": 0.04607861116528511
+      },
+      {
+        "class": "Crowing, cock-a-doodle-doo",
+        "score": 0.04340134933590889
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:2-107351-B-20.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/2-107351-B-20.wav",
+    "true_labels": [
+      "Baby cry, infant cry"
+    ],
+    "predicted_labels": [
+      "Laughter",
+      "Baby cry, infant cry",
+      "Crowing, cock-a-doodle-doo",
+      "Frog"
+    ],
+    "label_errors": 3,
+    "top_candidates": [
+      {
+        "class": "Laughter",
+        "score": 0.23799383640289307
+      },
+      {
+        "class": "Crowing, cock-a-doodle-doo",
+        "score": 0.18210259079933167
+      },
+      {
+        "class": "Baby cry, infant cry",
+        "score": 0.16638556122779846
+      },
+      {
+        "class": "Frog",
+        "score": 0.12100841104984283
+      },
+      {
+        "class": "Chicken, rooster",
+        "score": 0.119022436439991
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:2-110613-A-13.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/2-110613-A-13.wav",
+    "true_labels": [
+      "Cricket"
+    ],
+    "predicted_labels": [
+      "Sneeze",
+      "Clicking"
+    ],
+    "label_errors": 3,
+    "top_candidates": [
+      {
+        "class": "Clicking",
+        "score": 0.38054051995277405
+      },
+      {
+        "class": "Sneeze",
+        "score": 0.20332734286785126
+      },
+      {
+        "class": "Tick",
+        "score": 0.10736849904060364
+      },
+      {
+        "class": "Pour",
+        "score": 0.08893279731273651
+      },
+      {
+        "class": "Computer keyboard",
+        "score": 0.07800859957933426
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:2-70052-A-42.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/2-70052-A-42.wav",
+    "true_labels": [
+      "Siren"
+    ],
+    "predicted_labels": [
+      "Laughter",
+      "Crowing, cock-a-doodle-doo",
+      "Frog",
+      "Siren"
+    ],
+    "label_errors": 3,
+    "top_candidates": [
+      {
+        "class": "Siren",
+        "score": 0.17131149768829346
+      },
+      {
+        "class": "Crowing, cock-a-doodle-doo",
+        "score": 0.1532801240682602
+      },
+      {
+        "class": "Frog",
+        "score": 0.14908266067504883
+      },
+      {
+        "class": "Laughter",
+        "score": 0.13882027566432953
+      },
+      {
+        "class": "Alarm clock",
+        "score": 0.0824986919760704
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:2-76408-A-22.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/2-76408-A-22.wav",
+    "true_labels": [
+      "Clapping"
+    ],
+    "predicted_labels": [
+      "Walk, footsteps",
+      "Dog"
+    ],
+    "label_errors": 3,
+    "top_candidates": [
+      {
+        "class": "Walk, footsteps",
+        "score": 0.26770350337028503
+      },
+      {
+        "class": "Cough",
+        "score": 0.25860708951950073
+      },
+      {
+        "class": "Dog",
+        "score": 0.1578836739063263
+      },
+      {
+        "class": "Tick",
+        "score": 0.1476416438817978
+      },
+      {
+        "class": "Knock",
+        "score": 0.11871294677257538
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:3-118972-A-41.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/3-118972-A-41.wav",
+    "true_labels": [
+      "Chainsaw"
+    ],
+    "predicted_labels": [
+      "Toilet flush",
+      "Vacuum cleaner"
+    ],
+    "label_errors": 3,
+    "top_candidates": [
+      {
+        "class": "Toilet flush",
+        "score": 0.15156494081020355
+      },
+      {
+        "class": "Vacuum cleaner",
+        "score": 0.10464423149824142
+      },
+      {
+        "class": "Chainsaw",
+        "score": 0.07376673817634583
+      },
+      {
+        "class": "Rain",
+        "score": 0.046374768018722534
+      },
+      {
+        "class": "Creak",
+        "score": 0.042101070284843445
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:3-118972-B-41.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/3-118972-B-41.wav",
+    "true_labels": [
+      "Chainsaw"
+    ],
+    "predicted_labels": [
+      "Clapping",
+      "Vacuum cleaner"
+    ],
+    "label_errors": 3,
+    "top_candidates": [
+      {
+        "class": "Vacuum cleaner",
+        "score": 0.16451235115528107
+      },
+      {
+        "class": "Clapping",
+        "score": 0.12321298569440842
+      },
+      {
+        "class": "Creak",
+        "score": 0.09138327091932297
+      },
+      {
+        "class": "Chainsaw",
+        "score": 0.08753079175949097
+      },
+      {
+        "class": "Rain",
+        "score": 0.08411028236150742
+      }
+    ]
+  },
+  {
+    "recording_id": "ESC-50:3-136608-A-16.wav",
+    "audio_uri": "../raw/ESC-50-master/audio/3-136608-A-16.wav",
+    "true_labels": [
+      "Wind"
+    ],
+    "predicted_labels": [
+      "Train",
+      "Helicopter"
+    ],
+    "label_errors": 3,
+    "top_candidates": [
+      {
+        "class": "Helicopter",
+        "score": 0.23477612435817719
+      },
+      {
+        "class": "Train",
+        "score": 0.17384643852710724
+      },
+      {
+        "class": "Wind",
+        "score": 0.1496119499206543
+      },
+      {
+        "class": "Rain",
+        "score": 0.1184849813580513
+      },
+      {
+        "class": "Thunderstorm",
+        "score": 0.10944681614637375
+      }
+    ]
+  }
+]

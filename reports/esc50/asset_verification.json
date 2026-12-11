@@ -1,0 +1,257 @@
+{
+  "manifest": "data/manifests/esc50_experiment.jsonl",
+  "source_recordings": 1880,
+  "synthetic_mixtures": {
+    "train": 150
+  },
+  "source_groups_by_split": {
+    "train": 855,
+    "validation": 285,
+    "test": 286
+  },
+  "mapped_class_count": 47,
+  "positive_examples_by_class_and_split": {
+    "/m/012xff": {
+      "train": 31,
+      "validation": 5,
+      "test": 4
+    },
+    "/m/01b82r": {
+      "train": 26,
+      "validation": 6,
+      "test": 8
+    },
+    "/m/01b_21": {
+      "train": 25,
+      "validation": 5,
+      "test": 10
+    },
+    "/m/01d3sd": {
+      "train": 24,
+      "validation": 9,
+      "test": 7
+    },
+    "/m/01hsr_": {
+      "train": 22,
+      "validation": 10,
+      "test": 8
+    },
+    "/m/01j3sz": {
+      "train": 22,
+      "validation": 8,
+      "test": 10
+    },
+    "/m/01j4z9": {
+      "train": 20,
+      "validation": 7,
+      "test": 13
+    },
+    "/m/01jt3m": {
+      "train": 23,
+      "validation": 6,
+      "test": 11
+    },
+    "/m/01m2v": {
+      "train": 24,
+      "validation": 7,
+      "test": 9
+    },
+    "/m/01xq0k1": {
+      "train": 25,
+      "validation": 7,
+      "test": 8
+    },
+    "/m/01yrx": {
+      "train": 25,
+      "validation": 6,
+      "test": 9
+    },
+    "/m/020bb7": {
+      "train": 26,
+      "validation": 8,
+      "test": 6
+    },
+    "/m/02_41": {
+      "train": 26,
+      "validation": 6,
+      "test": 8
+    },
+    "/m/02mk9": {
+      "train": 21,
+      "validation": 9,
+      "test": 10
+    },
+    "/m/034srq": {
+      "train": 25,
+      "validation": 6,
+      "test": 9
+    },
+    "/m/03kmc9": {
+      "train": 22,
+      "validation": 10,
+      "test": 8
+    },
+    "/m/03m9d0z": {
+      "train": 20,
+      "validation": 7,
+      "test": 13
+    },
+    "/m/03vt0": {
+      "train": 28,
+      "validation": 4,
+      "test": 8
+    },
+    "/m/03w41f": {
+      "train": 27,
+      "validation": 7,
+      "test": 6
+    },
+    "/m/046dlr": {
+      "train": 23,
+      "validation": 9,
+      "test": 8
+    },
+    "/m/04s8yn": {
+      "train": 27,
+      "validation": 8,
+      "test": 5
+    },
+    "/m/068zj": {
+      "train": 28,
+      "validation": 6,
+      "test": 6
+    },
+    "/m/06mb1": {
+      "train": 26,
+      "validation": 4,
+      "test": 10
+    },
+    "/m/07bgp": {
+      "train": 25,
+      "validation": 6,
+      "test": 9
+    },
+    "/m/07jdr": {
+      "train": 31,
+      "validation": 6,
+      "test": 3
+    },
+    "/m/07pbtc8": {
+      "train": 27,
+      "validation": 4,
+      "test": 9
+    },
+    "/m/07prgkl": {
+      "train": 25,
+      "validation": 7,
+      "test": 8
+    },
+    "/m/07qc9xj": {
+      "train": 22,
+      "validation": 9,
+      "test": 9
+    },
+    "/m/07qh7jl": {
+      "train": 31,
+      "validation": 3,
+      "test": 6
+    },
+    "/m/07qjznt": {
+      "train": 21,
+      "validation": 14,
+      "test": 5
+    },
+    "/m/07qn5dc": {
+      "train": 25,
+      "validation": 8,
+      "test": 7
+    },
+    "/m/07r4wb8": {
+      "train": 27,
+      "validation": 5,
+      "test": 8
+    },
+    "/m/07r5v4s": {
+      "train": 28,
+      "validation": 8,
+      "test": 4
+    },
+    "/m/07rn7sz": {
+      "train": 22,
+      "validation": 11,
+      "test": 7
+    },
+    "/m/0912c9": {
+      "train": 24,
+      "validation": 8,
+      "test": 8
+    },
+    "/m/09b5t": {
+      "train": 22,
+      "validation": 10,
+      "test": 8
+    },
+    "/m/09ct_": {
+      "train": 25,
+      "validation": 8,
+      "test": 7
+    },
+    "/m/09ld4": {
+      "train": 18,
+      "validation": 12,
+      "test": 10
+    },
+    "/m/09xqv": {
+      "train": 18,
+      "validation": 11,
+      "test": 11
+    },
+    "/m/0bt9lr": {
+      "train": 18,
+      "validation": 11,
+      "test": 11
+    },
+    "/m/0cmf2": {
+      "train": 19,
+      "validation": 17,
+      "test": 4
+    },
+    "/m/0d31p": {
+      "train": 18,
+      "validation": 9,
+      "test": 13
+    },
+    "/m/0g6b5": {
+      "train": 20,
+      "validation": 17,
+      "test": 3
+    },
+    "/m/0jb2l": {
+      "train": 24,
+      "validation": 10,
+      "test": 6
+    },
+    "/m/0l15bq": {
+      "train": 21,
+      "validation": 7,
+      "test": 12
+    },
+    "/m/0lyf6": {
+      "train": 27,
+      "validation": 4,
+      "test": 9
+    },
+    "/t/dd00002": {
+      "train": 18,
+      "validation": 10,
+      "test": 12
+    }
+  },
+  "source_hashes_verified": true,
+  "missing_source_files": 0,
+  "missing_stem_files": 0,
+  "cross_split_mixtures": 0,
+  "label_union_errors": 0,
+  "max_stem_sum_reconstruction_error": 0.0,
+  "max_snr_record_error_db": 4.933826591724255e-07
+}

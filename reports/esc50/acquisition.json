@@ -1,0 +1,14 @@
+{
+  "source_url": "https://github.com/karolpiczak/ESC-50",
+  "archive_url": "https://codeload.github.com/karolpiczak/ESC-50/zip/refs/heads/master",
+  "archive_sha256": "805afc618aff80eff0641d51311647871fead5807da68bb18e43a27db47a79ce",
+  "source_commit": "33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6",
+  "retrieved": "2026-12-10",
+  "license": "CC BY-NC 3.0 dataset; individual attribution in ESC50_LICENSE.txt",
+  "excluded_categories": [
+    "can_opening",
+    "drinking_sipping",
+    "washing_machine"
+  ],
+  "raw_audio_in_git": false
+}

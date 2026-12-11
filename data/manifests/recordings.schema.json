@@ -15,17 +15,20 @@
     "sample_rate": {"type": "integer", "minimum": 1},
     "channels": {"type": "integer", "minimum": 1},
     "duration_s": {"type": "number", "exclusiveMinimum": 0},
-    "labels": {"type": "array", "items": {"type": "string", "pattern": "^/m/"}, "uniqueItems": true},
+    "labels": {"type": "array", "items": {"type": "string", "pattern": "^/(m|t|g)/"}, "uniqueItems": true},
     "label_completeness": {"enum": ["complete", "weak"]},
-    "observed_labels": {"type": "array", "items": {"type": "string", "pattern": "^/m/"}, "uniqueItems": true, "description": "For weak rows, list classes reviewed as present or absent; positives must be included. Unlisted classes are unknown."},
+    "observed_labels": {"type": "array", "items": {"type": "string", "pattern": "^/(m|t|g)/"}, "uniqueItems": true, "description": "For weak rows, list classes reviewed as present or absent; positives must be included. Unlisted classes are unknown."},
     "label_source": {"type": ["string", "null"]},
     "license": {"type": "string", "minLength": 1},
     "attribution": {"type": ["string", "null"]},
     "split": {"enum": ["train", "validation", "test", "official_train", "official_validation", "official_test", "unassigned"]},
     "synthetic": {"type": "boolean", "default": false},
-    "mixture_sources": {"type": "array", "items": {"type": "string"}},
-    "mixture_snr_db": {"type": "array", "items": {"type": "number"}},
-    "source_gains_rms": {"type": "array", "items": {"type": "number", "minimum": 0}}
+    "mixture_sources": {"type": "array", "items": {"type": "string"}, "description": "Ordered source recording IDs; aligned with mixture_stem_uris, mixture_crop_starts_s, and source_gains_rms."},
+    "mixture_stem_uris": {"type": "array", "items": {"type": "string"}, "description": "Ordered local paths for the exact scaled float WAV stems used to form a synthetic mixture."},
+    "mixture_crop_starts_s": {"type": "array", "items": {"type": "number", "minimum": 0}, "description": "Crop start in seconds for each ordered source recording."},
+    "mixture_reference_index": {"type": "integer", "minimum": 0},
+    "mixture_snr_db": {"type": "array", "items": {"type": "number"}, "description": "SNR of each non-reference source relative to the reference source."},
+    "source_gains_rms": {"type": "array", "items": {"type": "number", "minimum": 0}, "description": "Scalar RMS gain multiplier applied to each ordered source stem."}
   },
   "additionalProperties": false
 }

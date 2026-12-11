@@ -14,6 +14,19 @@ from quantasound.data import assert_group_disjoint, mix_sources_at_snr, split_by
 
 
 class DataFoundationTests(unittest.TestCase):
+    def test_manifest_rejects_duplicate_recordings_and_cross_split_sources(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/"records.jsonl"
+            row={"recording_id":"a","group_id":"source","audio_uri":"a.wav",
+                 "labels":["/m/a"],"label_completeness":"complete","split":"train"}
+            path.write_text(json.dumps(row)+"\n"+json.dumps(row),encoding="utf-8")
+            with self.assertRaisesRegex(ValueError,"Duplicate recording"):
+                load_manifest(path)
+            other={**row,"recording_id":"b","split":"test"}
+            path.write_text(json.dumps(row)+"\n"+json.dumps(other),encoding="utf-8")
+            with self.assertRaisesRegex(ValueError,"leaks across splits"):
+                load_manifest(path)
+
     def test_split_keeps_source_groups_together_and_is_repeatable(self):
         rows = [
             {"recording_id": f"{group}-{i}", "group_id": str(group)}
@@ -82,27 +95,35 @@ class DataFoundationTests(unittest.TestCase):
             self.assertEqual({r["split"] for r in mixtures},{"train","validation","test"})
             self.assertTrue(all(set(r["labels"])=={"/m/a","/m/b"} for r in mixtures))
             self.assertTrue(all(Path(manifest.parent,r["audio_uri"]).exists() for r in mixtures))
+            for row in mixtures:
+                stems=[wavfile.read(Path(manifest.parent,uri))[1] for uri in row["mixture_stem_uris"]]
+                mixture=wavfile.read(Path(manifest.parent,row["audio_uri"]))[1]
+                self.assertEqual(len(stems),len(row["mixture_sources"]))
+                np.testing.assert_allclose(mixture,np.sum(np.stack(stems),axis=0,dtype=np.float32),atol=1e-6)
             self.assertTrue(all(r["label_completeness"]=="weak" for r in mixtures))
 
-    def test_random_forest_baseline_runs_on_complete_multilabel_rows(self):
+    def test_random_forest_baseline_runs_on_weak_rows_with_observed_classes(self):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder);rows=[];taxonomy=root/"taxonomy.csv"
             with taxonomy.open("w",newline="",encoding="utf-8") as file:
                 writer=csv.DictWriter(file,fieldnames=["class_id","display_name"]);writer.writeheader()
-                writer.writerows([{"class_id":"/m/a","display_name":"A"},{"class_id":"/m/b","display_name":"B"}])
+                writer.writerows([{"class_id":"/m/a","display_name":"A"},{"class_id":"/m/b","display_name":"B"},
+                                  {"class_id":"/m/c","display_name":"C"}])
             for split in ("train","validation","test"):
                 for idx,(class_id,frequency) in enumerate((("/m/a",220),("/m/b",660))):
                     name=f"{split}_{idx}.wav"
                     audio=(0.1*np.sin(2*np.pi*frequency*np.arange(16000)/16000)).astype(np.float32)
                     wavfile.write(root/name,16000,audio)
                     rows.append({"recording_id":name,"group_id":f"{split}_{idx}","audio_uri":name,
-                                 "labels":[class_id],"label_completeness":"complete","split":split})
+                                 "labels":[class_id],"observed_labels":["/m/a","/m/b"],
+                                 "label_completeness":"weak","split":split})
             manifest=root/"records.jsonl"
             manifest.write_text("".join(json.dumps(row)+"\n" for row in rows),encoding="utf-8")
             report=run_baseline(manifest,taxonomy,root/"baseline.json",n_estimators=5)
             self.assertEqual(report["rows_by_split"],{"train":2,"validation":2,"test":2})
             self.assertIn("test_micro_f1",report)
-            self.assertEqual(len(report["per_class"]),2)
+            self.assertEqual(report["evaluated_class_count"],2)
+            self.assertEqual(report["per_class"][2]["observed_test"],0)
 
 
 if __name__ == "__main__":

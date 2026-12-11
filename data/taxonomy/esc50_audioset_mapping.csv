@@ -1,0 +1,51 @@
+esc50_category,audioset_display_name,mapping_note
+dog,Dog,Direct animal category
+rooster,"Crowing, cock-a-doodle-doo",Direct vocalization category
+pig,Pig,Direct animal category
+cow,"Cattle, bovinae",Animal family category
+frog,Frog,Direct animal category
+cat,Cat,Direct animal category
+hen,"Chicken, rooster",Direct animal category
+insects,Insect,AudioSet parent category
+sheep,Sheep,Direct animal category
+crow,Crow,Direct animal category
+rain,Rain,Direct environmental sound category
+sea_waves,"Waves, surf",Direct environmental sound category
+crackling_fire,Fire,Closest AudioSet sound-event category
+crickets,Cricket,Direct animal vocalization category
+chirping_birds,"Bird vocalization, bird call, bird song",Direct vocalization category
+water_drops,Drip,Direct water-drop sound category
+wind,Wind,Direct environmental sound category
+pouring_water,Pour,Direct pouring sound category
+toilet_flush,Toilet flush,Direct sound category
+thunderstorm,Thunderstorm,Direct environmental sound category
+crying_baby,"Baby cry, infant cry",Direct vocalization category
+sneezing,Sneeze,Direct human sound category
+clapping,Clapping,Direct human sound category
+breathing,Breathing,Direct human sound category
+coughing,Cough,Direct human sound category
+footsteps,"Walk, footsteps",Direct human sound category
+laughing,Laughter,Direct human sound category
+brushing_teeth,Toothbrush,Closest action/sound category
+snoring,Snoring,Direct human sound category
+drinking_sipping,,No semantically defensible AudioSet-527 target
+door_wood_knock,Knock,Direct impact sound category
+mouse_click,Clicking,Direct click sound category
+keyboard_typing,Computer keyboard,Direct sound source category
+door_wood_creaks,Creak,Direct sound category
+can_opening,,No semantically defensible AudioSet-527 target
+washing_machine,,No semantically defensible AudioSet-527 target
+vacuum_cleaner,Vacuum cleaner,Direct appliance sound category
+clock_alarm,Alarm clock,Direct sound source category
+clock_tick,Tick,Direct ticking sound category
+glass_breaking,Shatter,Direct breakage sound category
+helicopter,Helicopter,Direct vehicle category
+chainsaw,Chainsaw,Direct tool sound category
+siren,Siren,Direct warning sound category
+car_horn,"Vehicle horn, car horn, honking",Direct vehicle sound category
+engine,Engine,Direct mechanical sound category
+train,Train,Direct vehicle category
+church_bells,Church bell,Direct bell sound category
+airplane,"Fixed-wing aircraft, airplane",Direct vehicle category
+fireworks,Fireworks,Direct event category
+hand_saw,Sawing,Direct tool sound category

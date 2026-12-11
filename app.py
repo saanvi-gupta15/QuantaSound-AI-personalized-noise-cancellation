@@ -12,7 +12,7 @@ from src.quantasound.inference import load_model, predict_audio
 
 
 ROOT=Path(__file__).resolve().parent
-CHECKPOINT=ROOT/"artifacts/model/quantasound_cnn.pt"
+CHECKPOINT=ROOT/"models/esc50_custom_cnn.pt"
 TAXONOMY=ROOT/"data/taxonomy/quantasound_taxonomy.csv"
 
 st.set_page_config(page_title="QuantaSound | Environmental Intelligence",page_icon="🔊",layout="wide")
@@ -23,7 +23,7 @@ st.info("This page identifies sounds in audio. It does not separate or cancel th
 
 if not CHECKPOINT.exists():
     st.warning("No trained checkpoint is installed yet. Train the custom model from local labeled audio using the instructions in README.md. No placeholder predictions are shown.")
-    st.code("python -m src.quantasound.train --manifest data/manifests/recordings.jsonl",language="powershell")
+    st.code("python -m src.quantasound.train --manifest data/manifests/esc50_experiment.jsonl",language="powershell")
 else:
     uploaded=st.file_uploader("Choose a WAV recording",type=["wav"])
     recorded=st.audio_input("Or record a short sample")
@@ -52,7 +52,7 @@ else:
                 st.metric("Inference time",f"{result['inference_ms']:.1f} ms")
                 if result["predictions"]:
                     st.subheader("Detected sounds")
-                    st.dataframe([{"Sound":p["display_name"],"Confidence":f"{p['probability']:.3f}",
+                    st.dataframe([{"Sound":p["display_name"],"Score":f"{p['probability']:.3f}",
                                    "Recognition":p["recognition_status"],
                                    "Separation available":p["separation_available"],
                                    "Cancellation available":p["cancellation_available"]}
@@ -60,14 +60,14 @@ else:
                 else: st.info("No validated class crossed its validation-set threshold. Training alone does not mark a class validated; review the held-out results and update its registry status before making recognition claims.")
                 if result["uncertain_candidates"]:
                     st.caption("Unvalidated or near-threshold candidates are shown for review and are not treated as recognized sounds.")
-                    st.dataframe([{"Candidate":p["display_name"],"Probability":f"{p['probability']:.3f}",
+                    st.dataframe([{"Candidate":p["display_name"],"Score":f"{p['probability']:.3f}",
                                    "Status":p["recognition_status"]} for p in result["uncertain_candidates"][:20]],
                                  use_container_width=True,hide_index=True)
-                with st.expander("All class probabilities"):
+                with st.expander("Trained class scores (not calibrated confidence)"):
                     st.dataframe([{"Class":row["display_name"],"Class ID":row["class_id"],
-                                   "Probability":result["probabilities"][row["class_id"]],
+                                   "Score":result["probabilities"][row["class_id"]],
                                    "Status":row["recognition_status"]}
-                                  for row in taxonomy],use_container_width=True,hide_index=True)
+                                  for row in taxonomy if row["class_id"] in checkpoint.get("trained_class_ids",checkpoint["class_ids"])],use_container_width=True,hide_index=True)
         except Exception as error:
             st.error(f"Could not analyze this recording: {error}")
 

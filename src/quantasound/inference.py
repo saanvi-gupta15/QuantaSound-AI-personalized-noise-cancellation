@@ -35,7 +35,10 @@ def predict_audio(audio: np.ndarray, sample_rate: int, model, checkpoint: dict,
         probabilities=torch.sigmoid(model(features.unsqueeze(0).to(device))).cpu().numpy()[0]
     thresholds=checkpoint["thresholds"]
     predictions=[]; uncertain=[]
+    trained_ids=set(checkpoint.get("trained_class_ids", checkpoint.get("class_ids", [row["class_id"] for row in taxonomy])))
     for index,(row,probability,threshold) in enumerate(zip(taxonomy,probabilities,thresholds)):
+        if row["class_id"] not in trained_ids:
+            continue
         if probability >= threshold and row["recognition_validated"] == "true":
             predictions.append({"class_id":row["class_id"],"display_name":row["display_name"],
                                 "probability":float(probability),"threshold":float(threshold),
@@ -47,7 +50,9 @@ def predict_audio(audio: np.ndarray, sample_rate: int, model, checkpoint: dict,
                               "probability":float(probability),"threshold":float(threshold),
                               "recognition_status":row["recognition_status"]})
     return {"schema_version":"1.0","sample_rate":16000,"taxonomy_version":"audioset-527",
+            "trained_class_ids":sorted(trained_ids),
             "model_version":"team-trained-cnn","predictions":predictions,
             "uncertain_candidates":uncertain,"uncertain":bool(uncertain),
-            "probabilities":{row["class_id"]:float(value) for row,value in zip(taxonomy,probabilities)},
+            "probabilities":{row["class_id"]:float(value) for row,value in zip(taxonomy,probabilities)
+                             if row["class_id"] in trained_ids},
             "inference_ms":(time.perf_counter()-started)*1000}

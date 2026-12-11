@@ -75,6 +75,8 @@ def run(manifest: Path, taxonomy_path: Path, output_dir: Path, epochs: int = 20,
     if epochs < 1 or batch_size < 1 or learning_rate <= 0:
         raise ValueError("epochs and batch size must be positive, and learning rate must be positive")
     seed_everything(seed)
+    torch.set_num_threads(min(4, torch.get_num_threads()))
+    output_dir.mkdir(parents=True, exist_ok=True)
     taxonomy=load_taxonomy(taxonomy_path); records=load_manifest(manifest)
     train_set=ManifestAudioDataset(records,taxonomy,"train",manifest.parent)
     val_set=ManifestAudioDataset(records,taxonomy,"validation",manifest.parent)
@@ -103,6 +105,8 @@ def run(manifest: Path, taxonomy_path: Path, output_dir: Path, epochs: int = 20,
                 elementwise=nn.functional.binary_cross_entropy_with_logits(model(features.to(device)),targets.to(device),reduction="none")
                 val_losses.append(float(((elementwise*observed).sum()/observed.sum().clamp_min(1)).cpu()))
         val_loss=float(np.mean(val_losses)); history.append({"epoch":epoch+1,"train_loss":float(np.mean(losses)),"validation_loss":val_loss})
+        print(json.dumps(history[-1]), flush=True)
+        (output_dir / "epoch_progress.json").write_text(json.dumps(history, indent=2), encoding="utf-8")
         if val_loss < best:
             best=val_loss; best_state={k:v.detach().cpu().clone() for k,v in model.state_dict().items()}
             best_optimizer_state=copy.deepcopy(optimizer.state_dict()); stale=0
@@ -130,6 +134,7 @@ def run(manifest: Path, taxonomy_path: Path, output_dir: Path, epochs: int = 20,
     output_dir.mkdir(parents=True,exist_ok=True)
     torch.save({"model_state_dict":best_state,"optimizer_state_dict":best_optimizer_state,"num_classes":len(taxonomy),
                 "class_ids":[r["class_id"] for r in taxonomy],
+                "trained_class_ids":sorted({label for row in train_set.records for label in row["labels"]}),
                 "display_names":[r["display_name"] for r in taxonomy],
                 "thresholds":thresholds,"feature_config":{"sample_rate":16000,"duration_s":4.0,
                 "n_fft":1024,"hop_length":256,"n_mels":128},"seed":seed,
