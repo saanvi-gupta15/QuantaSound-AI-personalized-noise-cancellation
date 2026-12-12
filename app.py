@@ -1,74 +1,161 @@
-"""QuantaSound Environmental Intelligence: audio upload and team-model inference."""
-from io import BytesIO
+"""QuantaSound shared shell and Environmental Intelligence research page."""
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-import numpy as np
 import streamlit as st
-from scipy.io import wavfile
+import torch
 
+from src.quantasound.contracts import AudioPacket
 from src.quantasound.features import log_mel_spectrogram
-from src.quantasound.inference import load_model, predict_audio
+from src.quantasound.inference import predict_for_processing
 
 
-ROOT=Path(__file__).resolve().parent
-CHECKPOINT=ROOT/"models/esc50_custom_cnn.pt"
-TAXONOMY=ROOT/"data/taxonomy/quantasound_taxonomy.csv"
+ROOT = Path(__file__).resolve().parent
+CHECKPOINT = ROOT / "models/esc50_custom_cnn.pt"
+TAXONOMY = ROOT / "data/taxonomy/quantasound_taxonomy.csv"
 
-st.set_page_config(page_title="QuantaSound | Environmental Intelligence",page_icon="🔊",layout="wide")
-st.title("QuantaSound")
-st.caption("Environmental Intelligence · team-trained multi-label sound recognition")
-st.info("This page identifies sounds in audio. It does not separate or cancel their waveforms. "
-        "Recognition is limited to classes validated for the loaded checkpoint.")
 
-if not CHECKPOINT.exists():
-    st.warning("No trained checkpoint is installed yet. Train the custom model from local labeled audio using the instructions in README.md. No placeholder predictions are shown.")
-    st.code("python -m src.quantasound.train --manifest data/manifests/esc50_experiment.jsonl",language="powershell")
+@st.cache_data
+def taxonomy_rows(path: str, modified_ns: int) -> list[dict[str, str]]:
+    with Path(path).open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+@st.cache_data
+def trained_class_ids(path: str, modified_ns: int) -> list[str]:
+    checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+    return list(checkpoint["trained_class_ids"])
+
+
+st.set_page_config(page_title="QuantaSound", page_icon="🔊", layout="wide")
+section = st.sidebar.radio("QuantaSound", ["Environmental Intelligence",
+                                          "Personalized ANC Studio", "Quantum Lab"])
+st.sidebar.caption("Research prototype · components show their measured capabilities")
+
+if section == "Personalized ANC Studio":
+    st.title(section)
+    st.info("Rayna's processing module will be connected here when its branch is ready. "
+            "The classifier already exports versioned sound context and original audio metadata.")
+    st.caption("No processing or cancellation result is presented without Rayna's implementation.")
+    st.stop()
+if section == "Quantum Lab":
+    st.title(section)
+    st.info("Trisha's optimizer will be connected here when its branch is ready.")
+    st.caption("No QAOA result or quantum advantage is claimed by this page.")
+    st.stop()
+
+st.title("Environmental Intelligence")
+st.caption("QuantaSound's own CNN, trained from random initialization on ESC-50 audio")
+
+if not CHECKPOINT.is_file():
+    st.error("The ESC-50 checkpoint is missing. Reproduce it with the training command in README.md.")
+    st.stop()
+
+rows = taxonomy_rows(str(TAXONOMY), TAXONOMY.stat().st_mtime_ns)
+trained = set(trained_class_ids(str(CHECKPOINT), CHECKPOINT.stat().st_mtime_ns))
+st.info(f"The current checkpoint has {len(trained)} trained sound classes. Its scores are research candidates; "
+        "no class has been validated for dependable real-world recognition. "
+        "Classification does not separate or cancel sounds.")
+with st.expander("Search the 527-class taxonomy"):
+    query = st.text_input("Sound name or class ID", placeholder="e.g. rain, dog, /m/03...").strip().lower()
+    matches = [row for row in rows if query in row["display_name"].lower()
+               or query in row["class_id"].lower()] if query else rows
+    st.caption(f"{len(matches)} matching registry classes; {len(trained)} have ESC-50 training evidence.")
+    st.dataframe([{"Class": row["display_name"], "Class ID": row["class_id"],
+                   "Trained on ESC-50": row["class_id"] in trained,
+                   "Recognition status": row["recognition_status"]}
+                  for row in matches[:100]], hide_index=True, width="stretch")
+    if len(matches) > 100:
+        st.caption("Showing the first 100 matches. Narrow the search to see a specific class.")
+
+uploaded = st.file_uploader("Choose a WAV recording", type=["wav"])
+recorded = st.audio_input("Or record a short sample")
+audio_file = recorded if recorded is not None else uploaded
+
+if audio_file is None:
+    for key in ("audio_packet", "audio_bytes", "prediction_result", "audio_digest"):
+        st.session_state.pop(key, None)
+    st.caption("Upload or record audio, then choose Analyze audio.")
+    st.stop()
+
+audio_bytes = audio_file.getvalue()
+digest = hashlib.sha256(audio_bytes).hexdigest()
+if st.session_state.get("audio_digest") != digest:
+    try:
+        packet = AudioPacket.from_wav_bytes(audio_bytes,
+                                            "microphone" if recorded is not None else "upload")
+    except ValueError as error:
+        st.error(f"Could not use this recording: {error}")
+        st.stop()
+    st.session_state["audio_packet"] = packet
+    st.session_state["audio_bytes"] = audio_bytes
+    st.session_state["audio_digest"] = digest
+    st.session_state.pop("prediction_result", None)
+
+packet = st.session_state["audio_packet"]
+st.audio(st.session_state["audio_bytes"], format="audio/wav")
+st.caption(f"{packet.duration_s:.2f} s · {packet.sample_rate:,} Hz · {packet.channels} channel(s). "
+           "The current model analyzes the first up-to-4 seconds.")
+if st.button("Analyze audio", type="primary"):
+    try:
+        st.session_state["prediction_result"] = predict_for_processing(
+            packet.samples, packet.sample_rate, packet.audio_id)
+    except (ValueError, RuntimeError, OSError) as error:
+        st.error(f"Analysis failed: {error}")
+        st.stop()
+
+result = st.session_state.get("prediction_result")
+if result is None:
+    st.stop()
+
+st.subheader("Input audio")
+mono = packet.samples.mean(axis=1) if packet.samples.ndim == 2 else packet.samples
+step = max(1, len(mono) // 4000)
+st.line_chart(mono[::step])
+mel = log_mel_spectrogram(packet.samples, packet.sample_rate).squeeze(0).numpy()
+fig, axis = plt.subplots(figsize=(10, 3))
+axis.imshow(mel, origin="lower", aspect="auto", cmap="magma")
+axis.set(xlabel="Time frame", ylabel="Mel band", title="Input log-Mel spectrogram")
+st.pyplot(fig)
+plt.close(fig)
+
+col1, col2, col3 = st.columns(3)
+col1.metric("Analysis time", f"{result['inference_ms']:.1f} ms")
+col2.metric("Trained classes", len(result["probabilities"]))
+col3.metric("Input status", result["status"].replace("_", " ").title())
+st.caption(f"Model: {result['model_version']} · Taxonomy: {result['taxonomy_version']} · "
+           f"Classifier rate: {result['classifier_sample_rate']:,} Hz")
+
+if result["status"] == "silence":
+    st.info("This recording is near silent. No sound label was assigned.")
+elif result["detections"]:
+    st.subheader("Sound candidates above their validation thresholds")
+    st.dataframe([{"Sound": item["noise_type"], "Class ID": item["class_id"],
+                   "Score": round(item["confidence"], 3),
+                   "Threshold": round(item["threshold"], 3),
+                   "Status": item["recognition_status"]}
+                  for item in result["detections"]], hide_index=True, width="stretch")
+    st.caption("These are uncalibrated scores. Multiple labels can appear; they do not imply "
+               "source separation or automatic cancellation.")
 else:
-    uploaded=st.file_uploader("Choose a WAV recording",type=["wav"])
-    recorded=st.audio_input("Or record a short sample")
-    audio_file=recorded if recorded is not None else uploaded
-    if audio_file is not None:
-        try:
-            source_rate,audio=wavfile.read(BytesIO(audio_file.getvalue()))
-            if np.issubdtype(audio.dtype,np.integer):
-                scale=max(abs(np.iinfo(audio.dtype).min),np.iinfo(audio.dtype).max)
-                audio=audio.astype(np.float32)/scale
-            else: audio=audio.astype(np.float32)
-            model,checkpoint,taxonomy,device=load_model(CHECKPOINT,TAXONOMY)
-            if st.button("Analyze audio",type="primary"):
-                result=predict_audio(audio,source_rate,model,checkpoint,taxonomy,device)
-                st.audio(audio_file.getvalue(),format="audio/wav")
-                mono=audio.mean(axis=1) if audio.ndim==2 else audio
-                plot_step=max(1,len(mono)//4000)
-                st.subheader("Input waveform")
-                st.line_chart(mono[::plot_step])
-                st.subheader("Input log-Mel spectrogram")
-                mel=log_mel_spectrogram(audio,source_rate).squeeze(0).numpy()
-                fig,axis=plt.subplots(figsize=(10,3))
-                axis.imshow(mel,origin="lower",aspect="auto",cmap="magma")
-                axis.set(xlabel="Time frame",ylabel="Mel band")
-                st.pyplot(fig); plt.close(fig)
-                st.metric("Inference time",f"{result['inference_ms']:.1f} ms")
-                if result["predictions"]:
-                    st.subheader("Detected sounds")
-                    st.dataframe([{"Sound":p["display_name"],"Score":f"{p['probability']:.3f}",
-                                   "Recognition":p["recognition_status"],
-                                   "Separation available":p["separation_available"],
-                                   "Cancellation available":p["cancellation_available"]}
-                                  for p in result["predictions"]],use_container_width=True,hide_index=True)
-                else: st.info("No validated class crossed its validation-set threshold. Training alone does not mark a class validated; review the held-out results and update its registry status before making recognition claims.")
-                if result["uncertain_candidates"]:
-                    st.caption("Unvalidated or near-threshold candidates are shown for review and are not treated as recognized sounds.")
-                    st.dataframe([{"Candidate":p["display_name"],"Score":f"{p['probability']:.3f}",
-                                   "Status":p["recognition_status"]} for p in result["uncertain_candidates"][:20]],
-                                 use_container_width=True,hide_index=True)
-                with st.expander("Trained class scores (not calibrated confidence)"):
-                    st.dataframe([{"Class":row["display_name"],"Class ID":row["class_id"],
-                                   "Score":result["probabilities"][row["class_id"]],
-                                   "Status":row["recognition_status"]}
-                                  for row in taxonomy if row["class_id"] in checkpoint.get("trained_class_ids",checkpoint["class_ids"])],use_container_width=True,hide_index=True)
-        except Exception as error:
-            st.error(f"Could not analyze this recording: {error}")
+    st.info("No trained class crossed its threshold. The sound may be unfamiliar, quiet, or missed.")
 
-st.caption("A class appears as recognized only after a team-trained checkpoint and held-out validation are available.")
+with st.expander("Scores for every trained class"):
+    score_rows = [{"Sound": name, "Score": score}
+                  for name, score in result["probabilities"].items()]
+    score_rows.sort(key=lambda row: row["Score"], reverse=True)
+    st.dataframe(score_rows, hide_index=True, width="stretch")
+
+demo_report = {"report_schema_version": "1.0", "mode": "classification_only",
+               "audio": packet.metadata(), "prediction": result,
+               "processing": {"processed_audio": None, "anc_metrics": None,
+                              "unavailable_reason": "Processing module not integrated"}}
+st.download_button("Download classification report (JSON)",
+                   data=json.dumps(demo_report, indent=2),
+                   file_name=f"quantasound_{packet.audio_id.replace(':', '_')}.json",
+                   mime="application/json")

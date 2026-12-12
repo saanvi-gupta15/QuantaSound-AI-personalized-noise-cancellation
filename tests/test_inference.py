@@ -1,7 +1,9 @@
 import tempfile
 import unittest
+import json
 from pathlib import Path
 
+import jsonschema
 import numpy as np
 import torch
 
@@ -42,7 +44,7 @@ class InferenceContractTests(unittest.TestCase):
         ]
         checkpoint={"thresholds":[0.5,0.9],"trained_class_ids":["/m/rain","/m/dog"]}
         bundle=(FixedLogits(),checkpoint,taxonomy,torch.device("cpu"))
-        audio=np.zeros(16000,dtype=np.float32)
+        audio=np.sin(2*np.pi*440*np.arange(16000)/16000).astype(np.float32)*0.1
         result=predict_for_processing(audio,16000,"test_audio",model_bundle=bundle)
         self.assertEqual(result["noise_type"],"Rain")
         self.assertEqual(result["detected_sounds"],["Rain"])
@@ -53,12 +55,45 @@ class InferenceContractTests(unittest.TestCase):
         self.assertEqual(result["audio_id"],"test_audio")
         self.assertGreater(result["confidence"],0.8)
         self.assertEqual(result["sample_rate"],16000)
+        schema_path=Path(__file__).resolve().parents[1]/"data/schemas/sound_context.schema.json"
+        jsonschema.validate(result,json.loads(schema_path.read_text(encoding="utf-8")))
 
         checkpoint["thresholds"]=[0.99,0.9]
         no_detection=predict_for_processing(audio,16000,model_bundle=bundle)
         self.assertIsNone(no_detection["noise_type"])
         self.assertEqual(no_detection["detected_sounds"],[])
         self.assertEqual(no_detection["status"],"no_detection")
+
+    def test_digital_silence_is_not_labeled_as_a_sound(self):
+        class AlwaysPositive(torch.nn.Module):
+            def forward(self, features):
+                return torch.full((len(features),1),10.0)
+
+        taxonomy=[{"class_id":"/m/a","display_name":"Sneeze",
+                   "recognition_validated":"false","recognition_status":"aspirational",
+                   "separation_available":"false","cancellation_available":"false"}]
+        bundle=(AlwaysPositive(),{"thresholds":[0.5],"trained_class_ids":["/m/a"]},
+                taxonomy,torch.device("cpu"))
+        result=predict_for_processing(np.zeros(16000,dtype=np.float32),16000,model_bundle=bundle)
+        self.assertEqual(result["status"],"silence")
+        self.assertEqual(result["detected_sounds"],[])
+        self.assertIsNone(result["noise_type"])
+        self.assertEqual(result["probabilities"],{"Sneeze":0.0})
+
+    def test_integer_pcm_and_float_audio_use_same_scale(self):
+        class MeanOutput(torch.nn.Module):
+            def forward(self, features):
+                return features.mean(dim=(1,2,3),keepdim=False).unsqueeze(1)
+
+        taxonomy=[{"class_id":"/m/a","display_name":"Tone",
+                   "recognition_validated":"false","recognition_status":"aspirational",
+                   "separation_available":"false","cancellation_available":"false"}]
+        checkpoint={"thresholds":[0.5],"trained_class_ids":["/m/a"]}
+        bundle=(MeanOutput(),checkpoint,taxonomy,torch.device("cpu"))
+        pcm=(np.sin(2*np.pi*440*np.arange(16000)/16000)*10000).astype(np.int16)
+        integer=predict_for_processing(pcm,16000,model_bundle=bundle)
+        floating=predict_for_processing(pcm.astype(np.float32)/32768,16000,model_bundle=bundle)
+        self.assertAlmostEqual(integer["probabilities"]["Tone"],floating["probabilities"]["Tone"],places=6)
 
 
 if __name__=="__main__": unittest.main()

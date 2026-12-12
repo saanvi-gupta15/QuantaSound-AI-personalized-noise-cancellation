@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:quantasound:schema:sound-context:1.0",
+  "title": "QuantaSound sound context for downstream processing",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "audio_id", "sample_rate", "classifier_sample_rate",
+    "analysis_window_start_s", "analysis_window_end_s", "noise_type",
+    "confidence", "confidence_kind", "probabilities",
+    "probabilities_by_class_id", "detected_sounds", "detections", "status",
+    "input_rms", "automatic_control_allowed", "model_version",
+    "taxonomy_version", "inference_ms"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "audio_id": {"type": "string", "minLength": 1},
+    "sample_rate": {"type": "integer", "minimum": 1},
+    "classifier_sample_rate": {"const": 16000},
+    "analysis_window_start_s": {"const": 0.0},
+    "analysis_window_end_s": {"type": "number", "minimum": 0, "maximum": 4},
+    "noise_type": {"type": ["string", "null"]},
+    "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "confidence_kind": {"const": "uncalibrated_sigmoid_score"},
+    "probabilities": {"type": "object", "additionalProperties": {"$ref": "#/$defs/score"}},
+    "probabilities_by_class_id": {"type": "object", "additionalProperties": {"$ref": "#/$defs/score"}},
+    "detected_sounds": {"type": "array", "items": {"type": "string"}},
+    "detections": {"type": "array", "items": {"$ref": "#/$defs/detection"}},
+    "status": {"enum": ["research_candidate", "validated", "no_detection", "silence"]},
+    "input_rms": {"type": "number", "minimum": 0},
+    "automatic_control_allowed": {"const": false},
+    "model_version": {"type": "string", "minLength": 1},
+    "taxonomy_version": {"type": "string", "minLength": 1},
+    "inference_ms": {"type": "number", "minimum": 0}
+  },
+  "$defs": {
+    "score": {"type": "number", "minimum": 0, "maximum": 1},
+    "detection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["class_id", "noise_type", "confidence", "threshold",
+                   "recognition_status", "separation_available", "cancellation_available"],
+      "properties": {
+        "class_id": {"type": "string", "minLength": 1},
+        "noise_type": {"type": "string", "minLength": 1},
+        "confidence": {"$ref": "#/$defs/score"},
+        "threshold": {"$ref": "#/$defs/score"},
+        "recognition_status": {"enum": ["research_candidate", "validated"]},
+        "separation_available": {"type": "boolean"},
+        "cancellation_available": {"type": "boolean"}
+      }
+    }
+  }
+}

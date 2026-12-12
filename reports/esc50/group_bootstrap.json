@@ -1,0 +1,17 @@
+{
+  "protocol": "2,000 bootstrap resamples of held-out original source groups. Checkpoint and thresholds fixed; resample source groups with replacement, retaining all excerpts in each selected group.",
+  "warning": "Conditional interval on this ESC-50 source-group test set, not a real-world generalization guarantee or independent model-seed interval.",
+  "test_clips": 383,
+  "test_source_groups": 286,
+  "top1_accuracy": 0.5065274151436031,
+  "top1_95_percentile_interval": [
+    0.4531211324257426,
+    0.5654624640394539
+  ],
+  "micro_f1": 0.41371158392434987,
+  "micro_f1_95_percentile_interval": [
+    0.37121077799269286,
+    0.4566044227427196
+  ],
+  "bootstrap_seed": 2026
+}

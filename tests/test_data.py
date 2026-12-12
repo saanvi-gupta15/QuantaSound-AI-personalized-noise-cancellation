@@ -1,5 +1,6 @@
 import unittest
 import csv
+import hashlib
 
 import numpy as np
 import json
@@ -14,6 +15,20 @@ from quantasound.data import assert_group_disjoint, mix_sources_at_snr, split_by
 
 
 class DataFoundationTests(unittest.TestCase):
+    def test_shared_controlled_fixture_reconstructs_and_has_matching_reference(self):
+        root=Path(__file__).resolve().parents[1]/"tests/fixtures"
+        manifest=json.loads((root/"manifest.json").read_text(encoding="utf-8"))
+        mixture=wavfile.read(root/"mixture.wav")[1]
+        desired=wavfile.read(root/"desired_stem.wav")[1]
+        unwanted=wavfile.read(root/"unwanted_stem.wav")[1]
+        reference=wavfile.read(root/"correlated_reference.wav")[1]
+        np.testing.assert_allclose(mixture,desired+unwanted,atol=1e-6)
+        np.testing.assert_array_equal(reference,unwanted)
+        self.assertEqual(manifest["mode"],"controlled_reference")
+        self.assertEqual(manifest["sources"][1]["class_id"],None)
+        for name,digest in manifest["sha256"].items():
+            self.assertEqual(hashlib.sha256((root/f"{name}.wav").read_bytes()).hexdigest(),digest)
+
     def test_manifest_rejects_duplicate_recordings_and_cross_split_sources(self):
         with tempfile.TemporaryDirectory() as folder:
             path=Path(folder)/"records.jsonl"

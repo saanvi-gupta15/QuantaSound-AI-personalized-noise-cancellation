@@ -1,0 +1,13 @@
+# Microphone recording review and live-device validation
+
+One externally supplied microphone recording has now been tested with the unchanged checkpoint. It is a 30.336-second, 48 kHz stereo AAC recording. The user describes two people talking/reading, background music and a moving train. The source file and detailed local report are excluded from Git. The test script is `scripts/evaluate_microphone_audio.py`; it decodes MP4/M4A locally and also accepts WAV. One decoded sample slightly exceeded full scale and was clipped to the shared audio contract; no model weight or trained preprocessing setting changed.
+
+The first four seconds, matching the current app analysis window, returned `no_detection`. Diagnostic four-second windows spaced two seconds apart scanned the entire recording: the trained `Train` score peaked at 0.00934, below its 0.15 threshold, and no window detected it. Three of 15 overlapping windows produced an erroneous `Laughter` research candidate. Speech and music are absent from the 47 trained classes, so this checkpoint cannot label them. The user's source descriptions were not supplied with timestamps, and this single example is not a measured accuracy rate. No candidate from this recording is approved for automatic control.
+
+The Streamlit app exposes `st.audio_input`, but the repository run has not captured audio through the browser widget on the intended demo device. This separate check needs a person to grant browser microphone permission and provide known-sound examples; a supplied recording and command-line test cannot establish device or live-stream behavior.
+
+Record the microphone model, operating system, browser, input sample rate, channel count and room. In the app, record and analyze (1) quiet background, (2) several known ESC-50-like sounds, (3) simultaneous sounds, and (4) unfamiliar audio. Save the downloaded classification report for each clip with a human-reviewed description of what is actually audible. Keep samples from one recording session together when forming any later train/test split.
+
+Check that recordings decode, the waveform and spectrogram display, sample-rate conversion succeeds, the reported analysis window is the first up-to-four seconds, and errors do not crash the page. Compare thresholded research candidates and all 47 scores against the reviewed audio. Record false positives, missed sounds, duration and inference timing. A successful widget test does not validate class accuracy, source separation, live denoising or physical ANC.
+
+The independent code and app-shell smoke test is automated in `tests/test_app_smoke.py`. The actual device recording and review remain external evidence, not an unrun software test marked complete.

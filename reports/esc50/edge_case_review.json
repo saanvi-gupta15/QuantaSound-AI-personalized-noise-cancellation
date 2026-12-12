@@ -1,0 +1,42 @@
+{
+  "silence_gate_rms": 0.0001,
+  "cases": {
+    "digital_silence": {
+      "input_rms": 0.0,
+      "status": "silence",
+      "noise_type": null,
+      "detected_sounds": [],
+      "automatic_control_allowed": false
+    },
+    "near_silence": {
+      "input_rms": 9.99441547244748e-06,
+      "status": "silence",
+      "noise_type": null,
+      "detected_sounds": [],
+      "automatic_control_allowed": false
+    },
+    "white_noise_stress": {
+      "input_rms": 0.09961343325929374,
+      "status": "research_candidate",
+      "noise_type": "Rain",
+      "detected_sounds": [
+        "Rain",
+        "Clapping",
+        "Waves, surf",
+        "Vacuum cleaner"
+      ],
+      "automatic_control_allowed": false
+    }
+  },
+  "minimum_esc50_source_rms_by_split": {
+    "train": 0.0031183460519982296,
+    "test": 0.003227362980381262,
+    "validation": 0.003183914512717209
+  },
+  "esc50_sources_below_gate_by_split": {
+    "train": 0,
+    "validation": 0,
+    "test": 0
+  },
+  "interpretation": "Near silence is safely rejected, while white noise can still be mislabeled as an ESC-50 research candidate. This model has no validated open-set rejection and never enables automatic control."
+}

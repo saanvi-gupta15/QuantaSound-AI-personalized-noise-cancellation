@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:quantasound:schema:audio-packet:1.0",
+  "title": "QuantaSound in-memory audio packet metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "audio_id", "sample_rate", "channels",
+               "samples", "duration_s", "scaling", "mode", "source",
+               "original_sha256"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "audio_id": {"type": "string", "minLength": 1},
+    "sample_rate": {"type": "integer", "minimum": 1},
+    "channels": {"type": "integer", "minimum": 1},
+    "samples": {"type": "integer", "minimum": 1},
+    "duration_s": {"type": "number", "exclusiveMinimum": 0},
+    "scaling": {"const": "float32_unit_range"},
+    "mode": {"type": "string", "minLength": 1},
+    "source": {"type": "string", "minLength": 1},
+    "original_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"}
+  }
+}

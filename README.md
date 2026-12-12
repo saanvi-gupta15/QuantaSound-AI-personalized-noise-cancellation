@@ -106,3 +106,27 @@ python -m scripts.predict_for_rayna data/raw/ESC-50-master/audio/1-13572-A-46.wa
 ```
 
 Zero-retraining pooling and class-prior adjustments were evaluated with the validation split; the small held-out F1 increase came with lower top-choice accuracy, so they were not deployed. A separate fine-tune of the team's own checkpoint improved aggregate held-out results but reduced F1 for 10 classes; the original checkpoint remains installed per the no-degradation requirement. Both experiments are exploratory because this test split has already been inspected. Reproduce the comparisons with `python -m scripts.evaluate_esc50_postprocessing` and `python -m scripts.finetune_esc50`; see `reports/esc50/improvement_review.json` for the decision.
+
+## Independent completion checks
+
+The shared app shell now offers taxonomy search, a validated in-memory `AudioPacket`, original audio playback, waveform and spectrogram, all trained-class scores, and a downloadable classification-only report. The ANC Studio and Quantum Lab show their integration status until Rayna and Trisha provide real module outputs. A near-silence guard suppresses hallucinated labels on input with normalized RMS below 0.0001; the audit found no ESC-50 source clip below that level. White-noise stress audio can still receive a research-candidate label, so the app makes no open-set recognition claim.
+
+The held-out synthetic-mixture evaluation is separate from the isolated-clip benchmark. It uses the existing checkpoint and fixed thresholds on mixtures constructed only from their assigned source-group split, with source stems saved locally. The resulting poor overlap performance is disclosed in `reports/esc50/heldout_mixture_metrics.json`; it is not a source-separation or ANC score. Source-group bootstrap intervals and repeated-seed results are recorded separately under `reports/esc50/`. The editable `per_class_results.csv` and `saanvi_result_summary.png` are generated from saved metrics.
+
+One user-supplied 30.336-second microphone recording with reported overlapping talking, background music and a moving train was tested with the unchanged checkpoint. The app-equivalent first four seconds returned no detection. A diagnostic scan of all 15 overlapping four-second windows missed `Train` throughout and falsely marked `Laughter` in three windows. Speech and music have no trained output in this checkpoint. This is one failure example, not a real-world accuracy estimate; see [the microphone validation note](docs/MICROPHONE_VALIDATION.md). To run the same local check on your own WAV, MP4 or M4A file, use `python -m scripts.evaluate_microphone_audio PATH_TO_AUDIO --expected 'human description'`. MP4/M4A decoding needs optional `imageio-ffmpeg`. Keep recordings and generated reports in ignored `artifacts/` rather than committing them.
+
+Use `requirements-lock-win-py312.txt` and [the environment note](docs/ENVIRONMENT.md) to reproduce this Windows/Python 3.12 setup. The [architecture and module boundaries](docs/SAANVI_ARCHITECTURE.md), [Rayna's schema](data/schemas/sound_context.schema.json), and [final research handoff](docs/SAANVI_FINAL_HANDOFF.md) are versioned alongside the code.
+
+```powershell
+python -m scripts.evaluate_edge_cases
+python -m scripts.evaluate_esc50_mixtures
+python -m scripts.bootstrap_esc50
+python -m scripts.repeat_seed_esc50
+python -m scripts.export_per_class_results
+python -m scripts.plot_saanvi_summary
+python -m scripts.make_integration_fixture
+python -m scripts.verify_saanvi_release
+$env:PYTHONPATH='src;.'
+python -m unittest discover -s tests
+streamlit run app.py
+```

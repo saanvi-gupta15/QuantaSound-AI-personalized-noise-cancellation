@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "audio_id": "synthetic_two_tone_001",
+  "sample_rate": 16000,
+  "channels": 1,
+  "samples": 64000,
+  "duration_s": 4.0,
+  "scaling": "float32_unit_range",
+  "mode": "controlled_reference",
+  "split": "fixture",
+  "taxonomy_version": "audioset-527",
+  "artifact_uri": "mixture.wav",
+  "source_description": "Generated 220 Hz desired and 500 Hz unwanted tones. These are signal-processing fixtures, not real labeled sound events.",
+  "sources": [
+    {
+      "source_id": "src_desired",
+      "class_id": null,
+      "stem_uri": "desired_stem.wav",
+      "reference_uri": null,
+      "gain": 1.0,
+      "delay_samples": 0
+    },
+    {
+      "source_id": "src_unwanted",
+      "class_id": null,
+      "stem_uri": "unwanted_stem.wav",
+      "reference_uri": "correlated_reference.wav",
+      "gain": 1.0,
+      "delay_samples": 0
+    }
+  ],
+  "sha256": {
+    "mixture": "b7c905891772c79327fcffd152be9a76b69b568ac26249af967f985c6cfc4f55",
+    "desired_stem": "86a270958e2d181cb68babe51543152216c5d60caa7e11d4f80e0e1e4643f2d1",
+    "unwanted_stem": "7ca49963f998c8a94806c20137b2abbc48cfce5f0c171c7b3f43530086653d76",
+    "correlated_reference": "7ca49963f998c8a94806c20137b2abbc48cfce5f0c171c7b3f43530086653d76"
+  }
+}

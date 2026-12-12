@@ -10,14 +10,20 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from .features import log_mel_spectrogram
+from .features import log_mel_spectrogram, resample_mono
 from .model import QuantaSoundCNN
 
 
 def load_model(checkpoint_path: Path, taxonomy_path: Path, device: str | None = None):
-    taxonomy=list(csv.DictReader(taxonomy_path.open(encoding="utf-8",newline="")))
+    with taxonomy_path.open(encoding="utf-8", newline="") as stream:
+        taxonomy = list(csv.DictReader(stream))
     target_device=torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
     checkpoint=torch.load(checkpoint_path,map_location=target_device,weights_only=True)
+    checkpoint=dict(checkpoint)
+    checkpoint_digest=hashlib.sha256(checkpoint_path.read_bytes()).hexdigest()
+    checkpoint["model_version"]=f"esc50-cnn-{checkpoint_digest[:12]}"
+    taxonomy_digest=hashlib.sha256(taxonomy_path.read_bytes()).hexdigest()
+    checkpoint["taxonomy_version"]=f"audioset-527-{taxonomy_digest[:12]}"
     ids=[row["class_id"] for row in taxonomy]
     if ids != checkpoint["class_ids"]:
         raise ValueError("Checkpoint class order does not match the current taxonomy")
@@ -32,9 +38,21 @@ def load_model(checkpoint_path: Path, taxonomy_path: Path, device: str | None = 
 def predict_audio(audio: np.ndarray, sample_rate: int, model, checkpoint: dict,
                   taxonomy: list[dict[str,str]], device: torch.device) -> dict:
     started=time.perf_counter()
-    features=log_mel_spectrogram(audio,sample_rate)
-    with torch.inference_mode():
-        probabilities=torch.sigmoid(model(features.unsqueeze(0).to(device))).cpu().numpy()[0]
+    samples=np.asarray(audio)
+    if np.issubdtype(samples.dtype,np.integer):
+        scale=max(abs(np.iinfo(samples.dtype).min),np.iinfo(samples.dtype).max)
+        samples=samples.astype(np.float32)/scale
+    else:
+        samples=samples.astype(np.float32)
+    mono=resample_mono(samples,sample_rate,sample_rate)
+    rms=float(np.sqrt(np.mean(np.square(mono,dtype=np.float64))))
+    silence=rms < 1e-4
+    if silence:
+        probabilities=np.zeros(len(taxonomy),dtype=np.float32)
+    else:
+        features=log_mel_spectrogram(samples,sample_rate)
+        with torch.inference_mode():
+            probabilities=torch.sigmoid(model(features.unsqueeze(0).to(device))).cpu().numpy()[0]
     thresholds=checkpoint["thresholds"]
     predictions=[]; uncertain=[]
     trained_ids=set(checkpoint.get("trained_class_ids", checkpoint.get("class_ids", [row["class_id"] for row in taxonomy])))
@@ -51,10 +69,13 @@ def predict_audio(audio: np.ndarray, sample_rate: int, model, checkpoint: dict,
             uncertain.append({"class_id":row["class_id"],"display_name":row["display_name"],
                               "probability":float(probability),"threshold":float(threshold),
                               "recognition_status":row["recognition_status"]})
-    return {"schema_version":"1.0","sample_rate":16000,"taxonomy_version":"audioset-527",
+    return {"schema_version":"1.0","sample_rate":16000,
+            "taxonomy_version":checkpoint.get("taxonomy_version","audioset-527"),
             "trained_class_ids":sorted(trained_ids),
-            "model_version":"team-trained-cnn","predictions":predictions,
+            "model_version":checkpoint.get("model_version","team-trained-cnn"),"predictions":predictions,
             "uncertain_candidates":uncertain,"uncertain":bool(uncertain),
+            "input_status":"silence" if silence else "ok",
+            "input_rms":rms,
             "probabilities":{row["class_id"]:float(value) for row,value in zip(taxonomy,probabilities)
                              if row["class_id"] in trained_ids},
             "inference_ms":(time.perf_counter()-started)*1000}
@@ -130,7 +151,9 @@ def predict_for_processing(audio: np.ndarray, sample_rate: int, audio_id: str | 
         "probabilities_by_class_id": result["probabilities"],
         "detected_sounds": [item["noise_type"] for item in candidates],
         "detections": candidates,
-        "status": (primary["recognition_status"] if primary else "no_detection"),
+        "status": ("silence" if result["input_status"] == "silence" else
+                   primary["recognition_status"] if primary else "no_detection"),
+        "input_rms": result["input_rms"],
         # Classifier scores cannot establish a correlated reference or safe
         # processing configuration; Rayna must make that decision downstream.
         "automatic_control_allowed": False,

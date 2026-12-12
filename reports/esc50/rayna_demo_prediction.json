@@ -131,8 +131,9 @@
     }
   ],
   "status": "research_candidate",
+  "input_rms": 0.12630019636620313,
   "automatic_control_allowed": false,
-  "model_version": "team-trained-cnn",
-  "taxonomy_version": "audioset-527",
-  "inference_ms": 50.440800143405795
+  "model_version": "esc50-cnn-a1a5f8e3f6f5",
+  "taxonomy_version": "audioset-527-546ce3796e73",
+  "inference_ms": 96.0027000401169
 }

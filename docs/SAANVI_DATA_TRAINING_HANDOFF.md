@@ -8,7 +8,7 @@ Official ESC-50 contains 2,000 five-second clips across 50 categories. This expe
 
 There are 1,880 source clips: 1,122 train, 375 validation and 383 test. A deterministic grouped split (seed 458 selected using label balance only) keeps original Freesound source IDs together. This differs from the published ESC-50 five-fold benchmark. At least three positive clips per class appear in each holdout, but some supports are very small. Source grouping does not guarantee disjoint uploaders, devices or environments.
 
-Training adds 150 two-to-four-source synthetic mixtures. All mixture sources come from training groups. Exact scaled stems, source ordering, crop starts, gains and SNRs are retained locally. Additional validation/test mixtures were generated for future research but are not included in this experiment's evaluation.
+Training adds 150 two-to-four-source synthetic mixtures. All mixture sources come from training groups. Exact scaled stems, source ordering, crop starts, gains and SNRs are retained locally. Additional validation/test mixtures were kept out of checkpoint selection and evaluated later as a separate diagnostic: test micro F1 0.1670 and mAP 0.2983. This reveals weak performance on synthetic overlap.
 
 The custom four-block CNN has 527 outputs; only 47 have positive training evidence. Log-Mel preprocessing, random initialization and masked BCE are implemented locally. Missing labels outside the mapped subset are ignored. Within ESC-50's mapped categories, the assigned category supplies a benchmark target and the others are treated as benchmark negatives. This is an explicit single-category dataset assumption, not exhaustive human verification that secondary events are absent.
 
@@ -25,7 +25,7 @@ Scores are for this source-group split and mapped category task. They are not pu
 
 ## Verification and artifacts
 
-All 15 automated tests passed, and all 2,030 manifest rows passed JSON Schema validation. Source hashes matched; no source-group leakage or cross-split mixtures were detected. Saved stems reconstruct mixtures exactly; maximum recorded SNR discrepancy was below 0.000001 dB.
+The current automated suite passes, and all 2,030 experiment-manifest rows passed JSON Schema validation. Source hashes matched; no source-group leakage or cross-split mixtures were detected. Saved stems reconstruct mixtures exactly; maximum recorded SNR discrepancy was below 0.000001 dB. The standalone controlled-reference fixture also reconstructs exactly.
 
 - `reports/esc50/cnn_metrics.json`: configuration, hashes, losses, validation/test metrics, per-class confusion counts and timing.
 - `reports/esc50/random_forest_metrics.json`: comparison metrics using the same observations.
@@ -39,6 +39,6 @@ All 15 automated tests passed, and all 2,030 manifest rows passed JSON Schema va
 
 Ayantika can use these artifacts for the data/method/results sections and failure analysis. Rayna can use the saved mixture stems as controlled references for her DSP experiments, and the classifier interface for sound scores. Trisha can consume classifier outputs and configuration metadata for her optimizer simulation.
 
-No classes are promoted to validated recognition from this single small-dataset experiment. The app displays research candidates for trained classes only. More independent recordings, multiple training seeds, real multi-label soundscapes and external microphone evaluation are still required for dependable app claims. A live microphone/device check requires the actual demo setup. A larger multi-label dataset such as FSD50K would expand coverage, but its official 24.7 GB download exceeded available workspace storage.
+No classes are promoted to validated recognition from this small-dataset experiment. The app displays research candidates for trained classes only. Additional random-seed runs and a source-group bootstrap now measure experimental variability; they do not substitute for independent real multi-label soundscapes and an external microphone evaluation. A live microphone/device check requires the actual demo setup. Dataset expansion is deferred; ESC-50 remains the selected research dataset.
 
 These results establish a real data/training/evaluation pipeline for Saanvi. They do not establish universal recognition, source separation, live denoising, physical ANC, adaptive preference learning or quantum advantage. Those remain distinct integration and validation responsibilities.

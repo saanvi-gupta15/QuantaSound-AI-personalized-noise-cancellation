@@ -1,0 +1,849 @@
+{
+  "protocol": "Three random initialization seeds on the same grouped ESC-50 split; 12-epoch maximum, validation-loss checkpoint, validation-tuned per-class thresholds.",
+  "warning": "Test set had been inspected previously. Seed range is descriptive, not an unbiased confidence interval or official ESC-50 five-fold benchmark.",
+  "manifest_sha256": "8c6cb15df0c0d896d0b136a7affa5e201d0f8907e49fd9c2b1dd0349cb33f480",
+  "deployed_checkpoint_unchanged": true,
+  "seeds": [
+    {
+      "seed": 42,
+      "test_micro_f1": 0.41371158392434987,
+      "test_macro_f1": 0.4114409510502595,
+      "test_mAP": 0.4961609493245768,
+      "test_top1_accuracy": 0.5065274151436031
+    },
+    {
+      "seed": 43,
+      "epochs_run": 12,
+      "best_validation_loss": 0.06734825468932588,
+      "validation_micro_f1": 0.46733668341708545,
+      "validation_mAP": 0.5015098703402167,
+      "test_micro_f1": 0.4463840399002494,
+      "test_macro_f1": 0.432684552521885,
+      "test_mAP": 0.48429456558990813,
+      "test_top1_correct": 159,
+      "test_top1_accuracy": 0.4151436031331593,
+      "test_examples": 383,
+      "trained_per_class": [
+        {
+          "class_id": "/m/012xff",
+          "display_name": "Toothbrush",
+          "support": 4,
+          "f1": 0.6153846153846154,
+          "average_precision": 0.95
+        },
+        {
+          "class_id": "/m/01b82r",
+          "display_name": "Sawing",
+          "support": 8,
+          "f1": 0.9333333333333333,
+          "average_precision": 0.9659090909090909
+        },
+        {
+          "class_id": "/m/01b_21",
+          "display_name": "Cough",
+          "support": 10,
+          "f1": 0.14285714285714285,
+          "average_precision": 0.2551790542033591
+        },
+        {
+          "class_id": "/m/01d3sd",
+          "display_name": "Snoring",
+          "support": 7,
+          "f1": 0.46153846153846156,
+          "average_precision": 0.6684782608695652
+        },
+        {
+          "class_id": "/m/01hsr_",
+          "display_name": "Sneeze",
+          "support": 8,
+          "f1": 0.0,
+          "average_precision": 0.29163587637852345
+        },
+        {
+          "class_id": "/m/01j3sz",
+          "display_name": "Laughter",
+          "support": 10,
+          "f1": 0.43478260869565216,
+          "average_precision": 0.526482310008417
+        },
+        {
+          "class_id": "/m/01j4z9",
+          "display_name": "Chainsaw",
+          "support": 13,
+          "f1": 0.5454545454545454,
+          "average_precision": 0.5488659701323341
+        },
+        {
+          "class_id": "/m/01jt3m",
+          "display_name": "Toilet flush",
+          "support": 11,
+          "f1": 0.42105263157894735,
+          "average_precision": 0.5055062318573476
+        },
+        {
+          "class_id": "/m/01m2v",
+          "display_name": "Computer keyboard",
+          "support": 9,
+          "f1": 0.47619047619047616,
+          "average_precision": 0.5230466011772728
+        },
+        {
+          "class_id": "/m/01xq0k1",
+          "display_name": "Cattle, bovinae",
+          "support": 8,
+          "f1": 0.4,
+          "average_precision": 0.3853896103896104
+        },
+        {
+          "class_id": "/m/01yrx",
+          "display_name": "Cat",
+          "support": 9,
+          "f1": 0.14285714285714285,
+          "average_precision": 0.25771850542761904
+        },
+        {
+          "class_id": "/m/020bb7",
+          "display_name": "Bird vocalization, bird call, bird song",
+          "support": 6,
+          "f1": 0.3076923076923077,
+          "average_precision": 0.35366705366705364
+        },
+        {
+          "class_id": "/m/02_41",
+          "display_name": "Fire",
+          "support": 8,
+          "f1": 0.6666666666666666,
+          "average_precision": 0.6814005866331447
+        },
+        {
+          "class_id": "/m/02mk9",
+          "display_name": "Engine",
+          "support": 10,
+          "f1": 0.16666666666666666,
+          "average_precision": 0.41098474364278814
+        },
+        {
+          "class_id": "/m/034srq",
+          "display_name": "Waves, surf",
+          "support": 9,
+          "f1": 0.48484848484848486,
+          "average_precision": 0.3321660108037817
+        },
+        {
+          "class_id": "/m/03kmc9",
+          "display_name": "Siren",
+          "support": 8,
+          "f1": 0.34782608695652173,
+          "average_precision": 0.27282128982128984
+        },
+        {
+          "class_id": "/m/03m9d0z",
+          "display_name": "Wind",
+          "support": 13,
+          "f1": 0.64,
+          "average_precision": 0.6950924075924076
+        },
+        {
+          "class_id": "/m/03vt0",
+          "display_name": "Insect",
+          "support": 8,
+          "f1": 0.7692307692307693,
+          "average_precision": 0.7416294642857143
+        },
+        {
+          "class_id": "/m/03w41f",
+          "display_name": "Church bell",
+          "support": 6,
+          "f1": 0.8333333333333334,
+          "average_precision": 0.9055555555555554
+        },
+        {
+          "class_id": "/m/046dlr",
+          "display_name": "Alarm clock",
+          "support": 8,
+          "f1": 0.5,
+          "average_precision": 0.8647186147186148
+        },
+        {
+          "class_id": "/m/04s8yn",
+          "display_name": "Crow",
+          "support": 5,
+          "f1": 0.0,
+          "average_precision": 0.09462529274004683
+        },
+        {
+          "class_id": "/m/068zj",
+          "display_name": "Pig",
+          "support": 6,
+          "f1": 0.24,
+          "average_precision": 0.11735027223230489
+        },
+        {
+          "class_id": "/m/06mb1",
+          "display_name": "Rain",
+          "support": 10,
+          "f1": 0.7368421052631579,
+          "average_precision": 0.849810606060606
+        },
+        {
+          "class_id": "/m/07bgp",
+          "display_name": "Sheep",
+          "support": 9,
+          "f1": 0.4666666666666667,
+          "average_precision": 0.4441230544678821
+        },
+        {
+          "class_id": "/m/07jdr",
+          "display_name": "Train",
+          "support": 3,
+          "f1": 0.4,
+          "average_precision": 0.2550505050505051
+        },
+        {
+          "class_id": "/m/07pbtc8",
+          "display_name": "Walk, footsteps",
+          "support": 9,
+          "f1": 0.3076923076923077,
+          "average_precision": 0.4373386534423309
+        },
+        {
+          "class_id": "/m/07prgkl",
+          "display_name": "Pour",
+          "support": 8,
+          "f1": 0.5555555555555556,
+          "average_precision": 0.5577006520311474
+        },
+        {
+          "class_id": "/m/07qc9xj",
+          "display_name": "Clicking",
+          "support": 9,
+          "f1": 0.4,
+          "average_precision": 0.43722943722943725
+        },
+        {
+          "class_id": "/m/07qh7jl",
+          "display_name": "Creak",
+          "support": 6,
+          "f1": 0.0,
+          "average_precision": 0.15899970243190584
+        },
+        {
+          "class_id": "/m/07qjznt",
+          "display_name": "Tick",
+          "support": 5,
+          "f1": 0.3333333333333333,
+          "average_precision": 0.5847222222222221
+        },
+        {
+          "class_id": "/m/07qn5dc",
+          "display_name": "Crowing, cock-a-doodle-doo",
+          "support": 7,
+          "f1": 0.5333333333333333,
+          "average_precision": 0.564172335600907
+        },
+        {
+          "class_id": "/m/07r4wb8",
+          "display_name": "Knock",
+          "support": 8,
+          "f1": 0.6153846153846154,
+          "average_precision": 0.7441433566433566
+        },
+        {
+          "class_id": "/m/07r5v4s",
+          "display_name": "Drip",
+          "support": 4,
+          "f1": 0.5714285714285714,
+          "average_precision": 0.40625
+        },
+        {
+          "class_id": "/m/07rn7sz",
+          "display_name": "Shatter",
+          "support": 7,
+          "f1": 0.42857142857142855,
+          "average_precision": 0.3161305277846631
+        },
+        {
+          "class_id": "/m/0912c9",
+          "display_name": "Vehicle horn, car horn, honking",
+          "support": 8,
+          "f1": 0.2,
+          "average_precision": 0.20468407800724872
+        },
+        {
+          "class_id": "/m/09b5t",
+          "display_name": "Chicken, rooster",
+          "support": 8,
+          "f1": 0.2857142857142857,
+          "average_precision": 0.39820727679183565
+        },
+        {
+          "class_id": "/m/09ct_",
+          "display_name": "Helicopter",
+          "support": 7,
+          "f1": 0.25,
+          "average_precision": 0.2683868762816131
+        },
+        {
+          "class_id": "/m/09ld4",
+          "display_name": "Frog",
+          "support": 10,
+          "f1": 0.42857142857142855,
+          "average_precision": 0.5300728991428342
+        },
+        {
+          "class_id": "/m/09xqv",
+          "display_name": "Cricket",
+          "support": 11,
+          "f1": 0.4375,
+          "average_precision": 0.32066405611305837
+        },
+        {
+          "class_id": "/m/0bt9lr",
+          "display_name": "Dog",
+          "support": 11,
+          "f1": 0.5263157894736842,
+          "average_precision": 0.5981186100354456
+        },
+        {
+          "class_id": "/m/0cmf2",
+          "display_name": "Fixed-wing aircraft, airplane",
+          "support": 4,
+          "f1": 0.18181818181818182,
+          "average_precision": 0.14354395604395606
+        },
+        {
+          "class_id": "/m/0d31p",
+          "display_name": "Vacuum cleaner",
+          "support": 13,
+          "f1": 0.6,
+          "average_precision": 0.5722551358161438
+        },
+        {
+          "class_id": "/m/0g6b5",
+          "display_name": "Fireworks",
+          "support": 3,
+          "f1": 0.5,
+          "average_precision": 0.3887667887667887
+        },
+        {
+          "class_id": "/m/0jb2l",
+          "display_name": "Thunderstorm",
+          "support": 6,
+          "f1": 0.4,
+          "average_precision": 0.5757575757575758
+        },
+        {
+          "class_id": "/m/0l15bq",
+          "display_name": "Clapping",
+          "support": 12,
+          "f1": 0.8571428571428571,
+          "average_precision": 0.930753154891086
+        },
+        {
+          "class_id": "/m/0lyf6",
+          "display_name": "Breathing",
+          "support": 9,
+          "f1": 0.32,
+          "average_precision": 0.1794597980913284
+        },
+        {
+          "class_id": "/t/dd00002",
+          "display_name": "Baby cry, infant cry",
+          "support": 12,
+          "f1": 0.47058823529411764,
+          "average_precision": 0.5472805209759668
+        }
+      ],
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.15931477379053832,
+          "validation_loss": 0.0929964492097497
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.10849507739767432,
+          "validation_loss": 0.08709690750886996
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.1021111948415637,
+          "validation_loss": 0.08132782919953267
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.09890783904120326,
+          "validation_loss": 0.0806302900115649
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.09579217992722988,
+          "validation_loss": 0.07539671131720145
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.09262480428442359,
+          "validation_loss": 0.07348928010712068
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.09048967561684548,
+          "validation_loss": 0.07406524196267128
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.08768597086891532,
+          "validation_loss": 0.06849862557525437
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.0844384799245745,
+          "validation_loss": 0.06734825468932588
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.08424408482387662,
+          "validation_loss": 0.07010525930672884
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.08189596869051456,
+          "validation_loss": 0.06784530309960246
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.07989403479732574,
+          "validation_loss": 0.06736607089017828
+        }
+      ]
+    },
+    {
+      "seed": 44,
+      "epochs_run": 12,
+      "best_validation_loss": 0.06480192843203743,
+      "validation_micro_f1": 0.4817150063051702,
+      "validation_mAP": 0.5092447901851969,
+      "test_micro_f1": 0.42213642213642216,
+      "test_macro_f1": 0.40144496248003786,
+      "test_mAP": 0.5048760847131233,
+      "test_top1_correct": 175,
+      "test_top1_accuracy": 0.45691906005221933,
+      "test_examples": 383,
+      "trained_per_class": [
+        {
+          "class_id": "/m/012xff",
+          "display_name": "Toothbrush",
+          "support": 4,
+          "f1": 0.7272727272727273,
+          "average_precision": 1.0
+        },
+        {
+          "class_id": "/m/01b82r",
+          "display_name": "Sawing",
+          "support": 8,
+          "f1": 0.7692307692307693,
+          "average_precision": 0.9861111111111112
+        },
+        {
+          "class_id": "/m/01b_21",
+          "display_name": "Cough",
+          "support": 10,
+          "f1": 0.3,
+          "average_precision": 0.26641630470608385
+        },
+        {
+          "class_id": "/m/01d3sd",
+          "display_name": "Snoring",
+          "support": 7,
+          "f1": 0.4,
+          "average_precision": 0.6008727831308476
+        },
+        {
+          "class_id": "/m/01hsr_",
+          "display_name": "Sneeze",
+          "support": 8,
+          "f1": 0.37037037037037035,
+          "average_precision": 0.2792243373413195
+        },
+        {
+          "class_id": "/m/01j3sz",
+          "display_name": "Laughter",
+          "support": 10,
+          "f1": 0.3076923076923077,
+          "average_precision": 0.5257218836768346
+        },
+        {
+          "class_id": "/m/01j4z9",
+          "display_name": "Chainsaw",
+          "support": 13,
+          "f1": 0.47058823529411764,
+          "average_precision": 0.5978555380399591
+        },
+        {
+          "class_id": "/m/01jt3m",
+          "display_name": "Toilet flush",
+          "support": 11,
+          "f1": 0.4,
+          "average_precision": 0.6016682551691838
+        },
+        {
+          "class_id": "/m/01m2v",
+          "display_name": "Computer keyboard",
+          "support": 9,
+          "f1": 0.47619047619047616,
+          "average_precision": 0.5633326807425478
+        },
+        {
+          "class_id": "/m/01xq0k1",
+          "display_name": "Cattle, bovinae",
+          "support": 8,
+          "f1": 0.625,
+          "average_precision": 0.4630349325471277
+        },
+        {
+          "class_id": "/m/01yrx",
+          "display_name": "Cat",
+          "support": 9,
+          "f1": 0.14285714285714285,
+          "average_precision": 0.23507606228194466
+        },
+        {
+          "class_id": "/m/020bb7",
+          "display_name": "Bird vocalization, bird call, bird song",
+          "support": 6,
+          "f1": 0.0,
+          "average_precision": 0.2503136200716846
+        },
+        {
+          "class_id": "/m/02_41",
+          "display_name": "Fire",
+          "support": 8,
+          "f1": 0.7142857142857143,
+          "average_precision": 0.7630434782608695
+        },
+        {
+          "class_id": "/m/02mk9",
+          "display_name": "Engine",
+          "support": 10,
+          "f1": 0.3076923076923077,
+          "average_precision": 0.48657591977359416
+        },
+        {
+          "class_id": "/m/034srq",
+          "display_name": "Waves, surf",
+          "support": 9,
+          "f1": 0.48,
+          "average_precision": 0.39878529950993724
+        },
+        {
+          "class_id": "/m/03kmc9",
+          "display_name": "Siren",
+          "support": 8,
+          "f1": 0.35294117647058826,
+          "average_precision": 0.35549044971892757
+        },
+        {
+          "class_id": "/m/03m9d0z",
+          "display_name": "Wind",
+          "support": 13,
+          "f1": 0.5263157894736842,
+          "average_precision": 0.8079024756685924
+        },
+        {
+          "class_id": "/m/03vt0",
+          "display_name": "Insect",
+          "support": 8,
+          "f1": 0.5454545454545454,
+          "average_precision": 0.6741165611814346
+        },
+        {
+          "class_id": "/m/03w41f",
+          "display_name": "Church bell",
+          "support": 6,
+          "f1": 0.7272727272727273,
+          "average_precision": 0.8374999999999999
+        },
+        {
+          "class_id": "/m/046dlr",
+          "display_name": "Alarm clock",
+          "support": 8,
+          "f1": 0.5714285714285714,
+          "average_precision": 0.5955357142857143
+        },
+        {
+          "class_id": "/m/04s8yn",
+          "display_name": "Crow",
+          "support": 5,
+          "f1": 0.0,
+          "average_precision": 0.07714974248808835
+        },
+        {
+          "class_id": "/m/068zj",
+          "display_name": "Pig",
+          "support": 6,
+          "f1": 0.3157894736842105,
+          "average_precision": 0.47799422799422797
+        },
+        {
+          "class_id": "/m/06mb1",
+          "display_name": "Rain",
+          "support": 10,
+          "f1": 0.7,
+          "average_precision": 0.8041532498509242
+        },
+        {
+          "class_id": "/m/07bgp",
+          "display_name": "Sheep",
+          "support": 9,
+          "f1": 0.0,
+          "average_precision": 0.39706667564050785
+        },
+        {
+          "class_id": "/m/07jdr",
+          "display_name": "Train",
+          "support": 3,
+          "f1": 0.25,
+          "average_precision": 0.4699074074074074
+        },
+        {
+          "class_id": "/m/07pbtc8",
+          "display_name": "Walk, footsteps",
+          "support": 9,
+          "f1": 0.6086956521739131,
+          "average_precision": 0.5989645195675347
+        },
+        {
+          "class_id": "/m/07prgkl",
+          "display_name": "Pour",
+          "support": 8,
+          "f1": 0.5882352941176471,
+          "average_precision": 0.8317401960784314
+        },
+        {
+          "class_id": "/m/07qc9xj",
+          "display_name": "Clicking",
+          "support": 9,
+          "f1": 0.4,
+          "average_precision": 0.30598628340224976
+        },
+        {
+          "class_id": "/m/07qh7jl",
+          "display_name": "Creak",
+          "support": 6,
+          "f1": 0.0,
+          "average_precision": 0.10469659674066038
+        },
+        {
+          "class_id": "/m/07qjznt",
+          "display_name": "Tick",
+          "support": 5,
+          "f1": 0.4,
+          "average_precision": 0.4495454545454546
+        },
+        {
+          "class_id": "/m/07qn5dc",
+          "display_name": "Crowing, cock-a-doodle-doo",
+          "support": 7,
+          "f1": 0.5714285714285714,
+          "average_precision": 0.5451298701298701
+        },
+        {
+          "class_id": "/m/07r4wb8",
+          "display_name": "Knock",
+          "support": 8,
+          "f1": 0.5454545454545454,
+          "average_precision": 0.8874007936507936
+        },
+        {
+          "class_id": "/m/07r5v4s",
+          "display_name": "Drip",
+          "support": 4,
+          "f1": 0.18181818181818182,
+          "average_precision": 0.3492753623188406
+        },
+        {
+          "class_id": "/m/07rn7sz",
+          "display_name": "Shatter",
+          "support": 7,
+          "f1": 0.0,
+          "average_precision": 0.290460729746444
+        },
+        {
+          "class_id": "/m/0912c9",
+          "display_name": "Vehicle horn, car horn, honking",
+          "support": 8,
+          "f1": 0.15384615384615385,
+          "average_precision": 0.13557613326654383
+        },
+        {
+          "class_id": "/m/09b5t",
+          "display_name": "Chicken, rooster",
+          "support": 8,
+          "f1": 0.16666666666666666,
+          "average_precision": 0.3369006035655767
+        },
+        {
+          "class_id": "/m/09ct_",
+          "display_name": "Helicopter",
+          "support": 7,
+          "f1": 0.375,
+          "average_precision": 0.28672782244210815
+        },
+        {
+          "class_id": "/m/09ld4",
+          "display_name": "Frog",
+          "support": 10,
+          "f1": 0.5714285714285714,
+          "average_precision": 0.5830264170885745
+        },
+        {
+          "class_id": "/m/09xqv",
+          "display_name": "Cricket",
+          "support": 11,
+          "f1": 0.4444444444444444,
+          "average_precision": 0.4618084233301625
+        },
+        {
+          "class_id": "/m/0bt9lr",
+          "display_name": "Dog",
+          "support": 11,
+          "f1": 0.56,
+          "average_precision": 0.6404531211760127
+        },
+        {
+          "class_id": "/m/0cmf2",
+          "display_name": "Fixed-wing aircraft, airplane",
+          "support": 4,
+          "f1": 0.16666666666666666,
+          "average_precision": 0.18598227752639518
+        },
+        {
+          "class_id": "/m/0d31p",
+          "display_name": "Vacuum cleaner",
+          "support": 13,
+          "f1": 0.6666666666666666,
+          "average_precision": 0.68651375102044
+        },
+        {
+          "class_id": "/m/0g6b5",
+          "display_name": "Fireworks",
+          "support": 3,
+          "f1": 0.5,
+          "average_precision": 0.41369863013698627
+        },
+        {
+          "class_id": "/m/0jb2l",
+          "display_name": "Thunderstorm",
+          "support": 6,
+          "f1": 0.5,
+          "average_precision": 0.5372086247086247
+        },
+        {
+          "class_id": "/m/0l15bq",
+          "display_name": "Clapping",
+          "support": 12,
+          "f1": 0.5,
+          "average_precision": 0.7953558217145175
+        },
+        {
+          "class_id": "/m/0lyf6",
+          "display_name": "Breathing",
+          "support": 9,
+          "f1": 0.15384615384615385,
+          "average_precision": 0.24082382351116202
+        },
+        {
+          "class_id": "/t/dd00002",
+          "display_name": "Baby cry, infant cry",
+          "support": 12,
+          "f1": 0.3333333333333333,
+          "average_precision": 0.5470520152505446
+        }
+      ],
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.16333445264026522,
+          "validation_loss": 0.09431463821480672
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.10992436474189163,
+          "validation_loss": 0.08725312352180481
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.10513740750029683,
+          "validation_loss": 0.08483666678269704
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.10063150636851788,
+          "validation_loss": 0.07928563343981902
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.09686424247920514,
+          "validation_loss": 0.07568932759265105
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.09512303937226534,
+          "validation_loss": 0.07675181360294421
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.09248406467959285,
+          "validation_loss": 0.07073498299966256
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.08944912808947265,
+          "validation_loss": 0.07054274436086416
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.08856452680192888,
+          "validation_loss": 0.07018434799586733
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.08518344680778682,
+          "validation_loss": 0.06480192843203743
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.08299059802666306,
+          "validation_loss": 0.06591982099538048
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.08058098331093788,
+          "validation_loss": 0.06485740980133414
+        }
+      ]
+    }
+  ],
+  "aggregate": {
+    "test_micro_f1": {
+      "mean": 0.42741068198700716,
+      "min": 0.41371158392434987,
+      "max": 0.4463840399002494
+    },
+    "test_macro_f1": {
+      "mean": 0.4151901553507274,
+      "min": 0.40144496248003786,
+      "max": 0.432684552521885
+    },
+    "test_mAP": {
+      "mean": 0.49511053320920273,
+      "min": 0.48429456558990813,
+      "max": 0.5048760847131233
+    },
+    "test_top1_accuracy": {
+      "mean": 0.4595300261096606,
+      "min": 0.4151436031331593,
+      "max": 0.5065274151436031
+    }
+  }
+}
