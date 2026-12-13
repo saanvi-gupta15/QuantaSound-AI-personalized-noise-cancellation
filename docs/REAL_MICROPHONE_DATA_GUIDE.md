@@ -1,0 +1,11 @@
+# What is needed to improve real microphone recognition
+
+The existing ESC-50 and selected FSD50K clips support controlled experiments, but the two supplied microphone mixtures show a domain gap. They are useful external failures, not enough material to train and independently validate a model for the demo device. Reusing them as both training and test audio would make a memorized result look like accuracy.
+
+For the next device-specific experiment, record **at least 20 distinct examples per target sound** (computer keyboard, music, siren, train and speech) from the microphone used for the demo. Include both a sound alone and the two requested overlaps (keyboard + music + siren; speech + music + train). Capture different source volumes, distances and rooms, plus quiet periods and other sounds that the model might confuse with the targets. Aim for at least **100 relevant negative examples per class** before making a validated recognition claim. These are starting evidence requirements, not a promise of a particular score.
+
+Keep each original recording session together. Do not cut one session into train and test pieces. Retain the original files and note the microphone/device, session, sample rate and whether a sound is faint or dominant. For each clip, add the approximate start and end time of every audible target sound. A class absent from a clip can be marked as a confirmed negative only after reviewing the entire clip; an unreviewed class remains unknown. The editable `data/manifests/demo_microphone_label_template.csv` shows the fields.
+
+Leave several new recording sessions entirely untouched for final testing. The two clips already used for debugging should remain diagnostic examples and should not be the sole success criterion. If source stems are available for a mixture, keep them; they help source-separation and ANC research, while classifier training can proceed with reviewed event labels and timestamps.
+
+Public datasets may supply breadth. The demo recordings are needed to measure whether that breadth transfers to the actual microphone and mixed soundscape. All model weights in this project continue to be trained by the team from random initialization; importing dataset audio does not import a model.

@@ -1,0 +1,79 @@
+{
+  "source": "https://huggingface.co/datasets/sumin0223/FSD50k/resolve/main",
+  "selection_seed": "2026-focus",
+  "targets": {
+    "Music": "/m/04rlf",
+    "Speech": "/m/09x0r",
+    "Computer keyboard": "/m/01m2v",
+    "Siren": "/m/03kmc9",
+    "Train": "/m/07jdr",
+    "Cat": "/m/01yrx"
+  },
+  "requested_per_class": {
+    "train": {
+      "Music": 120,
+      "Speech": 100,
+      "Computer keyboard": 90,
+      "Siren": 65,
+      "Train": 90,
+      "Cat": 80
+    },
+    "validation": {
+      "Music": 20,
+      "Speech": 20,
+      "Computer keyboard": 15,
+      "Siren": 10,
+      "Train": 15,
+      "Cat": 15
+    },
+    "test": {
+      "Music": 30,
+      "Speech": 30,
+      "Computer keyboard": 25,
+      "Siren": 25,
+      "Train": 25,
+      "Cat": 25
+    }
+  },
+  "selected_per_class": {
+    "train": {
+      "Music": 121,
+      "Speech": 101,
+      "Computer keyboard": 85,
+      "Siren": 57,
+      "Train": 90,
+      "Cat": 80
+    },
+    "validation": {
+      "Music": 20,
+      "Speech": 20,
+      "Computer keyboard": 15,
+      "Siren": 9,
+      "Train": 15,
+      "Cat": 15
+    },
+    "test": {
+      "Music": 37,
+      "Speech": 38,
+      "Computer keyboard": 25,
+      "Siren": 25,
+      "Train": 25,
+      "Cat": 25
+    }
+  },
+  "source_clips": 781,
+  "clips_by_split": {
+    "test": 156,
+    "train": 532,
+    "validation": 93
+  },
+  "licenses": {
+    "http://creativecommons.org/licenses/by/3.0/": 395,
+    "http://creativecommons.org/publicdomain/zero/1.0/": 386
+  },
+  "cross_dataset_exclusion": "All ESC-50 Freesound source IDs excluded",
+  "selection_policy": "Deterministic per-class subset, CC0/CC BY clips only; FSD50K official dev train/val and uploader-disjoint eval split.",
+  "label_limit": "Clip-level weak labels; only six focus classes treated as observed. Missing dev labels may still be incomplete.",
+  "crop_policy": "Up to four seconds selected by maximum waveform RMS; original source clips remain at upstream URL.",
+  "raw_audio_in_git": false
+}

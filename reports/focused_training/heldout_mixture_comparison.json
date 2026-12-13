@@ -1,0 +1,421 @@
+{
+  "protocol": "FSD50K source-disjoint synthetic mixtures; training used only train-source mixtures.",
+  "mixture_manifest_sha256": "36d2fd6b06bdea9cad933b8432e011d5c321fd59c1a04629c51994bc07742146",
+  "original_checkpoint_sha256": "a1a5f8e3f6f5ebc21139f47da12db09944c5a5e5a5410f880ab9fb15895ef0a1",
+  "candidate_checkpoint_sha256": "bc93934bf874ebe689364f01519e65af1aa44527f59199f8da19727af9446597",
+  "results": {
+    "validation": {
+      "examples": 80,
+      "original_shared_four": {
+        "micro_f1": 0.30656934306569344,
+        "macro_f1": 0.2796110665597434,
+        "mean_average_precision": 0.6092762103888036,
+        "per_class": {
+          "Cat": {
+            "precision": 0.18181818181818182,
+            "recall": 0.06896551724137931,
+            "f1": 0.1,
+            "support": 29,
+            "average_precision": 0.30774095603479223,
+            "confusion_matrix": {
+              "tn": 42,
+              "fp": 9,
+              "fn": 27,
+              "tp": 2
+            }
+          },
+          "Train": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 25,
+            "average_precision": 0.6522861341070644,
+            "confusion_matrix": {
+              "tn": 55,
+              "fp": 0,
+              "fn": 25,
+              "tp": 0
+            }
+          },
+          "Computer keyboard": {
+            "precision": 1.0,
+            "recall": 0.43333333333333335,
+            "f1": 0.6046511627906976,
+            "support": 30,
+            "average_precision": 0.9373568715618839,
+            "confusion_matrix": {
+              "tn": 50,
+              "fp": 0,
+              "fn": 17,
+              "tp": 13
+            }
+          },
+          "Siren": {
+            "precision": 0.6,
+            "recall": 0.3157894736842105,
+            "f1": 0.41379310344827586,
+            "support": 19,
+            "average_precision": 0.539720879851474,
+            "confusion_matrix": {
+              "tn": 57,
+              "fp": 4,
+              "fn": 13,
+              "tp": 6
+            }
+          }
+        }
+      },
+      "candidate_shared_four": {
+        "micro_f1": 0.5419354838709678,
+        "macro_f1": 0.5123250327276913,
+        "mean_average_precision": 0.7286614691378093,
+        "per_class": {
+          "Cat": {
+            "precision": 0.6,
+            "recall": 0.10344827586206896,
+            "f1": 0.17647058823529413,
+            "support": 29,
+            "average_precision": 0.5502711469663193,
+            "confusion_matrix": {
+              "tn": 49,
+              "fp": 2,
+              "fn": 26,
+              "tp": 3
+            }
+          },
+          "Train": {
+            "precision": 0.75,
+            "recall": 0.6,
+            "f1": 0.6666666666666666,
+            "support": 25,
+            "average_precision": 0.7672288847991087,
+            "confusion_matrix": {
+              "tn": 50,
+              "fp": 5,
+              "fn": 10,
+              "tp": 15
+            }
+          },
+          "Computer keyboard": {
+            "precision": 1.0,
+            "recall": 0.5666666666666667,
+            "f1": 0.723404255319149,
+            "support": 30,
+            "average_precision": 0.9590246743157186,
+            "confusion_matrix": {
+              "tn": 50,
+              "fp": 0,
+              "fn": 13,
+              "tp": 17
+            }
+          },
+          "Siren": {
+            "precision": 0.7,
+            "recall": 0.3684210526315789,
+            "f1": 0.4827586206896552,
+            "support": 19,
+            "average_precision": 0.6381211704700904,
+            "confusion_matrix": {
+              "tn": 58,
+              "fp": 3,
+              "fn": 12,
+              "tp": 7
+            }
+          }
+        }
+      },
+      "candidate_all_six": {
+        "micro_f1": 0.5555555555555556,
+        "macro_f1": 0.5325306513584124,
+        "mean_average_precision": 0.7258368028887441,
+        "per_class": {
+          "Speech": {
+            "precision": 0.75,
+            "recall": 0.4166666666666667,
+            "f1": 0.5357142857142857,
+            "support": 36,
+            "average_precision": 0.787291090762237,
+            "confusion_matrix": {
+              "tn": 39,
+              "fp": 5,
+              "fn": 21,
+              "tp": 15
+            }
+          },
+          "Cat": {
+            "precision": 0.6,
+            "recall": 0.10344827586206896,
+            "f1": 0.17647058823529413,
+            "support": 29,
+            "average_precision": 0.5502711469663193,
+            "confusion_matrix": {
+              "tn": 49,
+              "fp": 2,
+              "fn": 26,
+              "tp": 3
+            }
+          },
+          "Music": {
+            "precision": 0.6428571428571429,
+            "recall": 0.5806451612903226,
+            "f1": 0.6101694915254238,
+            "support": 31,
+            "average_precision": 0.6530838500189912,
+            "confusion_matrix": {
+              "tn": 39,
+              "fp": 10,
+              "fn": 13,
+              "tp": 18
+            }
+          },
+          "Train": {
+            "precision": 0.75,
+            "recall": 0.6,
+            "f1": 0.6666666666666666,
+            "support": 25,
+            "average_precision": 0.7672288847991087,
+            "confusion_matrix": {
+              "tn": 50,
+              "fp": 5,
+              "fn": 10,
+              "tp": 15
+            }
+          },
+          "Computer keyboard": {
+            "precision": 1.0,
+            "recall": 0.5666666666666667,
+            "f1": 0.723404255319149,
+            "support": 30,
+            "average_precision": 0.9590246743157186,
+            "confusion_matrix": {
+              "tn": 50,
+              "fp": 0,
+              "fn": 13,
+              "tp": 17
+            }
+          },
+          "Siren": {
+            "precision": 0.7,
+            "recall": 0.3684210526315789,
+            "f1": 0.4827586206896552,
+            "support": 19,
+            "average_precision": 0.6381211704700904,
+            "confusion_matrix": {
+              "tn": 58,
+              "fp": 3,
+              "fn": 12,
+              "tp": 7
+            }
+          }
+        }
+      }
+    },
+    "test": {
+      "examples": 80,
+      "original_shared_four": {
+        "micro_f1": 0.32432432432432434,
+        "macro_f1": 0.30399988497814584,
+        "mean_average_precision": 0.627211197298173,
+        "per_class": {
+          "Cat": {
+            "precision": 0.38461538461538464,
+            "recall": 0.18518518518518517,
+            "f1": 0.25,
+            "support": 27,
+            "average_precision": 0.39571768478241487,
+            "confusion_matrix": {
+              "tn": 45,
+              "fp": 8,
+              "fn": 22,
+              "tp": 5
+            }
+          },
+          "Train": {
+            "precision": 1.0,
+            "recall": 0.038461538461538464,
+            "f1": 0.07407407407407407,
+            "support": 26,
+            "average_precision": 0.5836319811565471,
+            "confusion_matrix": {
+              "tn": 54,
+              "fp": 0,
+              "fn": 25,
+              "tp": 1
+            }
+          },
+          "Computer keyboard": {
+            "precision": 1.0,
+            "recall": 0.2962962962962963,
+            "f1": 0.45714285714285713,
+            "support": 27,
+            "average_precision": 0.8639562587581934,
+            "confusion_matrix": {
+              "tn": 53,
+              "fp": 0,
+              "fn": 19,
+              "tp": 8
+            }
+          },
+          "Siren": {
+            "precision": 0.7142857142857143,
+            "recall": 0.3125,
+            "f1": 0.43478260869565216,
+            "support": 32,
+            "average_precision": 0.6655388644955366,
+            "confusion_matrix": {
+              "tn": 44,
+              "fp": 4,
+              "fn": 22,
+              "tp": 10
+            }
+          }
+        }
+      },
+      "candidate_shared_four": {
+        "micro_f1": 0.525,
+        "macro_f1": 0.5156734379512853,
+        "mean_average_precision": 0.7568981764037017,
+        "per_class": {
+          "Cat": {
+            "precision": 0.7142857142857143,
+            "recall": 0.18518518518518517,
+            "f1": 0.29411764705882354,
+            "support": 27,
+            "average_precision": 0.6217451578435271,
+            "confusion_matrix": {
+              "tn": 51,
+              "fp": 2,
+              "fn": 22,
+              "tp": 5
+            }
+          },
+          "Train": {
+            "precision": 0.8571428571428571,
+            "recall": 0.46153846153846156,
+            "f1": 0.6,
+            "support": 26,
+            "average_precision": 0.7323257745234144,
+            "confusion_matrix": {
+              "tn": 52,
+              "fp": 2,
+              "fn": 14,
+              "tp": 12
+            }
+          },
+          "Computer keyboard": {
+            "precision": 1.0,
+            "recall": 0.4444444444444444,
+            "f1": 0.6153846153846154,
+            "support": 27,
+            "average_precision": 0.9129180073578184,
+            "confusion_matrix": {
+              "tn": 53,
+              "fp": 0,
+              "fn": 15,
+              "tp": 12
+            }
+          },
+          "Siren": {
+            "precision": 0.8666666666666667,
+            "recall": 0.40625,
+            "f1": 0.5531914893617021,
+            "support": 32,
+            "average_precision": 0.7606037658900469,
+            "confusion_matrix": {
+              "tn": 46,
+              "fp": 2,
+              "fn": 19,
+              "tp": 13
+            }
+          }
+        }
+      },
+      "candidate_all_six": {
+        "micro_f1": 0.4927536231884058,
+        "macro_f1": 0.482953840944808,
+        "mean_average_precision": 0.7024939979182755,
+        "per_class": {
+          "Speech": {
+            "precision": 0.46153846153846156,
+            "recall": 0.17647058823529413,
+            "f1": 0.2553191489361702,
+            "support": 34,
+            "average_precision": 0.4863381368490614,
+            "confusion_matrix": {
+              "tn": 39,
+              "fp": 7,
+              "fn": 28,
+              "tp": 6
+            }
+          },
+          "Cat": {
+            "precision": 0.7142857142857143,
+            "recall": 0.18518518518518517,
+            "f1": 0.29411764705882354,
+            "support": 27,
+            "average_precision": 0.6217451578435271,
+            "confusion_matrix": {
+              "tn": 51,
+              "fp": 2,
+              "fn": 22,
+              "tp": 5
+            }
+          },
+          "Music": {
+            "precision": 0.6896551724137931,
+            "recall": 0.5,
+            "f1": 0.5797101449275363,
+            "support": 40,
+            "average_precision": 0.7010331450457852,
+            "confusion_matrix": {
+              "tn": 31,
+              "fp": 9,
+              "fn": 20,
+              "tp": 20
+            }
+          },
+          "Train": {
+            "precision": 0.8571428571428571,
+            "recall": 0.46153846153846156,
+            "f1": 0.6,
+            "support": 26,
+            "average_precision": 0.7323257745234144,
+            "confusion_matrix": {
+              "tn": 52,
+              "fp": 2,
+              "fn": 14,
+              "tp": 12
+            }
+          },
+          "Computer keyboard": {
+            "precision": 1.0,
+            "recall": 0.4444444444444444,
+            "f1": 0.6153846153846154,
+            "support": 27,
+            "average_precision": 0.9129180073578184,
+            "confusion_matrix": {
+              "tn": 53,
+              "fp": 0,
+              "fn": 15,
+              "tp": 12
+            }
+          },
+          "Siren": {
+            "precision": 0.8666666666666667,
+            "recall": 0.40625,
+            "f1": 0.5531914893617021,
+            "support": 32,
+            "average_precision": 0.7606037658900469,
+            "confusion_matrix": {
+              "tn": 46,
+              "fp": 2,
+              "fn": 19,
+              "tp": 13
+            }
+          }
+        }
+      }
+    }
+  },
+  "limitations": "Synthetic overlaps with exact component labels are not natural microphone mixtures, source separation, denoising or ANC evidence."
+}

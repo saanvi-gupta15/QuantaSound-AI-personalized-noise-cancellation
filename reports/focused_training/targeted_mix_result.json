@@ -1,0 +1,241 @@
+{
+  "experiment": "Six-sound custom CNN trained from random initialization with FSD50K/ESC-50 and 300 targeted training mixtures",
+  "seed": 2032,
+  "epochs_run": 14,
+  "best_epoch": 13,
+  "checkpoint_sha256": "03b559281cc7e957be634bea4be1058f74b7bd4e571f6db0fddb11057d6f70da",
+  "pretrained_weights": false,
+  "test_subsets": {
+    "esc50": {
+      "examples": 383,
+      "micro_f1": 0.23880597014925373,
+      "mean_average_precision": 0.34136398754918373,
+      "per_class": {
+        "Music": {
+          "support": 0,
+          "observed": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "average_precision": null,
+          "false_positives": null,
+          "false_negatives": null
+        },
+        "Speech": {
+          "support": 0,
+          "observed": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "average_precision": null,
+          "false_positives": null,
+          "false_negatives": null
+        },
+        "Computer keyboard": {
+          "support": 9,
+          "observed": 383,
+          "precision": 0.2727272727272727,
+          "recall": 0.3333333333333333,
+          "f1": 0.3,
+          "average_precision": 0.45217827769315183,
+          "false_positives": 8,
+          "false_negatives": 6
+        },
+        "Siren": {
+          "support": 8,
+          "observed": 383,
+          "precision": 0.3333333333333333,
+          "recall": 0.375,
+          "f1": 0.35294117647058826,
+          "average_precision": 0.4966382575757576,
+          "false_positives": 6,
+          "false_negatives": 5
+        },
+        "Train": {
+          "support": 3,
+          "observed": 383,
+          "precision": 0.11764705882352941,
+          "recall": 0.6666666666666666,
+          "f1": 0.2,
+          "average_precision": 0.2754182754182754,
+          "false_positives": 15,
+          "false_negatives": 1
+        },
+        "Cat": {
+          "support": 9,
+          "observed": 383,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "average_precision": 0.1412211395095501,
+          "false_positives": 1,
+          "false_negatives": 9
+        }
+      }
+    },
+    "fsd50k": {
+      "examples": 156,
+      "micro_f1": 0.4121212121212121,
+      "mean_average_precision": 0.5194139929630572,
+      "per_class": {
+        "Music": {
+          "support": 37,
+          "observed": 156,
+          "precision": 0.3392857142857143,
+          "recall": 0.5135135135135135,
+          "f1": 0.40860215053763443,
+          "average_precision": 0.448482778784269,
+          "false_positives": 37,
+          "false_negatives": 18
+        },
+        "Speech": {
+          "support": 38,
+          "observed": 156,
+          "precision": 0.38333333333333336,
+          "recall": 0.6052631578947368,
+          "f1": 0.46938775510204084,
+          "average_precision": 0.37868542660045684,
+          "false_positives": 37,
+          "false_negatives": 15
+        },
+        "Computer keyboard": {
+          "support": 25,
+          "observed": 156,
+          "precision": 0.8,
+          "recall": 0.48,
+          "f1": 0.6,
+          "average_precision": 0.7842350605813295,
+          "false_positives": 3,
+          "false_negatives": 13
+        },
+        "Siren": {
+          "support": 25,
+          "observed": 156,
+          "precision": 0.6153846153846154,
+          "recall": 0.32,
+          "f1": 0.42105263157894735,
+          "average_precision": 0.5311790810988817,
+          "false_positives": 5,
+          "false_negatives": 17
+        },
+        "Train": {
+          "support": 25,
+          "observed": 156,
+          "precision": 0.3333333333333333,
+          "recall": 0.04,
+          "f1": 0.07142857142857142,
+          "average_precision": 0.45201768953937077,
+          "false_positives": 2,
+          "false_negatives": 24
+        },
+        "Cat": {
+          "support": 25,
+          "observed": 156,
+          "precision": 0.625,
+          "recall": 0.2,
+          "f1": 0.30303030303030304,
+          "average_precision": 0.5218839211740361,
+          "false_positives": 3,
+          "false_negatives": 20
+        }
+      }
+    },
+    "targeted_mixture": {
+      "examples": 60,
+      "micro_f1": 0.805111821086262,
+      "mean_average_precision": 0.93671944265574,
+      "per_class": {
+        "Music": {
+          "support": 60,
+          "observed": 60,
+          "precision": 1.0,
+          "recall": 0.9333333333333333,
+          "f1": 0.9655172413793104,
+          "average_precision": 1.0,
+          "false_positives": 0,
+          "false_negatives": 4
+        },
+        "Speech": {
+          "support": 30,
+          "observed": 60,
+          "precision": 0.8709677419354839,
+          "recall": 0.9,
+          "f1": 0.8852459016393442,
+          "average_precision": 0.931465562692507,
+          "false_positives": 4,
+          "false_negatives": 3
+        },
+        "Computer keyboard": {
+          "support": 30,
+          "observed": 60,
+          "precision": 0.9473684210526315,
+          "recall": 0.6,
+          "f1": 0.7346938775510204,
+          "average_precision": 0.9432073993390713,
+          "false_positives": 1,
+          "false_negatives": 12
+        },
+        "Siren": {
+          "support": 30,
+          "observed": 60,
+          "precision": 0.95,
+          "recall": 0.6333333333333333,
+          "f1": 0.76,
+          "average_precision": 0.9232339451390374,
+          "false_positives": 1,
+          "false_negatives": 11
+        },
+        "Train": {
+          "support": 30,
+          "observed": 60,
+          "precision": 0.8571428571428571,
+          "recall": 0.2,
+          "f1": 0.32432432432432434,
+          "average_precision": 0.8856903061080842,
+          "false_positives": 1,
+          "false_negatives": 24
+        },
+        "Cat": {
+          "support": 0,
+          "observed": 60,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "average_precision": null,
+          "false_positives": 0,
+          "false_negatives": 0
+        }
+      }
+    }
+  },
+  "old_class_regressions": [
+    "Computer keyboard",
+    "Siren",
+    "Train"
+  ],
+  "new_class_precision_recall_gate": false,
+  "external_recording_detected_window_counts": {
+    "train_speech_music": {
+      "Music": 9,
+      "Speech": 13,
+      "Computer keyboard": 0,
+      "Siren": 0,
+      "Train": 0,
+      "Cat": 0,
+      "windows": 13
+    },
+    "keyboard_music_siren": {
+      "Music": 5,
+      "Speech": 0,
+      "Computer keyboard": 1,
+      "Siren": 5,
+      "Train": 0,
+      "Cat": 0,
+      "windows": 6
+    }
+  },
+  "external_presence_gate": false,
+  "eligible_for_app_integration": false,
+  "deployed": false,
+  "limitations": "Synthetic mixtures use the same recipes as training, but distinct split-held source clips. Two user-described recordings have no event timestamps; window detections are not accuracy. Public dataset subset is not full FSD50K."
+}

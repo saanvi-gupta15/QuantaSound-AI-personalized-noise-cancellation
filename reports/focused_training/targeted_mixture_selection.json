@@ -1,0 +1,38 @@
+{
+  "seed": 2031,
+  "recipes": [
+    [
+      "Speech",
+      "Music",
+      "Train"
+    ],
+    [
+      "Computer keyboard",
+      "Music",
+      "Siren"
+    ]
+  ],
+  "counts_per_recipe_by_split": {
+    "train": 150,
+    "validation": 30,
+    "test": 30
+  },
+  "mixtures": 420,
+  "by_split": {
+    "train": 300,
+    "validation": 60,
+    "test": 60
+  },
+  "source_manifest": "data\\manifests\\fsd50k_focus.jsonl",
+  "source_rule": "Pure FSD50K focus clips, selected within their official split; user microphone files excluded.",
+  "snr_db": [
+    -8,
+    12
+  ],
+  "rms_range": [
+    0.03,
+    0.25
+  ],
+  "peak_policy": "Common gain targets a varied RMS while keeping absolute peak at or below 0.99; stems sum to mixture.",
+  "raw_audio_in_git": false
+}

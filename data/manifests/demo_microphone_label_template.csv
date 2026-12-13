@@ -1,0 +1,3 @@
+recording_id,file_path,session_id,device,recording_duration_s,event_start_s,event_end_s,class_name,review_status,relative_level,notes
+example_001,PATH_TO_AUDIO,session_001,DEMO_MICROPHONE,10.0,1.2,5.8,Computer keyboard,confirmed_present,background,Replace this example row with reviewed labels
+example_001,PATH_TO_AUDIO,session_001,DEMO_MICROPHONE,10.0,0.0,10.0,Music,confirmed_absent,,Only mark absent after reviewing the full clip

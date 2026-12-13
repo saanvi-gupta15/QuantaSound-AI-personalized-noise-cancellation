@@ -1,0 +1,7 @@
+{
+  "mixtures_verified": 420,
+  "max_reconstruction_error": 1.7881393432617188e-07,
+  "max_absolute_peak": 0.9900000691413879,
+  "source_split_leakage": false,
+  "all_labels_match_source_union": true
+}

@@ -62,18 +62,29 @@ def read_packet(path: Path) -> tuple[AudioPacket, dict]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("audio", type=Path)
+    parser.add_argument("--checkpoint", type=Path, default=CHECKPOINT,
+                        help="Team-trained checkpoint to evaluate; default is the deployed model")
     parser.add_argument("--output", type=Path,
                         default=ROOT / "artifacts/microphone_sample/review.json")
     parser.add_argument("--step-s", type=float, default=2.0)
     parser.add_argument("--expected", action="append", default=[],
                         help="Human description of an audible source; repeat as needed")
+    parser.add_argument("--focus-class", action="append", default=[],
+                        help="Display name whose score should be shown in every window")
     args = parser.parse_args()
     if args.step_s <= 0:
         raise ValueError("Window step must be positive")
     packet, source = read_packet(args.audio)
-    bundle = load_model(CHECKPOINT, TAXONOMY, "cpu")
+    bundle = load_model(args.checkpoint, TAXONOMY, "cpu")
     _, checkpoint, taxonomy, _ = bundle
     train_ids = set(checkpoint["trained_class_ids"])
+    focus_rows = {}
+    for name in args.focus_class:
+        index = next((index for index, row in enumerate(taxonomy)
+                      if row["display_name"] == name), None)
+        if index is None:
+            raise ValueError(f"Unknown taxonomy display name: {name}")
+        focus_rows[name] = (index, taxonomy[index]["class_id"])
     train_index = next((index for index, row in enumerate(taxonomy)
                         if row["display_name"] == "Train" and row["class_id"] in train_ids), None)
     train_id = taxonomy[train_index]["class_id"] if train_index is not None else None
@@ -99,20 +110,30 @@ def main() -> None:
                         "train_score": result["probabilities_by_class_id"].get(train_id)
                                        if train_id else None,
                         "train_above_threshold": (result["probabilities_by_class_id"].get(train_id, 0)
-                                                  >= threshold) if train_id else None})
+                                                  >= threshold) if train_id else None,
+                        "focus_scores": {name: {
+                            "trained": class_id in train_ids,
+                            "score": result["probabilities_by_class_id"].get(class_id),
+                            "threshold": float(checkpoint["thresholds"][index])
+                                         if class_id in train_ids else None,
+                            "above_threshold": (result["probabilities_by_class_id"].get(class_id, 0)
+                                                >= float(checkpoint["thresholds"][index]))
+                                         if class_id in train_ids else None}
+                            for name, (index, class_id) in focus_rows.items()}})
     report = {"schema_version": "1.0", "audio_id": packet.audio_id,
               "source": source, "sample_rate": packet.sample_rate,
               "channels": packet.channels, "duration_s": packet.duration_s,
               "expected_sound_descriptions_from_user": args.expected,
-              "checkpoint_sha256": hashlib.sha256(CHECKPOINT.read_bytes()).hexdigest(),
+              "focus_classes": args.focus_class,
+              "checkpoint_sha256": hashlib.sha256(args.checkpoint.read_bytes()).hexdigest(),
               "trained_classes": len(train_ids), "train_threshold": threshold,
               "window_duration_s": 4.0, "window_step_s": args.step_s,
-              "first_window_is_deployed_app_behavior": True,
+              "first_window_is_deployed_app_behavior": args.checkpoint.resolve() == CHECKPOINT.resolve(),
               "windows": windows,
               "train_windows_above_threshold": sum(bool(row["train_above_threshold"]) for row in windows),
               "train_peak_score": max((row["train_score"] for row in windows
                                        if row["train_score"] is not None), default=None),
-              "limitations": "Diagnostic only. The checkpoint has no trained speech or music outputs; window labels are research candidates. User descriptions are not independently verified timestamps. Window scanning does not change deployed app behavior.",
+              "limitations": "Diagnostic only. Window labels are research candidates, and user descriptions have no verified event timestamps. Window scanning does not change deployed app behavior. Check trained_classes before interpreting any missing label.",
               "raw_audio_committed_to_git": False}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
