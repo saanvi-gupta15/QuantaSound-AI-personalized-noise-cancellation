@@ -13,9 +13,9 @@ import torch
 
 from src.quantasound.contracts import AudioPacket
 from src.quantasound.features import log_mel_spectrogram
-from src.quantasound.inference import predict_for_processing
 from src.quantasound.experimental_detector import (load_experimental_detector,
                                                    scan_experimental_sounds)
+from src.quantasound.full_clip_scan import compare_user_labels, scan_full_clip
 from scripts.evaluate_microphone_audio import read_packet
 
 
@@ -92,9 +92,10 @@ audio_file = recorded if recorded is not None else uploaded
 
 if audio_file is None:
     for key in ("audio_packet", "audio_bytes", "prediction_result",
-                "experimental_result", "audio_digest"):
+                "experimental_result", "full_scan_result", "audio_digest",
+                "user_sound_labels"):
         st.session_state.pop(key, None)
-    st.caption("Upload or record audio, then choose Analyze audio.")
+    st.caption("Upload or record audio, then choose Analyze whole audio.")
     st.stop()
 
 audio_bytes = audio_file.getvalue()
@@ -120,17 +121,31 @@ if st.session_state.get("audio_digest") != digest:
     st.session_state["audio_digest"] = digest
     st.session_state.pop("prediction_result", None)
     st.session_state.pop("experimental_result", None)
+    st.session_state.pop("full_scan_result", None)
+    st.session_state.pop("user_sound_labels", None)
 
 packet = st.session_state["audio_packet"]
 media_format = "audio/wav" if media_suffix == ".wav" else (
     "audio/mpeg" if media_suffix == ".mp3" else "audio/mp4")
 st.audio(st.session_state["audio_bytes"], format=media_format)
 st.caption(f"{packet.duration_s:.2f} s · {packet.sample_rate:,} Hz · {packet.channels} channel(s). "
-           "The current model analyzes the first up-to-4 seconds.")
-if st.button("Analyze audio", type="primary"):
+           "Whole-clip scan: 4-second windows spaced 2 seconds apart.")
+if st.button("Analyze whole audio", type="primary"):
     try:
-        st.session_state["prediction_result"] = predict_for_processing(
-            packet.samples, packet.sample_rate, packet.audio_id)
+        extra = None
+        if EXPERIMENTAL_CNN.is_file() and EXPERIMENTAL_RF.is_file():
+            try:
+                bundle = experimental_models(
+                    str(EXPERIMENTAL_CNN), EXPERIMENTAL_CNN.stat().st_mtime_ns,
+                    str(EXPERIMENTAL_RF), EXPERIMENTAL_RF.stat().st_mtime_ns)
+                extra = scan_experimental_sounds(packet.samples, packet.sample_rate, bundle)
+            except (ValueError, RuntimeError, OSError) as error:
+                st.warning(f"Experimental scan unavailable: {error}")
+        full = scan_full_clip(packet.samples, packet.sample_rate,
+                              experimental_scan=extra)
+        st.session_state["full_scan_result"] = full
+        st.session_state["prediction_result"] = full["first_window_main_prediction"]
+        st.session_state["experimental_result"] = extra
     except (ValueError, RuntimeError, OSError) as error:
         st.error(f"Analysis failed: {error}")
         st.stop()
@@ -138,6 +153,7 @@ if st.button("Analyze audio", type="primary"):
 result = st.session_state.get("prediction_result")
 if result is None:
     st.stop()
+full = st.session_state["full_scan_result"]
 
 st.subheader("Input audio")
 mono = packet.samples.mean(axis=1) if packet.samples.ndim == 2 else packet.samples
@@ -150,58 +166,76 @@ axis.set(xlabel="Time frame", ylabel="Mel band", title="Input log-Mel spectrogra
 st.pyplot(fig)
 plt.close(fig)
 
-col1, col2, col3 = st.columns(3)
-col1.metric("Analysis time", f"{result['inference_ms']:.1f} ms")
-col2.metric("Trained classes", len(result["probabilities"]))
-col3.metric("Input status", result["status"].replace("_", " ").title())
-st.caption(f"Model: {result['model_version']} · Taxonomy: {result['taxonomy_version']} · "
-           f"Classifier rate: {result['classifier_sample_rate']:,} Hz")
-
-if result["status"] == "silence":
-    st.info("This recording is near silent. No sound label was assigned.")
-elif result["detections"]:
-    st.subheader("Sound candidates above their validation thresholds")
-    st.dataframe([{"Sound": item["noise_type"], "Class ID": item["class_id"],
-                   "Score": round(item["confidence"], 3),
-                   "Threshold": round(item["threshold"], 3),
-                   "Status": item["recognition_status"]}
-                  for item in result["detections"]], hide_index=True, width="stretch")
-    st.caption("These are uncalibrated scores. Multiple labels can appear; they do not imply "
-               "source separation or automatic cancellation.")
+st.subheader("Sound candidates across the whole recording")
+st.caption(f"Checked {full['window_count']} overlapping windows across "
+           f"{full['unique_scanned_class_count']} distinct trained sounds: "
+           f"{full['main_trained_class_count']} in the original classifier and "
+           f"{full['experimental_class_count']} in the experimental detector. "
+           "A window count is not a count of separate sound events.")
+untrained_common = [name for name in ("Music", "Speech")
+                    if name not in {row["sound"] for row in full["sounds"]}]
+if untrained_common:
+    st.info(f"No trained output for {', '.join(untrained_common)} in these installed models. "
+            "Its absence from the results does not mean it is absent from the audio.")
+detected_rows = [row for row in full["sounds"] if row["detected"]]
+if detected_rows:
+    st.dataframe([{"Sound": row["sound"],
+                   "Original windows": row["main_windows"],
+                   "Experimental windows": row["experimental_windows"],
+                   "Original peak score": round(row["main_peak_score"], 3)
+                   if row["main_peak_score"] is not None else None,
+                   "Experimental peak score": round(row["experimental_peak_score"], 3)
+                   if row["experimental_peak_score"] is not None else None}
+                  for row in detected_rows], hide_index=True, width="stretch")
 else:
-    st.info("No trained class crossed its threshold. The sound may be unfamiliar, quiet, or missed.")
+    st.info("No trained sound crossed its threshold in the scan. Sounds may still be present or missed.")
+st.caption("Original and experimental scores are uncalibrated and cannot be compared to each other. "
+           "The experimental detector still misses Train in a supplied overlapping recording.")
 
-with st.expander("Scores for every trained class"):
-    score_rows = [{"Sound": name, "Score": score}
-                  for name, score in result["probabilities"].items()]
-    score_rows.sort(key=lambda row: row["Score"], reverse=True)
-    st.dataframe(score_rows, hide_index=True, width="stretch")
+with st.expander("Compare with the sounds you actually hear", expanded=True):
+    described = st.text_input("List audible sounds, separated by commas",
+                              placeholder="e.g. keyboard, music, siren",
+                              key="user_sound_labels")
+    comparison = compare_user_labels(full, described) if described.strip() else None
+    if comparison is not None:
+        st.dataframe([{"Your sound": row["user_sound"],
+                       "Installed class": row["matched_class"] or "—",
+                       "Scan result": row["result"]}
+                      for row in comparison["user_descriptions"]],
+                     hide_index=True, width="stretch")
+        if comparison["other_model_candidates"]:
+            st.caption("Other model candidates: " +
+                       ", ".join(comparison["other_model_candidates"]) +
+                       ". These are not confirmed false positives unless the full audio is reviewed.")
 
-with st.expander("Experimental Train, Siren and Screaming scan"):
-    st.caption("This separate detector scans the full clip. It learned from the three supplied MP3s "
-               "and improved on held-out isolated clips, but missed Train in an overlapping "
-               "microphone recording. Its results are research candidates.")
-    if EXPERIMENTAL_CNN.is_file() and EXPERIMENTAL_RF.is_file():
-        if st.button("Scan these three sounds"):
-            try:
-                bundle = experimental_models(
-                    str(EXPERIMENTAL_CNN), EXPERIMENTAL_CNN.stat().st_mtime_ns,
-                    str(EXPERIMENTAL_RF), EXPERIMENTAL_RF.stat().st_mtime_ns)
-                st.session_state["experimental_result"] = scan_experimental_sounds(
-                    packet.samples, packet.sample_rate, bundle)
-            except (ValueError, RuntimeError, OSError) as error:
-                st.error(f"Experimental scan failed: {error}")
-        extra = st.session_state.get("experimental_result")
-        if extra is not None:
-            st.dataframe([{"Sound": name, "Windows detected": extra["detected_window_counts"][name],
-                           "Peak score": round(extra["probabilities"][name], 3)}
-                          for name in extra["class_ids"]], hide_index=True, width="stretch")
-            st.caption("Peak scores are not calibrated probabilities. No cancellation is performed.")
+with st.expander("Where sounds were flagged in the recording"):
+    st.dataframe([{"From (s)": row["start_s"], "To (s)": row["end_s"],
+                   "Original classifier": ", ".join(row["main_detected_sounds"]) or "—",
+                   "Experimental detector": ", ".join(row["experimental_detected_sounds"]) or "—"}
+                  for row in full["windows"]], hide_index=True, width="stretch")
+
+with st.expander("Scores for every scanned sound"):
+    st.dataframe([{"Sound": row["sound"],
+                   "Original peak score": row["main_peak_score"],
+                   "Experimental peak score": row["experimental_peak_score"]}
+                  for row in full["sounds"]], hide_index=True, width="stretch")
+
+with st.expander("First four seconds: original classifier detail"):
+    st.caption(f"Model: {result['model_version']} · Taxonomy: {result['taxonomy_version']} · "
+               f"Classifier rate: {result['classifier_sample_rate']:,} Hz · "
+               f"Inference: {result['inference_ms']:.1f} ms")
+    if result["detections"]:
+        st.dataframe([{"Sound": item["noise_type"], "Class ID": item["class_id"],
+                       "Score": round(item["confidence"], 3),
+                       "Threshold": round(item["threshold"], 3)}
+                      for item in result["detections"]], hide_index=True, width="stretch")
     else:
-        st.info("The experimental detector weights are not installed.")
+        st.caption("No original-classifier sound crossed its threshold in the first window.")
 
 demo_report = {"report_schema_version": "1.0", "mode": "classification_only",
                "audio": packet.metadata(), "prediction": result,
+               "whole_clip_recognition": full,
+               "user_sound_comparison": comparison,
                "experimental_recognition": st.session_state.get("experimental_result"),
                "processing": {"processed_audio": None, "anc_metrics": None,
                               "unavailable_reason": "Processing module not integrated"}}

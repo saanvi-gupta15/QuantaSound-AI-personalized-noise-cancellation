@@ -10,6 +10,8 @@ Use `python -m scripts.evaluate_three_sound_composite PATH_TO_AUDIO` to scan
 WAV, MP3, MP4, or M4A audio in overlapping four-second windows. The script
 uses Random Forest outputs for Train and Screaming, and the CNN output for
 Siren. The JSON report is written under ignored `artifacts/` by default.
+The app includes these outputs in separate columns of its whole-clip scan;
+they are never substituted into the existing classifier or Rayna handoff.
 
 These are **experimental weights**, not the app classifier. They improved
 held-out isolated-clip F1, but still missed Train in a previously supplied

@@ -52,9 +52,9 @@ The per-class routing and threshold were explored after inspecting held-out
 results, so a new independent test set is needed before claiming the combined
 detector is validated for release. Scores are not calibrated probabilities;
 this is a three-class research candidate, not broad sound recognition.
-The Environmental Intelligence page exposes it in a separate optional scan;
-the original app predictions and Rayna handoff still use the unchanged
-47-class checkpoint.
+The Environmental Intelligence page shows its evidence in separate columns
+within the whole-recording mixed-sound scan; the original app predictions and
+Rayna handoff still use the unchanged 47-class checkpoint.
 
 ## Model and decision
 
