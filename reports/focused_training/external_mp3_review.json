@@ -1,0 +1,165 @@
+{
+  "purpose": "External diagnostic clip scan; files were not used for training or threshold tuning",
+  "window_duration_s": 4,
+  "window_step_s": 2,
+  "clips": [
+    {
+      "sample_file": "sachintempini-the-train-is-leaving-293919.mp3",
+      "filename_suggested_label": "Train",
+      "label_verified_by_listener": false,
+      "source_sha256": "12a049eebd275acc8caf5fa54e0adbd622c34c7e59766f1a6f8a4df337cbcbff",
+      "duration_s": 15.144,
+      "sample_rate": 48000,
+      "channels": 2,
+      "window_count": 7,
+      "models": {
+        "original": {
+          "checkpoint_sha256": "a1a5f8e3f6f5ebc21139f47da12db09944c5a5e5a5410f880ab9fb15895ef0a1",
+          "class_trained": true,
+          "target_windows_detected": 0,
+          "first_window_detections": [],
+          "other_detected_labels": []
+        },
+        "focused": {
+          "checkpoint_sha256": "bc93934bf874ebe689364f01519e65af1aa44527f59199f8da19727af9446597",
+          "class_trained": true,
+          "target_windows_detected": 7,
+          "first_window_detections": [
+            "Train"
+          ],
+          "other_detected_labels": [
+            "Chainsaw",
+            "Fixed-wing aircraft, airplane",
+            "Vacuum cleaner"
+          ]
+        },
+        "six": {
+          "checkpoint_sha256": "15ca766d2fd057b81c8d717592f06f1a6dc96111c69246520194420ae605bb37",
+          "class_trained": true,
+          "target_windows_detected": 0,
+          "first_window_detections": [],
+          "other_detected_labels": []
+        },
+        "targeted": {
+          "checkpoint_sha256": "03b559281cc7e957be634bea4be1058f74b7bd4e571f6db0fddb11057d6f70da",
+          "class_trained": true,
+          "target_windows_detected": 0,
+          "first_window_detections": [
+            "Speech"
+          ],
+          "other_detected_labels": [
+            "Speech"
+          ]
+        }
+      }
+    },
+    {
+      "sample_file": "phobiix-frantic-screaming-213549.mp3",
+      "filename_suggested_label": "Screaming",
+      "label_verified_by_listener": false,
+      "source_sha256": "097adf4db132faa55b7885c72adc7ba4e27b949db8ebf81ab423b6e92f3b6c1a",
+      "duration_s": 5.496,
+      "sample_rate": 48000,
+      "channels": 2,
+      "window_count": 2,
+      "models": {
+        "original": {
+          "checkpoint_sha256": "a1a5f8e3f6f5ebc21139f47da12db09944c5a5e5a5410f880ab9fb15895ef0a1",
+          "class_trained": false,
+          "target_windows_detected": null,
+          "first_window_detections": [],
+          "other_detected_labels": []
+        },
+        "focused": {
+          "checkpoint_sha256": "bc93934bf874ebe689364f01519e65af1aa44527f59199f8da19727af9446597",
+          "class_trained": false,
+          "target_windows_detected": null,
+          "first_window_detections": [
+            "Speech",
+            "Crowing, cock-a-doodle-doo",
+            "Chicken, rooster",
+            "Frog"
+          ],
+          "other_detected_labels": [
+            "Chicken, rooster",
+            "Crowing, cock-a-doodle-doo",
+            "Frog",
+            "Laughter",
+            "Pig",
+            "Speech"
+          ]
+        },
+        "six": {
+          "checkpoint_sha256": "15ca766d2fd057b81c8d717592f06f1a6dc96111c69246520194420ae605bb37",
+          "class_trained": false,
+          "target_windows_detected": null,
+          "first_window_detections": [],
+          "other_detected_labels": []
+        },
+        "targeted": {
+          "checkpoint_sha256": "03b559281cc7e957be634bea4be1058f74b7bd4e571f6db0fddb11057d6f70da",
+          "class_trained": false,
+          "target_windows_detected": null,
+          "first_window_detections": [],
+          "other_detected_labels": [
+            "Speech"
+          ]
+        }
+      }
+    },
+    {
+      "sample_file": "freesound_community-siren-alarm-96503.mp3",
+      "filename_suggested_label": "Siren",
+      "label_verified_by_listener": false,
+      "source_sha256": "32d69ee05a454cb3085b7cd0ff9cdd6a216415389808f3bdd88829e839b754a8",
+      "duration_s": 7.056,
+      "sample_rate": 24000,
+      "channels": 2,
+      "window_count": 3,
+      "models": {
+        "original": {
+          "checkpoint_sha256": "a1a5f8e3f6f5ebc21139f47da12db09944c5a5e5a5410f880ab9fb15895ef0a1",
+          "class_trained": true,
+          "target_windows_detected": 0,
+          "first_window_detections": [],
+          "other_detected_labels": [
+            "Pig"
+          ]
+        },
+        "focused": {
+          "checkpoint_sha256": "bc93934bf874ebe689364f01519e65af1aa44527f59199f8da19727af9446597",
+          "class_trained": true,
+          "target_windows_detected": 0,
+          "first_window_detections": [
+            "Speech"
+          ],
+          "other_detected_labels": [
+            "Music",
+            "Speech"
+          ]
+        },
+        "six": {
+          "checkpoint_sha256": "15ca766d2fd057b81c8d717592f06f1a6dc96111c69246520194420ae605bb37",
+          "class_trained": true,
+          "target_windows_detected": 0,
+          "first_window_detections": [],
+          "other_detected_labels": []
+        },
+        "targeted": {
+          "checkpoint_sha256": "03b559281cc7e957be634bea4be1058f74b7bd4e571f6db0fddb11057d6f70da",
+          "class_trained": true,
+          "target_windows_detected": 0,
+          "first_window_detections": [
+            "Speech"
+          ],
+          "other_detected_labels": [
+            "Speech"
+          ]
+        }
+      }
+    }
+  ],
+  "interpretation": "Labels are inferred only from filenames, not confirmed by an independent listener. Overlapping windows are correlated; detection counts are not an accuracy estimate. Focused and six-class models are experimental and not deployed. Screaming has no trained output in any evaluated checkpoint.",
+  "deployed_checkpoint_unchanged": true,
+  "raw_audio_in_git": false
+}

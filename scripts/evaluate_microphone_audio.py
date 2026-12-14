@@ -1,6 +1,6 @@
-"""Test the deployed classifier on an external WAV or MP4 microphone sample.
+"""Test the deployed classifier on an external WAV, MP3, MP4, or M4A sample.
 
-Raw audio and this report should stay under ignored artifacts/. MP4 decoding
+Raw audio and this report should stay under ignored artifacts/. Media decoding
 uses the optional imageio-ffmpeg package; no model weights are downloaded.
 """
 from __future__ import annotations
@@ -30,12 +30,12 @@ def read_packet(path: Path) -> tuple[AudioPacket, dict]:
     if path.suffix.lower() == ".wav":
         packet = AudioPacket.from_wav_bytes(content, "external_microphone")
         return packet, {"source_format": "wav", "source_sha256": source_hash}
-    if path.suffix.lower() not in {".mp4", ".m4a"}:
-        raise ValueError("Expected WAV, MP4, or M4A audio")
+    if path.suffix.lower() not in {".mp3", ".mp4", ".m4a"}:
+        raise ValueError("Expected WAV, MP3, MP4, or M4A audio")
     try:
         import imageio_ffmpeg
     except ImportError as error:
-        raise RuntimeError("MP4 decoding needs: python -m pip install imageio-ffmpeg") from error
+        raise RuntimeError("MP3/MP4/M4A decoding needs: python -m pip install imageio-ffmpeg") from error
     with tempfile.TemporaryDirectory(prefix="quantasound_media_") as folder:
         decoded = Path(folder) / "decoded.wav"
         ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
@@ -47,7 +47,7 @@ def read_packet(path: Path) -> tuple[AudioPacket, dict]:
         rate, samples = wavfile.read(decoded)
         peak = float(np.max(np.abs(samples)))
         clipped_count = int(np.count_nonzero(np.abs(samples) > 1.0))
-        # AAC decoding can overshoot full scale by a few samples. Clip only
+        # Lossy decoding can overshoot full scale by a few samples. Clip only
         # those samples to satisfy the shared float32 audio contract.
         samples = np.clip(samples, -1.0, 1.0)
         packet = AudioPacket.from_array(samples, int(rate), "external_microphone",
