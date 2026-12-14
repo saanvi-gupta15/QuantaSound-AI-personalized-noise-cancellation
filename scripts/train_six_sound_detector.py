@@ -98,7 +98,10 @@ def metrics(y: np.ndarray, p: np.ndarray, mask: np.ndarray,
             "per_class": per_class}
 
 
-def run(epochs: int, seed: int, batch_size: int) -> dict:
+def run(epochs: int, seed: int, batch_size: int,
+        dataset_weights: dict[str, float] | None = None,
+        samples_per_epoch: int = 1200,
+        checkpoint_filename: str = "six_sound_cnn.pt") -> dict:
     random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
     torch.set_num_threads(min(4, torch.get_num_threads()))
     OUTPUT.mkdir(parents=True, exist_ok=True)
@@ -111,11 +114,11 @@ def run(epochs: int, seed: int, batch_size: int) -> dict:
             for split in ("train", "validation", "test")}
     training = data["train"]
     # Balance the two source datasets, while keeping ESC-50 hard negatives.
-    weights = [4.0 if row["dataset"] == "QuantaSoundTargetedMixture" else
-               2.0 if row["dataset"] == "FSD50K" else 1.0
-               for row in training.records]
+    source_weights = dataset_weights or {"QuantaSoundTargetedMixture": 4.0,
+                                         "FSD50K": 2.0}
+    weights = [source_weights.get(row["dataset"], 1.0) for row in training.records]
     train_loader = DataLoader(training, batch_size=batch_size,
-                              sampler=WeightedRandomSampler(weights, num_samples=1200,
+                              sampler=WeightedRandomSampler(weights, num_samples=samples_per_epoch,
                                                              replacement=True))
     validation_loader = DataLoader(data["validation"], batch_size=32)
     target = np.asarray(training.source.y[:, indices], dtype=np.float32)
@@ -130,7 +133,10 @@ def run(epochs: int, seed: int, batch_size: int) -> dict:
     start_epoch = 1
     if resume.is_file():
         state = torch.load(resume, map_location="cpu", weights_only=True)
-        if (state["manifest_sha256"], state["seed"], state["batch_size"]) != (manifest_hash, seed, batch_size):
+        if (state["manifest_sha256"], state["seed"], state["batch_size"],
+            state.get("source_weights", source_weights),
+            state.get("samples_per_epoch", samples_per_epoch)) != (
+                manifest_hash, seed, batch_size, source_weights, samples_per_epoch):
             raise ValueError("Stored run has different data or settings")
         model.load_state_dict(state["model_state_dict"])
         optimizer.load_state_dict(state["optimizer_state_dict"])
@@ -173,7 +179,9 @@ def run(epochs: int, seed: int, batch_size: int) -> dict:
                     "optimizer_state_dict": optimizer.state_dict(),
                     "best_score": best, "best_model_state_dict": best_state,
                     "best_optimizer_state_dict": best_optimizer,
-                    "stale_epochs": stale, "history": history}, temporary)
+                    "stale_epochs": stale, "history": history,
+                    "source_weights": source_weights,
+                    "samples_per_epoch": samples_per_epoch}, temporary)
         temporary.replace(resume)
         if stale >= 4:
             break
@@ -187,6 +195,8 @@ def run(epochs: int, seed: int, batch_size: int) -> dict:
               "best_validation_map": best, "random_initialization": True,
               "pretrained_weights": False, "deployed": False,
               "manifest_sha256": manifest_hash}
+    result["dataset_weights"] = source_weights
+    result["samples_per_epoch"] = samples_per_epoch
     for split in ("validation", "test"):
         dataset = data[split]
         result["subsets"][split] = {}
@@ -206,7 +216,7 @@ def run(epochs: int, seed: int, batch_size: int) -> dict:
                                      "n_fft": 1024, "hop_length": 256, "n_mels": 128},
                   "seed": seed, "initialization": "random", "pretrained_weights": False,
                   "manifest_sha256": manifest_hash}
-    path = OUTPUT / "six_sound_cnn.pt"
+    path = OUTPUT / checkpoint_filename
     torch.save(checkpoint, path)
     result["checkpoint_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
     (OUTPUT / "training_report.json").write_text(json.dumps(result, indent=2) + "\n",

@@ -1,0 +1,33 @@
+{
+  "targets": {
+    "Train": "/m/07jdr",
+    "Siren": "/m/03kmc9",
+    "Screaming": "/m/03qc9zr"
+  },
+  "public_fsd50k_positive_by_split": {
+    "train": {
+      "Train": 191,
+      "Siren": 57,
+      "Screaming": 181
+    },
+    "validation": {
+      "Train": 33,
+      "Siren": 9,
+      "Screaming": 37
+    },
+    "test": {
+      "Train": 99,
+      "Siren": 43,
+      "Screaming": 107
+    }
+  },
+  "public_fsd50k_clips": 1317,
+  "esc50_source_clips": 1880,
+  "user_training_windows": 12,
+  "user_original_groups": 3,
+  "user_files_in_train_only": true,
+  "public_splits_preserved": true,
+  "esc50_source_overlap": false,
+  "raw_audio_in_git": false,
+  "labels_limitation": "User labels inferred from filenames/description and treated as weak positives; FSD50K development labels may be incomplete."
+}

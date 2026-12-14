@@ -1,0 +1,184 @@
+{
+  "scope": "Three-sound multi-label recognition only",
+  "selected_models": {
+    "Train": "Random Forest",
+    "Siren": "CNN",
+    "Screaming": "Random Forest"
+  },
+  "public_heldout_comparison": {
+    "FSD50K": {
+      "Train": {
+        "selected_model": "Random Forest",
+        "baseline": {
+          "support": 99,
+          "observed": 355,
+          "threshold": 0.15000000000000002,
+          "precision": 1.0,
+          "recall": 0.010101010101010102,
+          "f1": 0.02,
+          "average_precision": 0.7333019186795646,
+          "false_positives": 0,
+          "false_negatives": 98
+        },
+        "candidate": {
+          "support": 99,
+          "observed": 355,
+          "precision": 0.95,
+          "recall": 0.1919191919191919,
+          "f1": 0.31932773109243695,
+          "average_precision": 0.7494530900099003,
+          "threshold": 0.47500000000000014,
+          "false_positives": 1,
+          "false_negatives": 80
+        }
+      },
+      "Siren": {
+        "selected_model": "CNN",
+        "baseline": {
+          "support": 43,
+          "observed": 355,
+          "threshold": 0.15000000000000002,
+          "precision": 0.47058823529411764,
+          "recall": 0.37209302325581395,
+          "f1": 0.4155844155844156,
+          "average_precision": 0.38931528764815315,
+          "false_positives": 18,
+          "false_negatives": 27
+        },
+        "candidate": {
+          "support": 43,
+          "observed": 355,
+          "threshold": 0.3000000000000001,
+          "precision": 0.6129032258064516,
+          "recall": 0.4418604651162791,
+          "f1": 0.5135135135135135,
+          "average_precision": 0.5439246267702659,
+          "false_positives": 12,
+          "false_negatives": 24
+        }
+      },
+      "Screaming": {
+        "selected_model": "Random Forest",
+        "baseline": null,
+        "candidate": {
+          "support": 107,
+          "observed": 355,
+          "precision": 0.8714285714285714,
+          "recall": 0.5700934579439252,
+          "f1": 0.6892655367231638,
+          "average_precision": 0.8162504415166272,
+          "threshold": 0.4500000000000001,
+          "false_positives": 9,
+          "false_negatives": 46
+        }
+      }
+    },
+    "ESC-50": {
+      "Train": {
+        "selected_model": "Random Forest",
+        "baseline": {
+          "support": 3,
+          "observed": 383,
+          "threshold": 0.15000000000000002,
+          "precision": 0.16666666666666666,
+          "recall": 0.3333333333333333,
+          "f1": 0.2222222222222222,
+          "average_precision": 0.48739495798319327,
+          "false_positives": 5,
+          "false_negatives": 2
+        },
+        "candidate": {
+          "support": 3,
+          "observed": 383,
+          "precision": 0.16666666666666666,
+          "recall": 1.0,
+          "f1": 0.2857142857142857,
+          "average_precision": 0.5575757575757576,
+          "threshold": 0.47500000000000014,
+          "false_positives": 15,
+          "false_negatives": 0
+        }
+      },
+      "Siren": {
+        "selected_model": "CNN",
+        "baseline": {
+          "support": 8,
+          "observed": 383,
+          "threshold": 0.15000000000000002,
+          "precision": 0.36363636363636365,
+          "recall": 0.5,
+          "f1": 0.42105263157894735,
+          "average_precision": 0.3579047794602692,
+          "false_positives": 7,
+          "false_negatives": 4
+        },
+        "candidate": {
+          "support": 8,
+          "observed": 383,
+          "threshold": 0.3000000000000001,
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "f1": 0.5714285714285714,
+          "average_precision": 0.6970063025210084,
+          "false_positives": 2,
+          "false_negatives": 4
+        }
+      },
+      "Screaming": {
+        "selected_model": "Random Forest",
+        "baseline": null,
+        "candidate": {
+          "support": 0,
+          "observed": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "average_precision": null,
+          "threshold": 0.4500000000000001,
+          "false_positives": null,
+          "false_negatives": null
+        }
+      }
+    }
+  },
+  "old_class_f1_regressions": [],
+  "public_quality_gate": true,
+  "supplied_training_file_window_counts": {
+    "train": {
+      "Train": 7,
+      "Siren": 0,
+      "Screaming": 0
+    },
+    "siren": {
+      "Train": 0,
+      "Siren": 3,
+      "Screaming": 0
+    },
+    "screaming": {
+      "Train": 0,
+      "Siren": 0,
+      "Screaming": 2
+    }
+  },
+  "previously_seen_external_mixture_window_counts": {
+    "prior_train_mix": {
+      "Train": 0,
+      "Siren": 0,
+      "Screaming": 0
+    },
+    "prior_siren_mix": {
+      "Train": 0,
+      "Siren": 5,
+      "Screaming": 0
+    }
+  },
+  "external_presence_gate": false,
+  "eligible_for_app_integration": false,
+  "app_model_changed": false,
+  "training_audio_in_git": false,
+  "model_selection_limitation": "Class routing and Screaming precision calibration were explored after reviewing held-out results; a new independent validation set is needed for a release claim.",
+  "performance_limitation": "The supplied three files were training sources, so their detections are fit checks. The earlier train+speech+music mixture remains missed. Public clip-level labels may be weak.",
+  "experimental_cnn_sha256": "3237fbb598b4b9c0104b09817667c093e95aa05368497abfc1ef6d04805d5329",
+  "experimental_rf_sha256": "978fdc34e44331c310b1bc7a825f961e7abc9279db81abf8d6189f7b9b375ce0",
+  "training_manifest_sha256": "14bd8563d61a06d2a8f4d9c655830cb305d675c6fee5fd8ea9aeb5a2291bfc86"
+}

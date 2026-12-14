@@ -1,0 +1,36 @@
+{
+  "rows": 3209,
+  "by_split": {
+    "test": 738,
+    "validation": 523,
+    "train": 1948
+  },
+  "by_dataset": {
+    "ESC-50": 1880,
+    "FSD50K": 1317,
+    "UserProvidedSound": 12
+  },
+  "public_fsd50k_positive_by_split": {
+    "train": {
+      "Train": 191,
+      "Siren": 57,
+      "Screaming": 181
+    },
+    "validation": {
+      "Train": 33,
+      "Siren": 9,
+      "Screaming": 37
+    },
+    "test": {
+      "Train": 99,
+      "Siren": 43,
+      "Screaming": 107
+    }
+  },
+  "user_training_windows": 12,
+  "user_original_groups": 3,
+  "user_source_leakage": false,
+  "cross_dataset_freesound_overlap": false,
+  "missing_audio": 0,
+  "user_audio_in_git": false
+}
