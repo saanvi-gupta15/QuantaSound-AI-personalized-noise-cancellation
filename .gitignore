@@ -1,0 +1,18 @@
+
+# Python virtual environment
+.venv-quantum/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Testing
+.pytest_cache/
+.coverage
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables
+.env
