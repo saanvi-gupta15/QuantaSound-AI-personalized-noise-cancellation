@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Research candidate only; no class is validated for real mixtures",
+  "split_unit": "case-folded Freesound uploader identity across ESC-50 and FSD50K",
+  "split_selection": "400 seeded group assignments scored using source-level candidate labels only",
+  "label_assumption": "ESC-50 assigned category is positive and other candidate categories are benchmark negatives; these are not human-verified absent acoustic events. FSD50K missing weak tags are unknown and masked.",
+  "source_positive_crops_verified": 0,
+  "recording_rows": 3197,
+  "quarantined_source_ids": [],
+  "split_recording_counts": {
+    "test": 524,
+    "validation": 437,
+    "train": 2236
+  },
+  "candidate_recording_support": {
+    "train": {
+      "Speech": 132,
+      "Music": 141,
+      "Siren": 107,
+      "Train": 236,
+      "Computer keyboard": 121,
+      "Cat": 100,
+      "Screaming": 240,
+      "Vehicle horn, car horn, honking": 28,
+      "Engine": 26,
+      "Rain": 31,
+      "Vacuum cleaner": 30
+    },
+    "validation": {
+      "Speech": 23,
+      "Music": 19,
+      "Siren": 24,
+      "Train": 51,
+      "Computer keyboard": 18,
+      "Cat": 29,
+      "Screaming": 42,
+      "Vehicle horn, car horn, honking": 8,
+      "Engine": 8,
+      "Rain": 5,
+      "Vacuum cleaner": 5
+    },
+    "test": {
+      "Speech": 32,
+      "Music": 20,
+      "Siren": 18,
+      "Train": 76,
+      "Computer keyboard": 26,
+      "Cat": 31,
+      "Screaming": 43,
+      "Vehicle horn, car horn, honking": 4,
+      "Engine": 6,
+      "Rain": 4,
+      "Vacuum cleaner": 5
+    }
+  },
+  "candidate_uploader_support": {
+    "train": {
+      "Speech": 78,
+      "Music": 59,
+      "Siren": 61,
+      "Train": 118,
+      "Computer keyboard": 95,
+      "Cat": 66,
+      "Screaming": 108,
+      "Vehicle horn, car horn, honking": 16,
+      "Engine": 13,
+      "Rain": 30,
+      "Vacuum cleaner": 11
+    },
+    "validation": {
+      "Speech": 14,
+      "Music": 14,
+      "Siren": 18,
+      "Train": 23,
+      "Computer keyboard": 16,
+      "Cat": 15,
+      "Screaming": 26,
+      "Vehicle horn, car horn, honking": 3,
+      "Engine": 6,
+      "Rain": 5,
+      "Vacuum cleaner": 3
+    },
+    "test": {
+      "Speech": 19,
+      "Music": 19,
+      "Siren": 14,
+      "Train": 32,
+      "Computer keyboard": 16,
+      "Cat": 23,
+      "Screaming": 25,
+      "Vehicle horn, car horn, honking": 3,
+      "Engine": 2,
+      "Rain": 4,
+      "Vacuum cleaner": 4
+    }
+  },
+  "manifest_sha256": "87a746501006c122690660406dbc52d03e1606165203575839cc656858c4f14c",
+  "taxonomy_sha256": "632fc7458521dab530cbbb93a9a31691764fdd6376dc5b0f9a238df491e6f24d",
+  "user_audio": "Excluded from all splits; diagnostic only"
+}

@@ -21,9 +21,10 @@ def load_model(checkpoint_path: Path, taxonomy_path: Path, device: str | None = 
     checkpoint=torch.load(checkpoint_path,map_location=target_device,weights_only=True)
     checkpoint=dict(checkpoint)
     checkpoint_digest=hashlib.sha256(checkpoint_path.read_bytes()).hexdigest()
-    checkpoint["model_version"]=f"esc50-cnn-{checkpoint_digest[:12]}"
+    model_prefix="esc50-cnn" if checkpoint.get("num_classes")==527 else f"candidate-{checkpoint.get('num_classes')}-cnn"
+    checkpoint["model_version"]=f"{model_prefix}-{checkpoint_digest[:12]}"
     taxonomy_digest=hashlib.sha256(taxonomy_path.read_bytes()).hexdigest()
-    checkpoint["taxonomy_version"]=f"audioset-527-{taxonomy_digest[:12]}"
+    checkpoint["taxonomy_version"]=f"audioset-{len(taxonomy)}-{taxonomy_digest[:12]}"
     ids=[row["class_id"] for row in taxonomy]
     if ids != checkpoint["class_ids"]:
         raise ValueError("Checkpoint class order does not match the current taxonomy")

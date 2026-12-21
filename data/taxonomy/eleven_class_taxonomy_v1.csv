@@ -1,0 +1,12 @@
+index,class_id,display_name,parent_ids,recognition_status,recognition_validated,separation_available,cancellation_available
+0,/m/09x0r,Speech,"[""/m/09l8g""]",aspirational,false,false,false
+1,/m/04rlf,Music,[],aspirational,false,false,false
+2,/m/03kmc9,Siren,"[""/m/07pp_mv""]",aspirational,false,false,false
+3,/m/07jdr,Train,"[""/m/06d_3""]",aspirational,false,false,false
+4,/m/01m2v,Computer keyboard,"[""/m/0316dw""]",aspirational,false,false,false
+5,/m/01yrx,Cat,"[""/m/068hy""]",aspirational,false,false,false
+6,/m/03qc9zr,Screaming,"[""/m/09l8g""]",aspirational,false,false,false
+7,/m/0912c9,"Vehicle horn, car horn, honking","[""/m/0k4j"",""/m/07pp_mv""]",aspirational,false,false,false
+8,/m/02mk9,Engine,"[""/t/dd00041""]",aspirational,false,false,false
+9,/m/06mb1,Rain,"[""/m/0838f""]",aspirational,false,false,false
+10,/m/0d31p,Vacuum cleaner,"[""/t/dd00071""]",aspirational,false,false,false

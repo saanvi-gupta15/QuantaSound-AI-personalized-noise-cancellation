@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -10,6 +11,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import average_precision_score, f1_score, precision_recall_fscore_support
 
 from .dataset import ManifestAudioDataset, load_manifest, load_taxonomy
+from .train import FeatureCacheDataset
 
 
 def summarize_log_mel(features: np.ndarray) -> np.ndarray:
@@ -42,11 +44,16 @@ def positive_probability(model: RandomForestClassifier, features: np.ndarray) ->
 
 
 def run_baseline(manifest: Path, taxonomy_path: Path, output_path: Path, seed: int = 42,
-                 n_estimators: int = 200) -> dict:
+                 n_estimators: int = 200, cache_dir: Path | None = None) -> dict:
     records = load_manifest(manifest)
     taxonomy = load_taxonomy(taxonomy_path)
     datasets = {name: ManifestAudioDataset(records, taxonomy, name, manifest.parent)
                 for name in ("train", "validation", "test")}
+    if cache_dir is not None:
+        manifest_digest=hashlib.sha256(manifest.read_bytes()).hexdigest()
+        taxonomy_digest=hashlib.sha256(taxonomy_path.read_bytes()).hexdigest()
+        datasets={name:FeatureCacheDataset(dataset,cache_dir,name,manifest_digest,taxonomy_digest)
+                  for name,dataset in datasets.items()}
     arrays = {name: collect(dataset) for name, dataset in datasets.items()}
     x_train, y_train, m_train = arrays["train"]
     x_val, y_val, m_val = arrays["validation"]
@@ -153,8 +160,10 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=root / "artifacts/random_forest_baseline.json")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--trees", type=int, default=200)
+    parser.add_argument("--cache-dir", type=Path)
     args = parser.parse_args()
-    print(json.dumps(run_baseline(args.manifest, args.taxonomy, args.output, args.seed, args.trees), indent=2))
+    print(json.dumps(run_baseline(args.manifest, args.taxonomy, args.output,
+                                  args.seed, args.trees, args.cache_dir), indent=2))
 
 
 if __name__ == "__main__":

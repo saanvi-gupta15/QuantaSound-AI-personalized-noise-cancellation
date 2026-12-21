@@ -1,0 +1,1705 @@
+{
+  "schema_version": "1.0",
+  "phase": "Phase 1 Data Readiness",
+  "manifest_proposal_version": "phase1_sources_v1",
+  "source_manifests": {
+    "data\\manifests\\esc50_source_recordings.jsonl": 1880,
+    "data\\manifests\\fsd50k_focus.jsonl": 781,
+    "data\\manifests\\three_sound_experiment.jsonl": 3209
+  },
+  "source_record_counts": {
+    "ESC-50": 1426,
+    "FSD50K": 1317
+  },
+  "unique_global_source_ids": 2743,
+  "duplicate_manifest_entries_collapsed": 1235,
+  "cross_dataset_duplicate_source_ids": [],
+  "same_source_split_conflicts": [],
+  "source_group_split_conflicts": {},
+  "cross_split_uploader_ids": [
+    "11linda",
+    "1pjladd2",
+    "3bagbrew",
+    "Adam_N",
+    "AderuMoro",
+    "Agaxly",
+    "AlienXXX",
+    "Anton",
+    "AntumDeluge",
+    "Bansemer",
+    "Benboncan",
+    "BigKahuna360",
+    "BoilingSand",
+    "Bosk1",
+    "CGEffex",
+    "C_Rogers",
+    "Corsica_S",
+    "Craxic",
+    "DJ%20Burnham",
+    "DSPena",
+    "E330",
+    "ERH",
+    "Eelke",
+    "Erdie",
+    "Fight2FlyPhoto",
+    "Fratz",
+    "GB01",
+    "Heigh-hoo",
+    "HerbertBoland",
+    "Huminaatio",
+    "JGrayArt",
+    "JarredGibb",
+    "Jovica",
+    "Julien Nicolas",
+    "Julien%20Matthey",
+    "Julien%20Nicolas",
+    "KlankOntwerp",
+    "Koops",
+    "Kyster",
+    "LG",
+    "LS",
+    "LanDub",
+    "Leandros.Ntounis",
+    "Mafon2",
+    "Mark_Ian",
+    "MathiasR",
+    "MentalSanityOff",
+    "MrAuralization",
+    "Nanakisan",
+    "Nmb910",
+    "Omar Alvarado",
+    "Omar%20Alvarado",
+    "OwlStorm",
+    "PhreaKsAccount",
+    "Pingel",
+    "PlayPauseAndRewind",
+    "Pogotron",
+    "RSilveira_88",
+    "ReadeOnly",
+    "Robinhood76",
+    "RoganDerrick",
+    "RutgerMuller",
+    "Ryding",
+    "Samulis",
+    "Setuniman",
+    "SoundCollectah",
+    "Soundscape_Leuphana",
+    "Suprasummun",
+    "Taira Komori",
+    "Tomlija",
+    "UncleSigmund",
+    "VlatkoBlazek",
+    "WIM",
+    "Walter_Odington",
+    "YleArkisto",
+    "Yoyodaman234",
+    "Yuval",
+    "Zabuhailo",
+    "Zepp2010",
+    "acclivity",
+    "aesqe",
+    "alexbird",
+    "aneolus",
+    "arseniiv",
+    "avakas",
+    "beansqueso31",
+    "beskhu",
+    "blaukreuz",
+    "bmoreno",
+    "bsumusictech",
+    "bwav",
+    "cabled_mess",
+    "cliftonmcarlson",
+    "cmusounddesign",
+    "cognito perceptu",
+    "cognito%20perceptu",
+    "confusion_music",
+    "conleec",
+    "crispy527",
+    "csengeri",
+    "dADDoiT",
+    "daveincamas",
+    "davidmenke",
+    "dheming",
+    "digifishmusic",
+    "dobroide",
+    "doxent",
+    "ducksingel",
+    "dwareing",
+    "eliasheuninck",
+    "engreitz",
+    "ermine",
+    "esperri",
+    "extrafonia",
+    "fabiopx",
+    "fauxpress",
+    "felix.blume",
+    "flosicalcat59",
+    "fmaudio",
+    "fogma",
+    "freesound",
+    "galeku",
+    "gchand1",
+    "geodylabs",
+    "gevaroy",
+    "guitarguy1985",
+    "husky70",
+    "ikbenraar",
+    "inchadney",
+    "issalcake",
+    "iut_Paris8",
+    "j1987",
+    "jamesrodavidson",
+    "jesabat",
+    "joedeshon",
+    "john9",
+    "jorickhoofd",
+    "jpkweli",
+    "jppi_Stu",
+    "jrssandoval",
+    "jsahab",
+    "kMoon",
+    "kangaroovindaloo",
+    "keweldog",
+    "kijjaz",
+    "klangfabrik",
+    "klankbeeld",
+    "laribum",
+    "limwei",
+    "lmbubec",
+    "lonemonk",
+    "luckylittleraven",
+    "lwdickens",
+    "mariiao2",
+    "mario1298",
+    "matucha",
+    "mffm",
+    "miastodzwiekow",
+    "milton.",
+    "missozzy",
+    "mistorcaveman",
+    "mmiron",
+    "moloch777",
+    "morgantj",
+    "mystiscool",
+    "nickrave",
+    "ohrpilot",
+    "oldedgar",
+    "ondrosik",
+    "orginaljun",
+    "patchen",
+    "pcaeldries",
+    "peridactyloptrix",
+    "philip1789",
+    "pikachu09",
+    "plingativator",
+    "qubodup",
+    "ra_gun",
+    "ramagochi",
+    "reinsamba",
+    "rfhache",
+    "rivernile7",
+    "rparson",
+    "sagetyrtle",
+    "sankalp",
+    "schafferdavid",
+    "senorstudy",
+    "signorvaso",
+    "sinatra314",
+    "smcameron",
+    "sonsdebarcelona",
+    "soundbyter.com",
+    "soundbytez",
+    "soundingoffagain",
+    "soundmary",
+    "soundscalpel.com",
+    "squeakyballoon",
+    "stomachache",
+    "sunsinger",
+    "tcrocker68",
+    "tec%20studios",
+    "tgfcoder",
+    "thanvannispen",
+    "the_toilet_guy",
+    "thorvandahl",
+    "timgormly",
+    "timtube",
+    "toiletrolltube",
+    "tompallant",
+    "truflabart",
+    "ultradust",
+    "unfa",
+    "urupin",
+    "vibe_crc",
+    "winsx87",
+    "xserra",
+    "xtrgamr"
+  ],
+  "cross_split_uploader_split_detail": {
+    "limwei": [
+      "test",
+      "train"
+    ],
+    "soundbytez": [
+      "test",
+      "train"
+    ],
+    "Tomlija": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "Robinhood76": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "Benboncan": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "CGEffex": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "dobroide": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "E330": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "csengeri": [
+      "train",
+      "validation"
+    ],
+    "confusion_music": [
+      "train",
+      "validation"
+    ],
+    "RutgerMuller": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "miastodzwiekow": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "rparson": [
+      "train",
+      "validation"
+    ],
+    "Corsica_S": [
+      "train",
+      "validation"
+    ],
+    "galeku": [
+      "train",
+      "validation"
+    ],
+    "inchadney": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "KlankOntwerp": [
+      "test",
+      "train"
+    ],
+    "tec%20studios": [
+      "train",
+      "validation"
+    ],
+    "lonemonk": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "Ryding": [
+      "test",
+      "train"
+    ],
+    "soundscalpel.com": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "soundbyter.com": [
+      "test",
+      "train"
+    ],
+    "Julien%20Matthey": [
+      "test",
+      "train"
+    ],
+    "nickrave": [
+      "test",
+      "train"
+    ],
+    "plingativator": [
+      "test",
+      "train"
+    ],
+    "xserra": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "matucha": [
+      "train",
+      "validation"
+    ],
+    "issalcake": [
+      "test",
+      "train"
+    ],
+    "UncleSigmund": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "Bansemer": [
+      "train",
+      "validation"
+    ],
+    "klangfabrik": [
+      "train",
+      "validation"
+    ],
+    "Heigh-hoo": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "soundmary": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "felix.blume": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "Omar%20Alvarado": [
+      "test",
+      "train"
+    ],
+    "Kyster": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "lmbubec": [
+      "train",
+      "validation"
+    ],
+    "esperri": [
+      "test",
+      "train"
+    ],
+    "ramagochi": [
+      "train",
+      "validation"
+    ],
+    "reinsamba": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "jppi_Stu": [
+      "test",
+      "train"
+    ],
+    "jesabat": [
+      "train",
+      "validation"
+    ],
+    "PlayPauseAndRewind": [
+      "test",
+      "validation"
+    ],
+    "ondrosik": [
+      "test",
+      "train"
+    ],
+    "urupin": [
+      "train",
+      "validation"
+    ],
+    "geodylabs": [
+      "test",
+      "train"
+    ],
+    "extrafonia": [
+      "test",
+      "validation"
+    ],
+    "truflabart": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "Koops": [
+      "test",
+      "train"
+    ],
+    "thanvannispen": [
+      "test",
+      "train"
+    ],
+    "klankbeeld": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "Eelke": [
+      "train",
+      "validation"
+    ],
+    "WIM": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "joedeshon": [
+      "test",
+      "train"
+    ],
+    "Jovica": [
+      "train",
+      "validation"
+    ],
+    "1pjladd2": [
+      "train",
+      "validation"
+    ],
+    "daveincamas": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "dheming": [
+      "train",
+      "validation"
+    ],
+    "mmiron": [
+      "train",
+      "validation"
+    ],
+    "oldedgar": [
+      "train",
+      "validation"
+    ],
+    "Nanakisan": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "cognito perceptu": [
+      "test",
+      "train"
+    ],
+    "Setuniman": [
+      "test",
+      "train"
+    ],
+    "acclivity": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "ikbenraar": [
+      "test",
+      "train"
+    ],
+    "Anton": [
+      "train",
+      "validation"
+    ],
+    "aesqe": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "MentalSanityOff": [
+      "test",
+      "train"
+    ],
+    "DJ%20Burnham": [
+      "test",
+      "train"
+    ],
+    "timgormly": [
+      "test",
+      "validation"
+    ],
+    "Fight2FlyPhoto": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "Bosk1": [
+      "test",
+      "validation"
+    ],
+    "avakas": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "kijjaz": [
+      "test",
+      "train"
+    ],
+    "GB01": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "bmoreno": [
+      "train",
+      "validation"
+    ],
+    "Zabuhailo": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "LS": [
+      "test",
+      "train"
+    ],
+    "sagetyrtle": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "tgfcoder": [
+      "test",
+      "train"
+    ],
+    "jsahab": [
+      "test",
+      "train"
+    ],
+    "orginaljun": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "soundingoffagain": [
+      "train",
+      "validation"
+    ],
+    "OwlStorm": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "winsx87": [
+      "test",
+      "validation"
+    ],
+    "fmaudio": [
+      "train",
+      "validation"
+    ],
+    "Nmb910": [
+      "train",
+      "validation"
+    ],
+    "sankalp": [
+      "test",
+      "validation"
+    ],
+    "mistorcaveman": [
+      "test",
+      "train"
+    ],
+    "jpkweli": [
+      "test",
+      "validation"
+    ],
+    "unfa": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "signorvaso": [
+      "test",
+      "train"
+    ],
+    "Mark_Ian": [
+      "test",
+      "train"
+    ],
+    "BigKahuna360": [
+      "test",
+      "train"
+    ],
+    "ducksingel": [
+      "test",
+      "train"
+    ],
+    "mario1298": [
+      "train",
+      "validation"
+    ],
+    "Yoyodaman234": [
+      "test",
+      "train"
+    ],
+    "JGrayArt": [
+      "test",
+      "train"
+    ],
+    "husky70": [
+      "test",
+      "validation"
+    ],
+    "SoundCollectah": [
+      "train",
+      "validation"
+    ],
+    "Huminaatio": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "conleec": [
+      "train",
+      "validation"
+    ],
+    "jorickhoofd": [
+      "train",
+      "validation"
+    ],
+    "blaukreuz": [
+      "train",
+      "validation"
+    ],
+    "Mafon2": [
+      "test",
+      "train"
+    ],
+    "Zepp2010": [
+      "test",
+      "train"
+    ],
+    "Leandros.Ntounis": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "kangaroovindaloo": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "Adam_N": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "schafferdavid": [
+      "test",
+      "train"
+    ],
+    "qubodup": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "ultradust": [
+      "test",
+      "validation"
+    ],
+    "DSPena": [
+      "test",
+      "train"
+    ],
+    "MrAuralization": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "11linda": [
+      "train",
+      "validation"
+    ],
+    "missozzy": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "fabiopx": [
+      "train",
+      "validation"
+    ],
+    "eliasheuninck": [
+      "test",
+      "train"
+    ],
+    "MathiasR": [
+      "train",
+      "validation"
+    ],
+    "stomachache": [
+      "test",
+      "train"
+    ],
+    "senorstudy": [
+      "train",
+      "validation"
+    ],
+    "gevaroy": [
+      "train",
+      "validation"
+    ],
+    "cognito%20perceptu": [
+      "train",
+      "validation"
+    ],
+    "toiletrolltube": [
+      "train",
+      "validation"
+    ],
+    "AlienXXX": [
+      "train",
+      "validation"
+    ],
+    "patchen": [
+      "test",
+      "train"
+    ],
+    "jamesrodavidson": [
+      "test",
+      "train"
+    ],
+    "Suprasummun": [
+      "train",
+      "validation"
+    ],
+    "dwareing": [
+      "test",
+      "train"
+    ],
+    "keweldog": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "ohrpilot": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "Omar Alvarado": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "LanDub": [
+      "test",
+      "train"
+    ],
+    "thorvandahl": [
+      "train",
+      "validation"
+    ],
+    "Walter_Odington": [
+      "test",
+      "train"
+    ],
+    "ReadeOnly": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "VlatkoBlazek": [
+      "test",
+      "train"
+    ],
+    "sonsdebarcelona": [
+      "train",
+      "validation"
+    ],
+    "AntumDeluge": [
+      "test",
+      "validation"
+    ],
+    "peridactyloptrix": [
+      "test",
+      "train"
+    ],
+    "LG": [
+      "train",
+      "validation"
+    ],
+    "Fratz": [
+      "test",
+      "train"
+    ],
+    "doxent": [
+      "test",
+      "train"
+    ],
+    "arseniiv": [
+      "train",
+      "validation"
+    ],
+    "Yuval": [
+      "test",
+      "train"
+    ],
+    "fogma": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "luckylittleraven": [
+      "train",
+      "validation"
+    ],
+    "C_Rogers": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "bwav": [
+      "test",
+      "train"
+    ],
+    "Craxic": [
+      "train",
+      "validation"
+    ],
+    "pikachu09": [
+      "train",
+      "validation"
+    ],
+    "sinatra314": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "Soundscape_Leuphana": [
+      "test",
+      "train"
+    ],
+    "squeakyballoon": [
+      "test",
+      "validation"
+    ],
+    "Taira Komori": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "AderuMoro": [
+      "test",
+      "train"
+    ],
+    "laribum": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "john9": [
+      "test",
+      "train"
+    ],
+    "RSilveira_88": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "JarredGibb": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "philip1789": [
+      "test",
+      "validation"
+    ],
+    "beansqueso31": [
+      "test",
+      "train"
+    ],
+    "xtrgamr": [
+      "train",
+      "validation"
+    ],
+    "Erdie": [
+      "test",
+      "train"
+    ],
+    "davidmenke": [
+      "test",
+      "train"
+    ],
+    "mariiao2": [
+      "test",
+      "train"
+    ],
+    "Agaxly": [
+      "test",
+      "train"
+    ],
+    "rivernile7": [
+      "test",
+      "train"
+    ],
+    "tcrocker68": [
+      "test",
+      "train"
+    ],
+    "mffm": [
+      "test",
+      "validation"
+    ],
+    "flosicalcat59": [
+      "train",
+      "validation"
+    ],
+    "Julien Nicolas": [
+      "test",
+      "train"
+    ],
+    "moloch777": [
+      "test",
+      "train"
+    ],
+    "Julien%20Nicolas": [
+      "train",
+      "validation"
+    ],
+    "milton.": [
+      "train",
+      "validation"
+    ],
+    "YleArkisto": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "cliftonmcarlson": [
+      "train",
+      "validation"
+    ],
+    "freesound": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "ermine": [
+      "train",
+      "validation"
+    ],
+    "tompallant": [
+      "test",
+      "train"
+    ],
+    "iut_Paris8": [
+      "train",
+      "validation"
+    ],
+    "RoganDerrick": [
+      "train",
+      "validation"
+    ],
+    "lwdickens": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "beskhu": [
+      "train",
+      "validation"
+    ],
+    "HerbertBoland": [
+      "test",
+      "train"
+    ],
+    "pcaeldries": [
+      "test",
+      "train"
+    ],
+    "ERH": [
+      "test",
+      "train"
+    ],
+    "digifishmusic": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "alexbird": [
+      "test",
+      "train"
+    ],
+    "cabled_mess": [
+      "train",
+      "validation"
+    ],
+    "Samulis": [
+      "train",
+      "validation"
+    ],
+    "fauxpress": [
+      "train",
+      "validation"
+    ],
+    "PhreaKsAccount": [
+      "test",
+      "train"
+    ],
+    "BoilingSand": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "vibe_crc": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "smcameron": [
+      "test",
+      "train"
+    ],
+    "guitarguy1985": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "crispy527": [
+      "train",
+      "validation"
+    ],
+    "dADDoiT": [
+      "train",
+      "validation"
+    ],
+    "timtube": [
+      "test",
+      "train"
+    ],
+    "morgantj": [
+      "test",
+      "train"
+    ],
+    "3bagbrew": [
+      "train",
+      "validation"
+    ],
+    "bsumusictech": [
+      "test",
+      "train"
+    ],
+    "rfhache": [
+      "train",
+      "validation"
+    ],
+    "Pogotron": [
+      "test",
+      "train"
+    ],
+    "jrssandoval": [
+      "train",
+      "validation"
+    ],
+    "mystiscool": [
+      "test",
+      "train"
+    ],
+    "j1987": [
+      "test",
+      "train"
+    ],
+    "engreitz": [
+      "test",
+      "validation"
+    ],
+    "sunsinger": [
+      "train",
+      "validation"
+    ],
+    "ra_gun": [
+      "test",
+      "train"
+    ],
+    "aneolus": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "cmusounddesign": [
+      "train",
+      "validation"
+    ],
+    "kMoon": [
+      "test",
+      "validation"
+    ],
+    "gchand1": [
+      "test",
+      "validation"
+    ],
+    "the_toilet_guy": [
+      "train",
+      "validation"
+    ],
+    "Pingel": [
+      "train",
+      "validation"
+    ]
+  },
+  "uploader_leakage_by_dataset": {
+    "ESC-50": {
+      "uploaders_in_multiple_splits": 174,
+      "split_pair_counts": {
+        "train_validation": 56,
+        "train_test": 56,
+        "validation_test": 13,
+        "all_three": 49
+      }
+    },
+    "FSD50K": {
+      "uploaders_in_multiple_splits": 12,
+      "split_pair_counts": {
+        "train_validation": 12,
+        "train_test": 0,
+        "validation_test": 0,
+        "all_three": 0
+      }
+    }
+  },
+  "cross_dataset_uploader_ids": [
+    "Adam_N",
+    "AderuMoro",
+    "Anton",
+    "AntumDeluge",
+    "Benboncan",
+    "BigKahuna360",
+    "BoilingSand",
+    "CBeeching",
+    "CGEffex",
+    "Corsica_S",
+    "ERH",
+    "Eelke",
+    "FreqMan",
+    "Greencouch",
+    "Heigh-hoo",
+    "HerbertBoland",
+    "J.Zazvurek",
+    "JL_barrett",
+    "Jagadamba",
+    "JarredGibb",
+    "JohnsonBrandEditing",
+    "Jovica",
+    "Julien Nicolas",
+    "Koops",
+    "Kyster",
+    "LS",
+    "LanDub",
+    "Mafon2",
+    "Mark_Ian",
+    "MrAuralization",
+    "Nanakisan",
+    "NoiseCollector",
+    "OliGon",
+    "Omar Alvarado",
+    "Reitanna",
+    "RutgerMuller",
+    "Ryding",
+    "Snapper4298",
+    "Soundscape_Leuphana",
+    "Stevious42",
+    "Taira Komori",
+    "TheSoundcatcher",
+    "Tomlija",
+    "UncleSigmund",
+    "Vitouliss",
+    "VlatkoBlazek",
+    "WIM",
+    "Walter_Odington",
+    "Yoyodaman234",
+    "Zabuhailo",
+    "Zepp2010",
+    "aesqe",
+    "ahjteam",
+    "alexbird",
+    "alukahn",
+    "amorralteixe",
+    "arseniiv",
+    "avakas",
+    "bcimmet",
+    "beansqueso31",
+    "becks77",
+    "beskhu",
+    "bmoreno",
+    "bsumusictech",
+    "bwav",
+    "chrisbrowne626",
+    "cognito perceptu",
+    "conleec",
+    "davidkyoku",
+    "davidmenke",
+    "digifishmusic",
+    "dobroide",
+    "ecfike",
+    "eliasheuninck",
+    "extrafonia",
+    "freesound",
+    "geodylabs",
+    "guitarguy1985",
+    "hookhead",
+    "ikbenraar",
+    "iut_Paris8",
+    "jakobthiesen",
+    "jorickhoofd",
+    "jppi_Stu",
+    "jrssandoval",
+    "jsbarrett",
+    "jwestbury",
+    "kMoon",
+    "kangaroovindaloo",
+    "keweldog",
+    "klankbeeld",
+    "kwahmah_02",
+    "lolamadeus",
+    "m.newlove",
+    "magnus589",
+    "mffm",
+    "mhtaylor67",
+    "miastodzwiekow",
+    "mich3d",
+    "mickmon",
+    "missozzy",
+    "mistorcaveman",
+    "morgantj",
+    "nickrave",
+    "oldedgar",
+    "ondrosik",
+    "orginaljun",
+    "patchen",
+    "pcaeldries",
+    "peridactyloptrix",
+    "pgonsilva",
+    "philip1789",
+    "plingativator",
+    "poissonmort",
+    "qubodup",
+    "reinsamba",
+    "rfhache",
+    "sagetyrtle",
+    "samvanzoest",
+    "sankalp",
+    "saphe",
+    "schafferdavid",
+    "smcameron",
+    "sonsdebarcelona",
+    "soundingoffagain",
+    "tcrocker68",
+    "thanvannispen",
+    "the_toilet_guy",
+    "timgormly",
+    "wjoojoo",
+    "xserra",
+    "xtrgamr",
+    "zeshoog"
+  ],
+  "class_source_counts": {
+    "Speech": {
+      "train": {
+        "source_labeled_candidates": 102,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 102,
+        "verified_negatives": 0,
+        "audio_files_present": 102,
+        "distinct_global_source_ids": 102,
+        "distinct_uploaders_known": 41
+      },
+      "validation": {
+        "source_labeled_candidates": 23,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 23,
+        "verified_negatives": 0,
+        "audio_files_present": 23,
+        "distinct_global_source_ids": 23,
+        "distinct_uploaders_known": 19
+      },
+      "test": {
+        "source_labeled_candidates": 62,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 62,
+        "verified_negatives": 0,
+        "audio_files_present": 62,
+        "distinct_global_source_ids": 62,
+        "distinct_uploaders_known": 53
+      }
+    },
+    "Music": {
+      "train": {
+        "source_labeled_candidates": 121,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 121,
+        "verified_negatives": 0,
+        "audio_files_present": 121,
+        "distinct_global_source_ids": 121,
+        "distinct_uploaders_known": 44
+      },
+      "validation": {
+        "source_labeled_candidates": 20,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 20,
+        "verified_negatives": 0,
+        "audio_files_present": 20,
+        "distinct_global_source_ids": 20,
+        "distinct_uploaders_known": 16
+      },
+      "test": {
+        "source_labeled_candidates": 39,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 39,
+        "verified_negatives": 0,
+        "audio_files_present": 39,
+        "distinct_global_source_ids": 39,
+        "distinct_uploaders_known": 35
+      }
+    },
+    "Siren": {
+      "train": {
+        "source_labeled_candidates": 75,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 75,
+        "verified_negatives": 0,
+        "audio_files_present": 75,
+        "distinct_global_source_ids": 75,
+        "distinct_uploaders_known": 48
+      },
+      "validation": {
+        "source_labeled_candidates": 16,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 16,
+        "verified_negatives": 0,
+        "audio_files_present": 16,
+        "distinct_global_source_ids": 16,
+        "distinct_uploaders_known": 15
+      },
+      "test": {
+        "source_labeled_candidates": 46,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 46,
+        "verified_negatives": 0,
+        "audio_files_present": 46,
+        "distinct_global_source_ids": 46,
+        "distinct_uploaders_known": 36
+      }
+    },
+    "Train": {
+      "train": {
+        "source_labeled_candidates": 211,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 211,
+        "verified_negatives": 0,
+        "audio_files_present": 211,
+        "distinct_global_source_ids": 211,
+        "distinct_uploaders_known": 86
+      },
+      "validation": {
+        "source_labeled_candidates": 38,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 38,
+        "verified_negatives": 0,
+        "audio_files_present": 38,
+        "distinct_global_source_ids": 38,
+        "distinct_uploaders_known": 36
+      },
+      "test": {
+        "source_labeled_candidates": 102,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 102,
+        "verified_negatives": 0,
+        "audio_files_present": 102,
+        "distinct_global_source_ids": 102,
+        "distinct_uploaders_known": 59
+      }
+    },
+    "Computer keyboard": {
+      "train": {
+        "source_labeled_candidates": 108,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 108,
+        "verified_negatives": 0,
+        "audio_files_present": 108,
+        "distinct_global_source_ids": 108,
+        "distinct_uploaders_known": 77
+      },
+      "validation": {
+        "source_labeled_candidates": 21,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 21,
+        "verified_negatives": 0,
+        "audio_files_present": 21,
+        "distinct_global_source_ids": 21,
+        "distinct_uploaders_known": 21
+      },
+      "test": {
+        "source_labeled_candidates": 33,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 33,
+        "verified_negatives": 0,
+        "audio_files_present": 33,
+        "distinct_global_source_ids": 33,
+        "distinct_uploaders_known": 32
+      }
+    },
+    "Cat": {
+      "train": {
+        "source_labeled_candidates": 95,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 95,
+        "verified_negatives": 0,
+        "audio_files_present": 95,
+        "distinct_global_source_ids": 95,
+        "distinct_uploaders_known": 64
+      },
+      "validation": {
+        "source_labeled_candidates": 20,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 20,
+        "verified_negatives": 0,
+        "audio_files_present": 20,
+        "distinct_global_source_ids": 20,
+        "distinct_uploaders_known": 17
+      },
+      "test": {
+        "source_labeled_candidates": 32,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 32,
+        "verified_negatives": 0,
+        "audio_files_present": 32,
+        "distinct_global_source_ids": 32,
+        "distinct_uploaders_known": 29
+      }
+    },
+    "Screaming": {
+      "train": {
+        "source_labeled_candidates": 181,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 181,
+        "verified_negatives": 0,
+        "audio_files_present": 181,
+        "distinct_global_source_ids": 181,
+        "distinct_uploaders_known": 53
+      },
+      "validation": {
+        "source_labeled_candidates": 37,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 37,
+        "verified_negatives": 0,
+        "audio_files_present": 37,
+        "distinct_global_source_ids": 37,
+        "distinct_uploaders_known": 25
+      },
+      "test": {
+        "source_labeled_candidates": 107,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 107,
+        "verified_negatives": 0,
+        "audio_files_present": 107,
+        "distinct_global_source_ids": 107,
+        "distinct_uploaders_known": 81
+      }
+    },
+    "Vehicle horn, car horn, honking": {
+      "train": {
+        "source_labeled_candidates": 23,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 23,
+        "verified_negatives": 0,
+        "audio_files_present": 23,
+        "distinct_global_source_ids": 23,
+        "distinct_uploaders_known": 15
+      },
+      "validation": {
+        "source_labeled_candidates": 8,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 8,
+        "verified_negatives": 0,
+        "audio_files_present": 8,
+        "distinct_global_source_ids": 8,
+        "distinct_uploaders_known": 5
+      },
+      "test": {
+        "source_labeled_candidates": 6,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 6,
+        "verified_negatives": 0,
+        "audio_files_present": 6,
+        "distinct_global_source_ids": 6,
+        "distinct_uploaders_known": 6
+      }
+    },
+    "Engine": {
+      "train": {
+        "source_labeled_candidates": 18,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 18,
+        "verified_negatives": 0,
+        "audio_files_present": 18,
+        "distinct_global_source_ids": 18,
+        "distinct_uploaders_known": 13
+      },
+      "validation": {
+        "source_labeled_candidates": 7,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 7,
+        "verified_negatives": 0,
+        "audio_files_present": 7,
+        "distinct_global_source_ids": 7,
+        "distinct_uploaders_known": 5
+      },
+      "test": {
+        "source_labeled_candidates": 9,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 9,
+        "verified_negatives": 0,
+        "audio_files_present": 9,
+        "distinct_global_source_ids": 9,
+        "distinct_uploaders_known": 8
+      }
+    },
+    "Rain": {
+      "train": {
+        "source_labeled_candidates": 26,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 26,
+        "verified_negatives": 0,
+        "audio_files_present": 26,
+        "distinct_global_source_ids": 26,
+        "distinct_uploaders_known": 25
+      },
+      "validation": {
+        "source_labeled_candidates": 4,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 4,
+        "verified_negatives": 0,
+        "audio_files_present": 4,
+        "distinct_global_source_ids": 4,
+        "distinct_uploaders_known": 4
+      },
+      "test": {
+        "source_labeled_candidates": 10,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 10,
+        "verified_negatives": 0,
+        "audio_files_present": 10,
+        "distinct_global_source_ids": 10,
+        "distinct_uploaders_known": 10
+      }
+    },
+    "Vacuum cleaner": {
+      "train": {
+        "source_labeled_candidates": 14,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 14,
+        "verified_negatives": 0,
+        "audio_files_present": 14,
+        "distinct_global_source_ids": 14,
+        "distinct_uploaders_known": 11
+      },
+      "validation": {
+        "source_labeled_candidates": 7,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 7,
+        "verified_negatives": 0,
+        "audio_files_present": 7,
+        "distinct_global_source_ids": 7,
+        "distinct_uploaders_known": 6
+      },
+      "test": {
+        "source_labeled_candidates": 9,
+        "trusted_crop_positives": 0,
+        "unknown_crop_positives_pending_review": 9,
+        "verified_negatives": 0,
+        "audio_files_present": 9,
+        "distinct_global_source_ids": 9,
+        "distinct_uploaders_known": 8
+      }
+    }
+  },
+  "separation_candidate_counts": {
+    "Siren": {
+      "train": {
+        "single_focus_label_candidates": 56,
+        "crop_presence_verified": 0,
+        "acoustically_isolated_verified": 0,
+        "distinct_sources": 56
+      },
+      "validation": {
+        "single_focus_label_candidates": 9,
+        "crop_presence_verified": 0,
+        "acoustically_isolated_verified": 0,
+        "distinct_sources": 9
+      },
+      "test": {
+        "single_focus_label_candidates": 33,
+        "crop_presence_verified": 0,
+        "acoustically_isolated_verified": 0,
+        "distinct_sources": 33
+      }
+    },
+    "Music": {
+      "train": {
+        "single_focus_label_candidates": 120,
+        "crop_presence_verified": 0,
+        "acoustically_isolated_verified": 0,
+        "distinct_sources": 120
+      },
+      "validation": {
+        "single_focus_label_candidates": 19,
+        "crop_presence_verified": 0,
+        "acoustically_isolated_verified": 0,
+        "distinct_sources": 19
+      },
+      "test": {
+        "single_focus_label_candidates": 28,
+        "crop_presence_verified": 0,
+        "acoustically_isolated_verified": 0,
+        "distinct_sources": 28
+      }
+    }
+  },
+  "label_reliability_decision": {
+    "trusted_crop_positives": 0,
+    "verified_crop_negatives": 0,
+    "unknown_crop_label_rows": 2743,
+    "reason": "Existing data has clip-level/category labels and crop offsets but no human-reviewed event-presence annotations for the exact selected four-second crops. No crop positives or negatives are promoted to trusted labels without review."
+  },
+  "split_policy": "Keep global Freesound source ID and uploader/session within a single split across datasets. Any cross-dataset duplicate must be assigned to one split globally; quarantine unresolved uploader overlap before training/evaluation.",
+  "class_imbalance_recommendation": "Training-only class/source-balanced sampling and capped positive weights; do not resample or select recipes using validation/test counts. Keep rare classes experimental until sufficient independent train groups exist.",
+  "storage_and_compute": {
+    "free_disk_bytes_observed": 8986693632,
+    "raw_audio_bytes_observed": 1669134280,
+    "archive_downloads": "None",
+    "mixtures_generated": 0,
+    "cpu": "Existing CPU-only PyTorch; 8 GB system RAM; no CUDA",
+    "next_phase": "Run isolated resource benchmarks first; generate fixed validation/test mixture sets only after source-crop review, under a defined disk cap. Do not add UrbanSound8K/FUSS on this machine."
+  },
+  "readiness_decision": "NOT READY for supervised mixed-sound training or Siren-Music separation until crop-level event review is complete. Source identity/split audit and candidate counts are available; labels currently support candidate pools only.",
+  "proposal_manifest": "data/manifests/proposals/phase1_v1/phase1_sources_v1.jsonl",
+  "crop_review_queue": "data/manifests/proposals/phase1_v1/phase1_crop_review_queue_v1.csv",
+  "source_hash": "a9bc126729bc0c186a7d042f8f8772680a60423f6a02e4d0373e205843c9cd65"
+}

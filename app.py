@@ -3,19 +3,23 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import io
 import json
 import tempfile
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+import numpy as np
 import streamlit as st
 import torch
+from scipy.io import wavfile
 
 from src.quantasound.contracts import AudioPacket
-from src.quantasound.features import log_mel_spectrogram
+from src.quantasound.features import log_mel_spectrogram, resample_mono
 from src.quantasound.experimental_detector import (load_experimental_detector,
                                                    scan_experimental_sounds)
 from src.quantasound.full_clip_scan import compare_user_labels, scan_full_clip
+from src.quantasound.inference import load_model, predict_for_processing
 from scripts.evaluate_microphone_audio import read_packet
 
 
@@ -24,6 +28,12 @@ CHECKPOINT = ROOT / "models/esc50_custom_cnn.pt"
 TAXONOMY = ROOT / "data/taxonomy/quantasound_taxonomy.csv"
 EXPERIMENTAL_CNN = ROOT / "models/experimental/three_sound_cnn.pt"
 EXPERIMENTAL_RF = ROOT / "models/experimental/three_sound_rf.joblib"
+REVIEW_QUEUE = ROOT / "data/manifests/proposals/phase1_v1/phase1_exact_crop_review_queue_v2.csv"
+CANDIDATE_CHECKPOINT = ROOT / "models/experimental/eleven_class_cnn.pt"
+CANDIDATE_RETUNED = ROOT / "models/experimental/eleven_class_cnn_validation_retuned.pt"
+CANDIDATE_TAXONOMY = ROOT / "data/taxonomy/eleven_class_taxonomy_v1.csv"
+REVIEW_TARGETS = ("Speech", "Music", "Siren", "Train", "Computer keyboard", "Cat",
+                  "Screaming", "Vehicle horn", "Engine", "Rain", "Vacuum cleaner")
 
 
 @st.cache_data
@@ -38,16 +48,124 @@ def trained_class_ids(path: str, modified_ns: int) -> list[str]:
     return list(checkpoint["trained_class_ids"])
 
 
+@st.cache_data
+def class_thresholds(path: str, modified_ns: int) -> dict[str, float]:
+    checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+    with TAXONOMY.open(encoding="utf-8", newline="") as stream:
+        taxonomy = list(csv.DictReader(stream))
+    return {row["class_id"]: float(checkpoint["thresholds"][int(row["index"])])
+            for row in taxonomy}
+
+
 @st.cache_resource
 def experimental_models(cnn_path: str, cnn_modified_ns: int,
                         rf_path: str, rf_modified_ns: int):
     return load_experimental_detector(Path(cnn_path), Path(rf_path))
 
 
+@st.cache_resource
+def candidate_model(checkpoint_path: str, checkpoint_modified_ns: int,
+                    taxonomy_path: str, taxonomy_modified_ns: int):
+    return load_model(Path(checkpoint_path), Path(taxonomy_path), "cpu")
+
+
 st.set_page_config(page_title="QuantaSound", page_icon="🔊", layout="wide")
-section = st.sidebar.radio("QuantaSound", ["Environmental Intelligence",
+section = st.sidebar.radio("QuantaSound", ["Environmental Intelligence", "Crop Review (optional research)",
                                           "Personalized ANC Studio", "Quantum Lab"])
 st.sidebar.caption("Research prototype · components show their measured capabilities")
+
+if section == "Crop Review (optional research)":
+    st.title(section)
+    st.caption("Optional human review for future validation. The current research candidate runs without this review.")
+    if not REVIEW_QUEUE.is_file():
+        st.error("The exact-crop queue is missing. Build it with scripts/build_exact_crop_review_queue.py.")
+        st.stop()
+
+    with REVIEW_QUEUE.open(encoding="utf-8", newline="") as stream:
+        reader = csv.DictReader(stream)
+        fieldnames = reader.fieldnames or []
+        review_rows = list(reader)
+    if not review_rows:
+        st.error("The exact-crop review queue has no rows.")
+        st.stop()
+
+    completed = [row for row in review_rows
+                 if all(row.get(name, "unknown") in {"present", "absent", "uncertain"}
+                        for name in REVIEW_TARGETS)]
+    st.metric("Fully reviewed crops", f"{len(completed):,} / {len(review_rows):,}")
+    st.info("For each target, choose present when you hear it, absent when you listened and are confident it is not there, or uncertain when you cannot decide. These are exact four-second model inputs. The existing split shown below is for traceability only and will be rebuilt before training.")
+
+    review_filter = st.radio("Show", ["Unreviewed", "All crops", "Reviewed"], horizontal=True)
+    if review_filter == "Unreviewed":
+        choices = [row for row in review_rows if row not in completed]
+    elif review_filter == "Reviewed":
+        choices = completed
+    else:
+        choices = review_rows
+    if not choices:
+        st.success("There are no crops in this view.")
+        st.stop()
+
+    current = st.selectbox(
+        "Crop", choices,
+        format_func=lambda row: f"{row['recording_id']} · {row['dataset']} · {row['global_source_id']}",
+        key="crop_review_selection")
+    st.caption(f"Current split (traceability only): {current['existing_split_for_review_only']} · "
+               f"Candidate tags: {current['candidate_positive_classes'] or 'none'}")
+    try:
+        source_path = (ROOT / current["audio_path"]).resolve()
+        source_path.relative_to(ROOT)
+        source_rate, source_audio = wavfile.read(source_path)
+        if np.issubdtype(source_audio.dtype, np.integer):
+            scale = max(abs(np.iinfo(source_audio.dtype).min), np.iinfo(source_audio.dtype).max)
+            source_audio = source_audio.astype(np.float32) / scale
+        else:
+            source_audio = source_audio.astype(np.float32)
+        mono = resample_mono(source_audio, int(source_rate), 16000)
+        first = round(float(current["model_crop_start_s"]) * 16000)
+        length = round(float(current["model_crop_duration_s"]) * 16000)
+        crop = mono[first:first + length]
+        if crop.size < length:
+            crop = np.pad(crop, (0, length - crop.size))
+        pcm = np.clip(crop * 32767.0, -32768, 32767).astype(np.int16)
+        audio_buffer = io.BytesIO()
+        wavfile.write(audio_buffer, 16000, pcm)
+        st.audio(audio_buffer.getvalue(), format="audio/wav")
+    except (OSError, ValueError, KeyError) as error:
+        st.error(f"Could not load this exact crop: {error}")
+        st.stop()
+
+    if "crop_reviewer_name" not in st.session_state:
+        st.session_state["crop_reviewer_name"] = current.get("reviewer", "")
+    reviewer = st.text_input("Reviewer", key="crop_reviewer_name")
+    with st.form(f"crop_review_form_{current['review_id']}"):
+        selections = {name: st.selectbox(
+            name, ["unknown", "present", "absent", "uncertain"],
+            index=["unknown", "present", "absent", "uncertain"].index(
+                current.get(name, "unknown") if current.get(name, "unknown") in
+                {"unknown", "present", "absent", "uncertain"} else "unknown"),
+            key=f"crop_label_{current['review_id']}_{name}") for name in REVIEW_TARGETS}
+        notes = st.text_input("Notes", value=current.get("notes", ""),
+                              key=f"crop_notes_{current['review_id']}")
+        save = st.form_submit_button("Save labels", type="primary")
+    if save:
+        if not reviewer.strip():
+            st.error("Enter a reviewer name before saving.")
+            st.stop()
+        if any(value == "unknown" for value in selections.values()):
+            st.error("Choose present, absent, or uncertain for each of the eleven targets before saving.")
+            st.stop()
+        current.update(selections)
+        current["reviewer"] = reviewer.strip()
+        current["notes"] = notes
+        temporary = REVIEW_QUEUE.with_name(REVIEW_QUEUE.name + ".tmp")
+        with temporary.open("w", newline="", encoding="utf-8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=fieldnames)
+            writer.writeheader()
+            writer.writerows(review_rows)
+        temporary.replace(REVIEW_QUEUE)
+        st.rerun()
+    st.stop()
 
 if section == "Personalized ANC Studio":
     st.title(section)
@@ -70,6 +188,21 @@ if not CHECKPOINT.is_file():
 
 rows = taxonomy_rows(str(TAXONOMY), TAXONOMY.stat().st_mtime_ns)
 trained = set(trained_class_ids(str(CHECKPOINT), CHECKPOINT.stat().st_mtime_ns))
+threshold_by_id = class_thresholds(str(CHECKPOINT), CHECKPOINT.stat().st_mtime_ns)
+taxonomy_by_name = {row["display_name"]: row for row in rows}
+
+
+def recognition_support(name: str) -> str:
+    row = taxonomy_by_name.get(name)
+    if row is None:
+        return "Experimental output; not registry-validated"
+    if row["recognition_validated"] == "true":
+        return "Supported"
+    if row["class_id"] in trained:
+        return "Research candidate; unvalidated"
+    return "Unsupported; no trained output"
+
+
 st.info(f"The current checkpoint has {len(trained)} trained sound classes. Its scores are research candidates; "
         "no class has been validated for dependable real-world recognition. "
         "Classification does not separate or cancel sounds.")
@@ -80,6 +213,7 @@ with st.expander("Search the 527-class taxonomy"):
     st.caption(f"{len(matches)} matching registry classes; {len(trained)} have ESC-50 training evidence.")
     st.dataframe([{"Class": row["display_name"], "Class ID": row["class_id"],
                    "Trained on ESC-50": row["class_id"] in trained,
+                   "Supported recognition": row["recognition_validated"] == "true",
                    "Recognition status": row["recognition_status"]}
                   for row in matches[:100]], hide_index=True, width="stretch")
     if len(matches) > 100:
@@ -92,7 +226,8 @@ audio_file = recorded if recorded is not None else uploaded
 
 if audio_file is None:
     for key in ("audio_packet", "audio_bytes", "prediction_result",
-                "experimental_result", "full_scan_result", "audio_digest",
+                "experimental_result", "full_scan_result", "candidate_scan",
+                "candidate_scan_checkpoint", "audio_digest",
                 "user_sound_labels"):
         st.session_state.pop(key, None)
     st.caption("Upload or record audio, then choose Analyze whole audio.")
@@ -122,6 +257,8 @@ if st.session_state.get("audio_digest") != digest:
     st.session_state.pop("prediction_result", None)
     st.session_state.pop("experimental_result", None)
     st.session_state.pop("full_scan_result", None)
+    st.session_state.pop("candidate_scan", None)
+    st.session_state.pop("candidate_scan_checkpoint", None)
     st.session_state.pop("user_sound_labels", None)
 
 packet = st.session_state["audio_packet"]
@@ -180,6 +317,7 @@ if untrained_common:
 detected_rows = [row for row in full["sounds"] if row["detected"]]
 if detected_rows:
     st.dataframe([{"Sound": row["sound"],
+                   "Recognition support": recognition_support(row["sound"]),
                    "Original windows": row["main_windows"],
                    "Experimental windows": row["experimental_windows"],
                    "Original peak score": round(row["main_peak_score"], 3)
@@ -189,6 +327,9 @@ if detected_rows:
                   for row in detected_rows], hide_index=True, width="stretch")
 else:
     st.info("No trained sound crossed its threshold in the scan. Sounds may still be present or missed.")
+st.warning("Uncertainty: scores are uncalibrated research scores, not probabilities of correctness. "
+           "Near-threshold scores can change the label decision, and the models have not been validated "
+           "on independent real mixtures. A missing label may mean unsupported, faint, or missed.")
 st.caption("Original and experimental scores are uncalibrated and cannot be compared to each other. "
            "The experimental detector still misses Train in a supplied overlapping recording.")
 
@@ -227,16 +368,79 @@ with st.expander("First four seconds: original classifier detail"):
     if result["detections"]:
         st.dataframe([{"Sound": item["noise_type"], "Class ID": item["class_id"],
                        "Score": round(item["confidence"], 3),
-                       "Threshold": round(item["threshold"], 3)}
+                       "Threshold": round(item["threshold"], 3),
+                       "Recognition support": recognition_support(item["noise_type"])}
                       for item in result["detections"]], hide_index=True, width="stretch")
     else:
         st.caption("No original-classifier sound crossed its threshold in the first window.")
+    id_to_row = {row["class_id"]: row for row in rows}
+    near_threshold = []
+    for class_id, score in result["probabilities_by_class_id"].items():
+        threshold = threshold_by_id[class_id]
+        if score < threshold and threshold - score <= 0.08:
+            near_threshold.append({"Sound": id_to_row[class_id]["display_name"],
+                                   "Score": round(score, 3),
+                                   "Threshold": round(threshold, 3),
+                                   "Recognition support": recognition_support(id_to_row[class_id]["display_name"])})
+    if near_threshold:
+        st.caption("Near-threshold candidates are within 0.08 of their saved validation threshold. "
+                   "This is a review cue, not a calibrated uncertainty estimate.")
+        st.dataframe(near_threshold, hide_index=True, width="stretch")
+
+if CANDIDATE_CHECKPOINT.is_file() and CANDIDATE_TAXONOMY.is_file():
+    with st.expander("New 11-sound candidate (research)", expanded=True):
+        st.caption("Separately trained from random weights on locally available ESC-50 and FSD50K audio. "
+                   "All outputs remain unvalidated research candidates; weak crop labels limit the evidence.")
+        options = {"Original validation thresholds": CANDIDATE_CHECKPOINT}
+        if CANDIDATE_RETUNED.is_file():
+            options = {"Expanded validation thresholds (exploratory)": CANDIDATE_RETUNED,
+                       **options}
+        choice = st.radio("Threshold version", list(options), horizontal=True)
+        selected_checkpoint = options[choice]
+        if st.session_state.get("candidate_scan_checkpoint") != str(selected_checkpoint):
+            st.session_state.pop("candidate_scan", None)
+        if st.button("Analyze with 11-sound candidate"):
+            try:
+                bundle = candidate_model(
+                    str(selected_checkpoint), selected_checkpoint.stat().st_mtime_ns,
+                    str(CANDIDATE_TAXONOMY), CANDIDATE_TAXONOMY.stat().st_mtime_ns)
+                predictor = lambda audio, rate: predict_for_processing(
+                    audio, rate, model_bundle=bundle)
+                st.session_state["candidate_scan"] = scan_full_clip(
+                    packet.samples, packet.sample_rate, predictor=predictor)
+                st.session_state["candidate_scan_checkpoint"] = str(selected_checkpoint)
+            except (ValueError, RuntimeError, OSError) as error:
+                st.error(f"Candidate scan failed: {error}")
+        candidate_scan = st.session_state.get("candidate_scan")
+        if candidate_scan is not None:
+            first = candidate_scan["first_window_main_prediction"]
+            st.caption(f"Model: {first['model_version']} · "
+                       f"First-window inference: {first['inference_ms']:.1f} ms · "
+                       f"Windows: {candidate_scan['window_count']}")
+            flagged = [row for row in candidate_scan["sounds"] if row["main_windows"]]
+            if flagged:
+                st.dataframe([{"Sound": row["sound"], "Flagged windows": row["main_windows"],
+                               "Peak score": round(row["main_peak_score"], 3),
+                               "Recognition support": "Research candidate; unvalidated"}
+                              for row in flagged], hide_index=True, width="stretch")
+            else:
+                st.info("No candidate class crossed its validation threshold. Sounds may still be present.")
+            with st.expander("Candidate window timing and scores"):
+                st.dataframe([{"From (s)": row["start_s"], "To (s)": row["end_s"],
+                               "Flagged sounds": ", ".join(row["main_detected_sounds"]) or "—"}
+                              for row in candidate_scan["windows"]],
+                             hide_index=True, width="stretch")
+                st.dataframe([{"Sound": row["sound"],
+                               "Peak score": round(row["main_peak_score"], 3)}
+                              for row in candidate_scan["sounds"]],
+                             hide_index=True, width="stretch")
 
 demo_report = {"report_schema_version": "1.0", "mode": "classification_only",
                "audio": packet.metadata(), "prediction": result,
                "whole_clip_recognition": full,
                "user_sound_comparison": comparison,
                "experimental_recognition": st.session_state.get("experimental_result"),
+               "eleven_class_candidate": st.session_state.get("candidate_scan"),
                "processing": {"processed_audio": None, "anc_metrics": None,
                               "unavailable_reason": "Processing module not integrated"}}
 st.download_button("Download classification report (JSON)",
