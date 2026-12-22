@@ -1,0 +1,23 @@
+{
+  "by_split": {
+    "test": 524,
+    "train": 2236,
+    "validation": 437
+  },
+  "frozen_split_manifest": "data/manifests/eleven_class_uploader_grouped_v1.jsonl",
+  "group_leakage_count": 0,
+  "hash_leakage_count": 0,
+  "identity_group_count": 1286,
+  "label_policy": "Only weak source-clip positives imported; no inferred negatives or exact-crop labels",
+  "quarantined_recording_ids": [],
+  "recordings": 3197,
+  "schema_version": "research_audit_v1",
+  "skipped_non_freesound_diagnostic_rows": 12,
+  "source_count": 2743,
+  "source_leakage_count": 0,
+  "source_manifests": [
+    "data/manifests/esc50_source_recordings.jsonl",
+    "data/manifests/fsd50k_focus.jsonl",
+    "data/manifests/three_sound_experiment.jsonl"
+  ]
+}

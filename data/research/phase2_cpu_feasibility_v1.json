@@ -1,0 +1,18 @@
+{
+  "schema_version": "phase2_cpu_probe_v1",
+  "device": "cpu",
+  "batch": 2,
+  "classes": 50,
+  "frames": 251,
+  "architecture": "small_frame_cnn_v1",
+  "parameters": 22162,
+  "parameter_bytes_float32": 88648,
+  "forward_ms_one_cold_batch": 37.32529999979306,
+  "backward_ms_one_cold_batch": 46.17629999120254,
+  "rss_before_bytes": 335798272,
+  "rss_after_bytes": 394829824,
+  "process_peak_working_set_bytes": 398639104,
+  "peak_memory_note": "Windows process peak working set if psutil exposes peak_wset; not a full-run RAM guarantee",
+  "checkpoint_written": false,
+  "training_examples_seen": 0
+}

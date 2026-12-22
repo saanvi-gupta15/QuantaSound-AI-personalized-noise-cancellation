@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantasound.local/schemas/research_clip_v1.schema.json",
+  "title": "QuantaSound research audio record",
+  "description": "Metadata and evidence record. Semantic leakage and mixture checks are enforced by quantasound.research.records.",
+  "type": "object",
+  "required": ["schema_version", "recording_id", "source_id", "identity_group", "dataset", "split", "audio_uri", "license", "sample_rate", "duration_s", "label_evidence", "events", "mixture_sources", "stems"],
+  "properties": {
+    "schema_version": {"const": "research_clip_v1"},
+    "recording_id": {"type": "string", "minLength": 1},
+    "source_id": {"type": "string", "minLength": 1},
+    "identity_group": {"type": "string", "minLength": 1},
+    "dataset": {"type": "string", "minLength": 1},
+    "split": {"enum": ["train", "validation", "test", "unassigned"]},
+    "audio_uri": {"type": "string", "minLength": 1},
+    "audio_available": {"type": "boolean"},
+    "license": {"type": "string", "minLength": 1},
+    "sample_rate": {"type": ["integer", "null"], "minimum": 1},
+    "duration_s": {"type": "number", "exclusiveMinimum": 0},
+    "sha256": {"type": ["string", "null"], "pattern": "^[0-9a-fA-F]{64}$"},
+    "crop_start_s": {"type": "number", "minimum": 0},
+    "crop_duration_s": {"type": "number", "exclusiveMinimum": 0},
+    "official_fold": {"type": ["string", "null"]},
+    "legacy_split": {"type": ["string", "null"]},
+    "label_evidence": {"type": "array", "items": {"$ref": "#/$defs/label"}},
+    "events": {"type": "array", "items": {"$ref": "#/$defs/event"}},
+    "mixture_sources": {"type": "array", "items": {"type": "string"}},
+    "mixture_seed": {"type": "integer"},
+    "mixture_recipe_version": {"type": "string", "minLength": 1},
+    "mixture_shared_gain": {"type": "number", "exclusiveMinimum": 0},
+    "stems": {"type": "array", "items": {"$ref": "#/$defs/stem"}}
+  },
+  "$defs": {
+    "label": {"type": "object", "required": ["class_id", "state", "scope", "provenance"], "properties": {
+      "class_id": {"type": "string"},
+      "state": {"enum": ["verified_present", "verified_absent", "weak_present", "uncertain"]},
+      "scope": {"enum": ["source_clip", "exact_crop", "event"]},
+      "provenance": {"type": "string", "minLength": 1}
+    }},
+    "event": {"type": "object", "required": ["class_id", "start_s", "end_s", "status"], "properties": {
+      "class_id": {"type": "string"},
+      "start_s": {"type": "number", "minimum": 0},
+      "end_s": {"type": "number", "exclusiveMinimum": 0},
+      "status": {"enum": ["verified", "research_estimate"]}
+    }},
+    "stem": {"type": "object", "required": ["source_id", "audio_uri", "origin"], "properties": {
+      "source_id": {"type": "string"},
+      "audio_uri": {"type": "string"},
+      "origin": {"enum": ["controlled_reference", "separation_estimate"]},
+      "offset_s": {"type": "number", "minimum": 0},
+      "gain": {"type": "number"},
+      "sha256": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"}
+    }}
+  }
+}
