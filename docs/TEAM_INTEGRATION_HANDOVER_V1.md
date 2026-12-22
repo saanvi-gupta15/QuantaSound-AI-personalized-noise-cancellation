@@ -26,9 +26,12 @@ threshold and validated/research status. `confidence_kind` explicitly says
 `validated`, `no_detection` or `silence`. Current models never grant automatic
 control: `automatic_control_allowed=false`. `separation_available` and
 `cancellation_available` remain false unless independently established.
+New contexts also include optional, additive `recognition_profile` (`broad` or
+`focused`) and the pinned `checkpoint_sha256`. Consumers should reject a
+profile/hash mismatch and never combine scores from the two profiles.
 
-The schema currently has no optional extension fields (`additionalProperties`
-is false). A future event-timing revision needs a new schema version. A
+The schema rejects unlisted fields (`additionalProperties` is false). A
+future event-timing revision needs a new schema version. A
 four-second clip result uses `analysis_window_start_s=0` and
 `analysis_window_end_s≤4`. `scan_sound_context` supplies a separate recording
 scan JSON with each window's `start_s`/`end_s` relative to the original audio,
@@ -43,7 +46,16 @@ Valid machine-generated examples are in
 `tests/fixtures/sound_context_eleven_v1.json`, both from
 `tests/fixtures/mixture.wav`. The mixture contains synthetic tones without
 semantic sound truth. Its candidate detections are useful for contract tests
-and false-positive review, not a recognition benchmark. Validate with:
+and false-positive review, not a recognition benchmark.
+
+The expanded controlled DSP package is in `tests/fixtures/integration_audio_v1/`.
+Its `manifest.json` records four generated source signals, aligned stems,
+two-, three- and four-source mixtures, unwanted references, gains, offsets,
+seed and hashes. `sound_context_broad_mix3.json` and
+`sound_context_focused_mix3.json` are valid examples for the same `audio_id`.
+The generated signals are not human-labeled environmental recordings.
+
+Validate the original examples with:
 
 ```powershell
 python -c "import json; from jsonschema import validate; from pathlib import Path; s=Path('data/schemas'); f=Path('tests/fixtures'); validate(json.loads((f/'sound_context_eleven_v1.json').read_text()),json.loads((s/'sound_context.schema.json').read_text())); validate(json.loads((f/'audio_packet_metadata_v1.json').read_text()),json.loads((s/'audio_packet.schema.json').read_text()))"

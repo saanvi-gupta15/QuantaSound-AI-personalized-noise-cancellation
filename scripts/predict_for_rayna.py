@@ -1,24 +1,28 @@
-"""Write Rayna's sound-context JSON from a WAV recording."""
+"""Write Rayna's sound-context JSON from a WAV, MP3, MP4, or M4A recording."""
 from __future__ import annotations
 
 import argparse
 import json
 from pathlib import Path
 
+from src.quantasound.contracts import AudioPacket
 from src.quantasound.inference import load_model, predict_for_processing
 from src.quantasound.service import predict_sound_context
-from src.quantasound.contracts import AudioPacket
+from scripts.evaluate_microphone_audio import read_packet
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("audio", type=Path, help="Input WAV recording")
+    parser.add_argument("audio", type=Path, help="Input WAV, MP3, MP4, or M4A recording")
     parser.add_argument("--output", type=Path, required=True, help="Output JSON path")
     parser.add_argument("--audio-id", type=str, help="Stable caller-supplied recording ID")
     parser.add_argument("--model", choices=["deployed", "eleven", "eleven-retuned", "broad", "focused"],
                         default="deployed", help="Checkpoint to report; eleven-class models are research candidates")
     args = parser.parse_args()
-    packet = AudioPacket.from_wav_bytes(args.audio.read_bytes(), "file", args.audio_id)
+    packet, _ = read_packet(args.audio)
+    if args.audio_id:
+        packet = AudioPacket.from_array(packet.samples, packet.sample_rate, packet.source,
+                                        args.audio_id, packet.original_sha256)
     if args.model in {"deployed", "broad", "eleven", "focused"}:
         profile = "broad" if args.model in {"deployed", "broad"} else "focused"
         result = predict_sound_context(packet, profile)

@@ -30,6 +30,8 @@
     "input_rms": {"type": "number", "minimum": 0},
     "automatic_control_allowed": {"const": false},
     "model_version": {"type": "string", "minLength": 1},
+    "recognition_profile": {"enum": ["broad", "focused"]},
+    "checkpoint_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
     "taxonomy_version": {"type": "string", "minLength": 1},
     "inference_ms": {"type": "number", "minimum": 0}
   },

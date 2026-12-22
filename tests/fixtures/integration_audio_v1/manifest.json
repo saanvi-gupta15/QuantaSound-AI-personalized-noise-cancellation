@@ -1,0 +1,390 @@
+{
+  "schema_version": "1.0",
+  "purpose": "controlled_signal_handoff_only",
+  "semantic_sound_labels_verified": false,
+  "classifier_training_or_evaluation": false,
+  "sample_rate": 16000,
+  "duration_s": 4.0,
+  "seed": 2026,
+  "sources": [
+    {
+      "source_id": "src_00_desired_tone",
+      "descriptive_label": "synthetic_220hz_tone",
+      "audioset_class_id": null,
+      "onset_s": 0.0,
+      "audio": {
+        "path": "src_00_desired_tone.wav",
+        "sha256": "977f1d8bf2e9d8bdf8a25d144d148dbf32bf07cbb21be2b84575fc7c01b2eb12",
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_count": 64000,
+        "encoding": "IEEE_float32_WAV",
+        "peak_abs": 0.2199999988079071,
+        "rms": 0.15452188999291766
+      }
+    },
+    {
+      "source_id": "src_01_chirp",
+      "descriptive_label": "synthetic_chirp",
+      "audioset_class_id": null,
+      "onset_s": 0.35,
+      "audio": {
+        "path": "src_01_chirp.wav",
+        "sha256": "dc62b813e19571fa38791c12a16b52c46ab84e19d3f74d11054b6c191c92057f",
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_count": 64000,
+        "encoding": "IEEE_float32_WAV",
+        "peak_abs": 0.11999999731779099,
+        "rms": 0.08075770877247557
+      }
+    },
+    {
+      "source_id": "src_02_pulses",
+      "descriptive_label": "synthetic_pulses",
+      "audioset_class_id": null,
+      "onset_s": 0.8,
+      "audio": {
+        "path": "src_02_pulses.wav",
+        "sha256": "9a03f43fda0ac2009d9e4963c5f21aae3c4cee5ba2b7be9a74a4d385cda251ea",
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_count": 64000,
+        "encoding": "IEEE_float32_WAV",
+        "peak_abs": 0.13998162746429443,
+        "rms": 0.022269996307709497
+      }
+    },
+    {
+      "source_id": "src_03_noise",
+      "descriptive_label": "synthetic_noise_texture",
+      "audioset_class_id": null,
+      "onset_s": 0.6,
+      "audio": {
+        "path": "src_03_noise.wav",
+        "sha256": "22a2780ed6d7c9b29bc1a8d33a046936b286efce6d6f8978dd0804db841ad630",
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_count": 64000,
+        "encoding": "IEEE_float32_WAV",
+        "peak_abs": 0.1820092499256134,
+        "rms": 0.04145846787686076
+      }
+    }
+  ],
+  "mixtures": [
+    {
+      "mixture_id": "controlled_2_source_v1",
+      "source_count": 2,
+      "sample_rate": 16000,
+      "duration_s": 4.0,
+      "seed": 2026,
+      "snr_db_relative_to_desired": [
+        5.0
+      ],
+      "shared_peak_safe_gain": 1.0,
+      "mixture": {
+        "path": "mix_2.wav",
+        "sha256": "671decc9a6bc021eade1e368ed04a9d9b8470240dc0eae4d8e93a951415cb278",
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_count": 64000,
+        "encoding": "IEEE_float32_WAV",
+        "peak_abs": 0.3491072654724121,
+        "rms": 0.17727624359192676
+      },
+      "desired_stem": {
+        "path": "mix_2_stem_00.wav",
+        "sha256": "977f1d8bf2e9d8bdf8a25d144d148dbf32bf07cbb21be2b84575fc7c01b2eb12",
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_count": 64000,
+        "encoding": "IEEE_float32_WAV",
+        "peak_abs": 0.2199999988079071,
+        "rms": 0.15452188999291766
+      },
+      "unwanted_reference": {
+        "path": "mix_2_unwanted_reference.wav",
+        "sha256": "a964b6080e3a2ac0c27f801bc3c5e65b1a9fafd71eb40e54b0f66b060bae7d66",
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_count": 64000,
+        "encoding": "IEEE_float32_WAV",
+        "peak_abs": 0.12911812961101532,
+        "rms": 0.08689404111785058
+      },
+      "stems": [
+        {
+          "path": "mix_2_stem_00.wav",
+          "sha256": "977f1d8bf2e9d8bdf8a25d144d148dbf32bf07cbb21be2b84575fc7c01b2eb12",
+          "sample_rate": 16000,
+          "channels": 1,
+          "sample_count": 64000,
+          "encoding": "IEEE_float32_WAV",
+          "peak_abs": 0.2199999988079071,
+          "rms": 0.15452188999291766
+        },
+        {
+          "path": "mix_2_stem_01.wav",
+          "sha256": "a964b6080e3a2ac0c27f801bc3c5e65b1a9fafd71eb40e54b0f66b060bae7d66",
+          "sample_rate": 16000,
+          "channels": 1,
+          "sample_count": 64000,
+          "encoding": "IEEE_float32_WAV",
+          "peak_abs": 0.12911812961101532,
+          "rms": 0.08689404111785058
+        }
+      ],
+      "components": [
+        {
+          "source_id": "src_00_desired_tone",
+          "source_wav": "src_00_desired_tone.wav",
+          "stem_wav": "mix_2_stem_00.wav",
+          "descriptive_label": "synthetic_220hz_tone",
+          "audioset_class_id": null,
+          "onset_s": 0.0,
+          "rms_gain_from_source": 1.0
+        },
+        {
+          "source_id": "src_01_chirp",
+          "source_wav": "src_01_chirp.wav",
+          "stem_wav": "mix_2_stem_01.wav",
+          "descriptive_label": "synthetic_chirp",
+          "audioset_class_id": null,
+          "onset_s": 0.35,
+          "rms_gain_from_source": 1.0759844779978014
+        }
+      ],
+      "reconstruction_max_abs_error": 0.0
+    },
+    {
+      "mixture_id": "controlled_3_source_v1",
+      "source_count": 3,
+      "sample_rate": 16000,
+      "duration_s": 4.0,
+      "seed": 2026,
+      "snr_db_relative_to_desired": [
+        5.0,
+        8.0
+      ],
+      "shared_peak_safe_gain": 1.0,
+      "mixture": {
+        "path": "mix_3.wav",
+        "sha256": "cbca94883aede7716254da0c6161fcbfbe4013ab8aa1d52da724038aca3b79c3",
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_count": 64000,
+        "encoding": "IEEE_float32_WAV",
+        "peak_abs": 0.7293432950973511,
+        "rms": 0.18764616144877244
+      },
+      "desired_stem": {
+        "path": "mix_3_stem_00.wav",
+        "sha256": "977f1d8bf2e9d8bdf8a25d144d148dbf32bf07cbb21be2b84575fc7c01b2eb12",
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_count": 64000,
+        "encoding": "IEEE_float32_WAV",
+        "peak_abs": 0.2199999988079071,
+        "rms": 0.15452188999291766
+      },
+      "unwanted_reference": {
+        "path": "mix_3_unwanted_reference.wav",
+        "sha256": "a974f9d299aabb81c6ab2fc590ca4b6c3fd506153b951d854d8a288bc26c3500",
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_count": 64000,
+        "encoding": "IEEE_float32_WAV",
+        "peak_abs": 0.5150251388549805,
+        "rms": 0.10646496782342951
+      },
+      "stems": [
+        {
+          "path": "mix_3_stem_00.wav",
+          "sha256": "977f1d8bf2e9d8bdf8a25d144d148dbf32bf07cbb21be2b84575fc7c01b2eb12",
+          "sample_rate": 16000,
+          "channels": 1,
+          "sample_count": 64000,
+          "encoding": "IEEE_float32_WAV",
+          "peak_abs": 0.2199999988079071,
+          "rms": 0.15452188999291766
+        },
+        {
+          "path": "mix_3_stem_01.wav",
+          "sha256": "a964b6080e3a2ac0c27f801bc3c5e65b1a9fafd71eb40e54b0f66b060bae7d66",
+          "sample_rate": 16000,
+          "channels": 1,
+          "sample_count": 64000,
+          "encoding": "IEEE_float32_WAV",
+          "peak_abs": 0.12911812961101532,
+          "rms": 0.08689404111785058
+        },
+        {
+          "path": "mix_3_stem_02.wav",
+          "sha256": "a15b21822565ed1a46691776e8f79fcc4d50b8ac2f8d783750b6db8cbb802bbb",
+          "sample_rate": 16000,
+          "channels": 1,
+          "sample_count": 64000,
+          "encoding": "IEEE_float32_WAV",
+          "peak_abs": 0.38667038083076477,
+          "rms": 0.0615162731061489
+        }
+      ],
+      "components": [
+        {
+          "source_id": "src_00_desired_tone",
+          "source_wav": "src_00_desired_tone.wav",
+          "stem_wav": "mix_3_stem_00.wav",
+          "descriptive_label": "synthetic_220hz_tone",
+          "audioset_class_id": null,
+          "onset_s": 0.0,
+          "rms_gain_from_source": 1.0
+        },
+        {
+          "source_id": "src_01_chirp",
+          "source_wav": "src_01_chirp.wav",
+          "stem_wav": "mix_3_stem_01.wav",
+          "descriptive_label": "synthetic_chirp",
+          "audioset_class_id": null,
+          "onset_s": 0.35,
+          "rms_gain_from_source": 1.0759844779978014
+        },
+        {
+          "source_id": "src_02_pulses",
+          "source_wav": "src_02_pulses.wav",
+          "stem_wav": "mix_3_stem_02.wav",
+          "descriptive_label": "synthetic_pulses",
+          "audioset_class_id": null,
+          "onset_s": 0.8,
+          "rms_gain_from_source": 2.762293817033683
+        }
+      ],
+      "reconstruction_max_abs_error": 0.0
+    },
+    {
+      "mixture_id": "controlled_4_source_v1",
+      "source_count": 4,
+      "sample_rate": 16000,
+      "duration_s": 4.0,
+      "seed": 2026,
+      "snr_db_relative_to_desired": [
+        5.0,
+        8.0,
+        12.0
+      ],
+      "shared_peak_safe_gain": 1.0,
+      "mixture": {
+        "path": "mix_4.wav",
+        "sha256": "46eeca75e640a5c2b26ca5f78db8a3dc7df6b7121c2bfd816dda1677e760c85c",
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_count": 64000,
+        "encoding": "IEEE_float32_WAV",
+        "peak_abs": 0.7760565280914307,
+        "rms": 0.19137320785049186
+      },
+      "desired_stem": {
+        "path": "mix_4_stem_00.wav",
+        "sha256": "977f1d8bf2e9d8bdf8a25d144d148dbf32bf07cbb21be2b84575fc7c01b2eb12",
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_count": 64000,
+        "encoding": "IEEE_float32_WAV",
+        "peak_abs": 0.2199999988079071,
+        "rms": 0.15452188999291766
+      },
+      "unwanted_reference": {
+        "path": "mix_4_unwanted_reference.wav",
+        "sha256": "9f961f0d2690594861712f21fe2d371f0a79c76beee8357acba81f81edde86dc",
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_count": 64000,
+        "encoding": "IEEE_float32_WAV",
+        "peak_abs": 0.5766002535820007,
+        "rms": 0.1131006927381353
+      },
+      "stems": [
+        {
+          "path": "mix_4_stem_00.wav",
+          "sha256": "977f1d8bf2e9d8bdf8a25d144d148dbf32bf07cbb21be2b84575fc7c01b2eb12",
+          "sample_rate": 16000,
+          "channels": 1,
+          "sample_count": 64000,
+          "encoding": "IEEE_float32_WAV",
+          "peak_abs": 0.2199999988079071,
+          "rms": 0.15452188999291766
+        },
+        {
+          "path": "mix_4_stem_01.wav",
+          "sha256": "a964b6080e3a2ac0c27f801bc3c5e65b1a9fafd71eb40e54b0f66b060bae7d66",
+          "sample_rate": 16000,
+          "channels": 1,
+          "sample_count": 64000,
+          "encoding": "IEEE_float32_WAV",
+          "peak_abs": 0.12911812961101532,
+          "rms": 0.08689404111785058
+        },
+        {
+          "path": "mix_4_stem_02.wav",
+          "sha256": "a15b21822565ed1a46691776e8f79fcc4d50b8ac2f8d783750b6db8cbb802bbb",
+          "sample_rate": 16000,
+          "channels": 1,
+          "sample_count": 64000,
+          "encoding": "IEEE_float32_WAV",
+          "peak_abs": 0.38667038083076477,
+          "rms": 0.0615162731061489
+        },
+        {
+          "path": "mix_4_stem_03.wav",
+          "sha256": "8fec0b332122edc7d410a11e259611bc2925c9972e52facd9231043b555fb1a2",
+          "sample_rate": 16000,
+          "channels": 1,
+          "sample_count": 64000,
+          "encoding": "IEEE_float32_WAV",
+          "peak_abs": 0.1704002469778061,
+          "rms": 0.03881414507290873
+        }
+      ],
+      "components": [
+        {
+          "source_id": "src_00_desired_tone",
+          "source_wav": "src_00_desired_tone.wav",
+          "stem_wav": "mix_4_stem_00.wav",
+          "descriptive_label": "synthetic_220hz_tone",
+          "audioset_class_id": null,
+          "onset_s": 0.0,
+          "rms_gain_from_source": 1.0
+        },
+        {
+          "source_id": "src_01_chirp",
+          "source_wav": "src_01_chirp.wav",
+          "stem_wav": "mix_4_stem_01.wav",
+          "descriptive_label": "synthetic_chirp",
+          "audioset_class_id": null,
+          "onset_s": 0.35,
+          "rms_gain_from_source": 1.0759844779978014
+        },
+        {
+          "source_id": "src_02_pulses",
+          "source_wav": "src_02_pulses.wav",
+          "stem_wav": "mix_4_stem_02.wav",
+          "descriptive_label": "synthetic_pulses",
+          "audioset_class_id": null,
+          "onset_s": 0.8,
+          "rms_gain_from_source": 2.762293817033683
+        },
+        {
+          "source_id": "src_03_noise",
+          "source_wav": "src_03_noise.wav",
+          "stem_wav": "mix_4_stem_03.wav",
+          "descriptive_label": "synthetic_noise_texture",
+          "audioset_class_id": null,
+          "onset_s": 0.6,
+          "rms_gain_from_source": 0.9362175463935098
+        }
+      ],
+      "reconstruction_max_abs_error": 0.0
+    }
+  ],
+  "note": "Synthetic signals test timing, stems and references; classifier detections on them are false-positive diagnostics, not sound-recognition accuracy."
+}

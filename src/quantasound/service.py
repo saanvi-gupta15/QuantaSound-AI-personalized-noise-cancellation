@@ -45,8 +45,11 @@ def predict_sound_context(packet: AudioPacket, profile: str = "broad") -> dict:
     """Return the existing SoundContext v1 for one first-four-second window."""
     if not isinstance(packet, AudioPacket):
         raise TypeError("Expected a validated AudioPacket")
-    return predict_for_processing(packet.samples, packet.sample_rate, packet.audio_id,
-                                  model_bundle=get_profile_bundle(profile))
+    result = predict_for_processing(packet.samples, packet.sample_rate, packet.audio_id,
+                                    model_bundle=get_profile_bundle(profile))
+    result["recognition_profile"] = profile
+    result["checkpoint_sha256"] = PROFILES[profile]["sha256"]
+    return result
 
 
 def scan_sound_context(packet: AudioPacket, profile: str = "broad") -> dict:
@@ -54,8 +57,11 @@ def scan_sound_context(packet: AudioPacket, profile: str = "broad") -> dict:
     if not isinstance(packet, AudioPacket):
         raise TypeError("Expected a validated AudioPacket")
     bundle = get_profile_bundle(profile)
-    predictor = lambda segment, rate: predict_for_processing(segment, rate, packet.audio_id,
-                                                               model_bundle=bundle)
+    def predictor(segment, rate):
+        result = predict_for_processing(segment, rate, packet.audio_id, model_bundle=bundle)
+        result["recognition_profile"] = profile
+        result["checkpoint_sha256"] = PROFILES[profile]["sha256"]
+        return result
     result = scan_full_clip(packet.samples, packet.sample_rate, predictor=predictor)
     result["audio_id"] = packet.audio_id
     result["recognition_profile"] = profile
