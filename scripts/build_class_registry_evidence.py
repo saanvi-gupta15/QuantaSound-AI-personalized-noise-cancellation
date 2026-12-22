@@ -25,7 +25,7 @@ EXPERIMENTS = {
         ROOT / "models/experimental/eleven_class_cnn.pt",
     ),
 }
-REVIEW = ROOT / "data/manifests/proposals/phase1_v1/phase1_exact_crop_review_queue_v2.csv"
+HISTORY = ROOT / "data/manifests/ground_truth_v1/annotation_history_v1.jsonl"
 OUTPUT = ROOT / "data/taxonomy/class_registry_evidence_v1.jsonl"
 SUMMARY = ROOT / "data/taxonomy/class_registry_evidence_v1_summary.json"
 TARGET_ALIASES = {"Vehicle horn": "Vehicle horn, car horn, honking"}
@@ -88,16 +88,21 @@ def build() -> dict:
         for class_id in trained:
             evidence[class_id].setdefault(experiment, {"label_quality": "no_positive_manifest_rows", "datasets": {}})
 
-    reviewed = defaultdict(lambda: {"present": 0, "absent": 0, "uncertain": 0})
-    with REVIEW.open(encoding="utf-8", newline="") as stream:
-        for row in csv.DictReader(stream):
-            if not row["reviewer"].strip():
-                continue
-            for name, class_id in by_name.items():
-                state = row.get(name, row.get(next((alias for alias, canonical in TARGET_ALIASES.items()
-                                                     if canonical == name), ""), "unknown"))
-                if state in ("present", "absent", "uncertain"):
-                    reviewed[class_id][state] += 1
+    reviewed = defaultdict(lambda: {"present": 0, "absent": 0, "uncertain": 0,
+                                    "inaudible_or_ambiguous": 0, "not_assessable": 0})
+    if HISTORY.is_file():
+        final_by_review = {}
+        for line in HISTORY.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                event = json.loads(line)
+                if event["kind"] == "adjudication":
+                    final_by_review[event["review_id"]] = event
+        mapping = {"definitely_present": "present", "definitely_absent": "absent",
+                   "uncertain": "uncertain", "inaudible_or_ambiguous": "inaudible_or_ambiguous",
+                   "not_assessable": "not_assessable"}
+        for event in final_by_review.values():
+            for class_id, label in event["labels"].items():
+                reviewed[class_id][mapping[label["state"]]] += 1
 
     output_rows = []
     for row in taxonomy:

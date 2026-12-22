@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "registry": "data/taxonomy/class_registry_evidence_v1.jsonl",
-  "registry_sha256": "4ca200ff7b60e3398e01bea62cd5dd92274f30204bf58a18f0e814805bbe3fb3",
+  "registry_sha256": "33588ae35806e2737c98ebc67b6e40342a468eb419b7704756dbb2f34ddbb88a",
   "taxonomy_sha256": "546ce3796e739f284c14c7abcad06eac152fbb39f90772abcdbb4e85be1c18a6",
   "class_count": 527,
   "experimental_trained_classes": 50,

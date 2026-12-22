@@ -1,0 +1,33 @@
+{
+  "protocol_version": "ground_truth_evaluation_v1",
+  "annotation_unit": "exact_first_four_seconds_of_recording",
+  "target_taxonomy": "data/taxonomy/eleven_class_taxonomy_v1.csv",
+  "independent_reviewers_required": 2,
+  "independent_adjudicator_required": true,
+  "known_states": [
+    "definitely_present",
+    "definitely_absent"
+  ],
+  "masked_states": [
+    "uncertain",
+    "inaudible_or_ambiguous",
+    "not_assessable"
+  ],
+  "source_split_unit": "casefolded_freesound_uploader_across_ESC50_FSD50K",
+  "macro_f1_policy": "classes_with_both_positive_and_negative_support",
+  "threshold_policy": "saved_validation_thresholds_only",
+  "retrospective_set_status": "existing_test_already_inspected_not_untouched",
+  "real_collection_status": "planned_new_session_untouched_110_recordings",
+  "required_metrics": [
+    "micro_f1",
+    "macro_f1",
+    "per_class_precision",
+    "per_class_recall",
+    "per_class_f1",
+    "average_precision",
+    "hamming_loss_observed",
+    "exact_match_fully_observed"
+  ],
+  "temporal_metrics": "event_iou_at_0.5_only_when_timestamped_predictions_and_adjudicated_intervals_exist; otherwise_null",
+  "default_evaluation_split": "test"
+}

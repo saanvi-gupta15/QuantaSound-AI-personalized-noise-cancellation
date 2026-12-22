@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "audio_id": "fixture:tones",
+  "sample_rate": 16000,
+  "channels": 1,
+  "samples": 64000,
+  "duration_s": 4.0,
+  "scaling": "float32_unit_range",
+  "mode": "classification_only",
+  "source": "controlled_synthetic_fixture",
+  "original_sha256": "b7c905891772c79327fcffd152be9a76b69b568ac26249af967f985c6cfc4f55"
+}

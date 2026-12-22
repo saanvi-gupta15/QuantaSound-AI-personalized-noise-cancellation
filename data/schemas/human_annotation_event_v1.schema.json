@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:quantasound:human-annotation-event:1.0",
+  "title": "Append-only independent review or adjudication event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "kind",
+    "review_id",
+    "reviewer_id",
+    "created_at_utc",
+    "predictions_viewed_before_review",
+    "labels",
+    "notes",
+    "assessment_confidence",
+    "source",
+    "other_audible_sounds"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "independent_review",
+        "adjudication"
+      ]
+    },
+    "review_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewer_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "predictions_viewed_before_review": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "labels": {
+      "type": "object",
+      "minProperties": 11,
+      "maxProperties": 11,
+      "additionalProperties": {
+        "$ref": "#/$defs/label"
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "assessment_confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "source": {
+      "const": "human_listening"
+    },
+    "other_audible_sounds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "$defs": {
+    "label": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "confidence",
+        "intervals_s"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "definitely_present",
+            "definitely_absent",
+            "uncertain",
+            "inaudible_or_ambiguous",
+            "not_assessable"
+          ]
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "intervals_s": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      }
+    }
+  }
+}

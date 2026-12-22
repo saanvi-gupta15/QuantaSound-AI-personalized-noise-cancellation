@@ -1,0 +1,52 @@
+# Rayna and Trisha integration handover v1
+
+**Status:** proposed contract; neither Rayna nor Trisha has recorded acceptance.
+
+The original waveform is carried as an `AudioPacket`, with `audio_id`, original
+sample rate, samples × channels float32 in `[-1,1]`, source and optional SHA-256.
+Its JSON metadata is defined by `data/schemas/audio_packet.schema.json`; sample
+arrays travel separately. The classifier result is the JSON `SoundContext`
+defined by `data/schemas/sound_context.schema.json`. The two objects join on
+`audio_id`. Use the original audio for DSP and playback; the classifier's
+16 kHz internal copy is only an input to recognition.
+
+Required `SoundContext` fields include schema/model/taxonomy versions,
+`audio_id`, original and classifier sample rates, analysis window start/end in
+seconds from the start of the original recording, independent class-ID score
+map, all thresholded `detections`, primary `noise_type` and `confidence`,
+status, input RMS, and inference time. The full schema is authoritative.
+`probabilities_by_class_id` is the stable programmatic map; display-name
+`probabilities` is for UI. Scores are uncalibrated sigmoid outputs and do not
+sum to one. `detections` can contain several classes, each with its own
+threshold and validated/research status. `confidence_kind` explicitly says
+`uncalibrated_sigmoid_score`. `status` can be `research_candidate`,
+`validated`, `no_detection` or `silence`. Current models never grant automatic
+control: `automatic_control_allowed=false`. `separation_available` and
+`cancellation_available` remain false unless independently established.
+
+The schema currently has no optional extension fields (`additionalProperties`
+is false). A future event-timing revision needs a new schema version. A
+four-second clip result uses `analysis_window_start_s=0` and
+`analysis_window_end_s≤4`; a full-clip scan must provide one context per
+window, with its own documented offset, and must not silently reuse a zero
+start time. Rayna should verify references and stem alignment independently;
+Trisha should treat the score map as context for optimization, not as an
+objective value or cancellation measurement.
+
+Valid machine-generated examples are in
+`tests/fixtures/audio_packet_metadata_v1.json` and
+`tests/fixtures/sound_context_eleven_v1.json`, both from
+`tests/fixtures/mixture.wav`. The mixture contains synthetic tones without
+semantic sound truth. Its candidate detections are useful for contract tests
+and false-positive review, not a recognition benchmark. Validate with:
+
+```powershell
+python -c "import json; from jsonschema import validate; from pathlib import Path; s=Path('data/schemas'); f=Path('tests/fixtures'); validate(json.loads((f/'sound_context_eleven_v1.json').read_text()),json.loads((s/'sound_context.schema.json').read_text())); validate(json.loads((f/'audio_packet_metadata_v1.json').read_text()),json.loads((s/'audio_packet.schema.json').read_text()))"
+```
+
+Consumers should reject unknown schema versions, missing IDs, mismatched
+`audio_id`, impossible timestamps or sample rates, and an unfamiliar model or
+taxonomy version. Rayna and Trisha should each record their accepted schema
+version, test fixture hash, parsing result, timestamp interpretation and
+requested changes in a team decision record. Until both respond, integration
+acceptance remains pending.

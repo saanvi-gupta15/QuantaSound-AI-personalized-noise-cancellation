@@ -138,3 +138,17 @@ $env:PYTHONPATH='src;.'
 python -m unittest discover -s tests
 streamlit run app.py
 ```
+
+
+## Human ground truth and research validation
+
+The exact-crop review workflow is documented in
+[`docs/GROUND_TRUTH_EVALUATION_PROTOCOL_V1.md`](docs/GROUND_TRUTH_EVALUATION_PROTOCOL_V1.md).
+Its tracked review manifest covers 3,197 recordings; independent annotations
+and adjudications are stored in ignored local history. Run
+`python -m scripts.ground_truth_workflow status` to inspect progress, then use
+the Streamlit **Crop Review** page for listening. The 110-recording collection
+plan is in [`docs/REAL_COLLECTION_PROTOCOL_V1.md`](docs/REAL_COLLECTION_PROTOCOL_V1.md).
+The research evidence and remaining human tasks are recorded in
+[`docs/RESEARCH_EVIDENCE_READINESS_V1.md`](docs/RESEARCH_EVIDENCE_READINESS_V1.md).
+No crop or new-session recording is currently human-adjudicated.

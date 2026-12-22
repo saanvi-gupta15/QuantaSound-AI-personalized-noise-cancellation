@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:quantasound:adjudicated-ground-truth:1.0",
+  "title": "One adjudicated or pending exact crop",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "review_id",
+    "recording_id",
+    "source_id",
+    "uploader_ids",
+    "session_id",
+    "audio_path",
+    "crop_start_s",
+    "crop_end_s",
+    "experiment_split_for_traceability",
+    "final_labels",
+    "label_provenance_event_id",
+    "annotation_status",
+    "other_audible_sounds",
+    "audio_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "review_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recording_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "uploader_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "session_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "audio_path": {
+      "type": "string"
+    },
+    "crop_start_s": {
+      "type": "number",
+      "minimum": 0
+    },
+    "crop_end_s": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "experiment_split_for_traceability": {
+      "enum": [
+        "train",
+        "validation",
+        "test",
+        null
+      ]
+    },
+    "final_labels": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "minProperties": 11,
+          "maxProperties": 11,
+          "additionalProperties": {
+            "$ref": "#/$defs/label"
+          }
+        }
+      ]
+    },
+    "label_provenance_event_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "annotation_status": {
+      "enum": [
+        "pending",
+        "adjudicated"
+      ]
+    },
+    "other_audible_sounds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "audio_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "$defs": {
+    "label": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "confidence",
+        "intervals_s"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "definitely_present",
+            "definitely_absent",
+            "uncertain",
+            "inaudible_or_ambiguous",
+            "not_assessable"
+          ]
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "intervals_s": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      }
+    }
+  }
+}
