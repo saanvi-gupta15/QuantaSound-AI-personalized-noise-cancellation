@@ -2,12 +2,137 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from src.quantasound.ground_truth import (INDEX, HISTORY, KNOWN, ROOT, build_review_manifest,
-                                          export_ground_truth, latest_events, rows, status_report)
+from src.quantasound.ground_truth import (INDEX, HISTORY, KNOWN, PILOT, ROOT,
+                                          build_pilot_manifest, build_review_manifest,
+                                          digest, export_ground_truth, latest_events,
+                                          pilot_export_rows, pilot_progress, rows, status_report)
+
+
+def pilot_export(reviewer: str, output: Path, *, pilot_path: Path = PILOT,
+                 history_path: Path = HISTORY):
+    exported = pilot_export_rows(reviewer, pilot_path=pilot_path,
+                                 history_path=history_path)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    jsonl = output.with_suffix(".jsonl")
+    csv_path = output.with_suffix(".csv")
+    jsonl.write_text("".join(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n"
+                             for row in exported), encoding="utf-8")
+    fields = ([key for key in exported[0] if key not in {"secondary_labels", "final_labels"}]
+              if exported else ["pilot_id", "review_id", "recording_id", "source_id",
+                                "reviewer_id", "created_at_utc", "main_label", "annotation_status"])
+    fields.append("secondary_labels")
+    with csv_path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        for row in exported:
+            writer.writerow({**{key: row[key] for key in fields if key != "secondary_labels"},
+                             "secondary_labels": ", ".join(row["secondary_labels"])})
+    return {"reviewer_id": reviewer, "exported": len(exported),
+            "jsonl": str(jsonl), "csv": str(csv_path),
+            "annotation_status": "pilot_single_review_unverified"}
+
+
+def _name_index(profile: str):
+    from src.quantasound.service import get_profile_bundle
+    _, checkpoint, _, _ = get_profile_bundle(profile)
+    trained = set(checkpoint["trained_class_ids"])
+    with (ROOT / "data/taxonomy/quantasound_taxonomy.csv").open(encoding="utf-8", newline="") as stream:
+        taxonomy = list(csv.DictReader(stream))
+    names = {}
+    ambiguous = set()
+    for row in taxonomy:
+        for name in (row["display_name"], row["display_name"].split(",")[0]):
+            key = name.casefold().strip()
+            if key in names and names[key] != row["class_id"]:
+                ambiguous.add(key)
+            else:
+                names[key] = row["class_id"]
+    for key in ambiguous:
+        names.pop(key, None)
+    aliases = {"keyboard": "Computer keyboard", "typing": "Computer keyboard",
+               "scream": "Screaming", "horn": "Vehicle horn, car horn, honking",
+               "vacuum": "Vacuum cleaner", "bird": "Bird vocalization, bird call, bird song"}
+    for alias, canonical in aliases.items():
+        match = next((row["class_id"] for row in taxonomy
+                      if row["display_name"] == canonical), None)
+        if match:
+            names[alias] = match
+    return names, trained
+
+
+def pilot_compare(reviewer: str, profile: str, output: Path, *,
+                  pilot_path: Path = PILOT, history_path: Path = HISTORY):
+    """Diagnostic comparison only; free-text single reviews are not ground truth."""
+    from src.quantasound.contracts import AudioPacket
+    from src.quantasound.review_ui import _crop
+    from src.quantasound.service import predict_sound_context
+    selected = {item["review_id"]: item for item in rows(pilot_path)}
+    names, trained = _name_index(profile)
+    results = []
+    for annotation in pilot_export_rows(reviewer, pilot_path=pilot_path,
+                                        history_path=history_path):
+        item = selected[annotation["review_id"]]
+        if digest(ROOT / item["audio_path"]) != item["audio_sha256"]:
+            raise ValueError(f"Source audio changed: {item['review_id']}")
+        crop, _ = _crop(item)
+        packet = AudioPacket.from_array(crop, 16000, "pilot_exact_crop", item["review_id"],
+                                        item["audio_sha256"])
+        prediction = predict_sound_context(packet, profile)
+        human = ([annotation["main_label"]] + annotation["secondary_labels"])
+        unknown = annotation["main_label"] == "Unknown"
+        mapped = {name: names.get(name.casefold().strip()) for name in human if name != "Unknown"}
+        supported_ids = {class_id for class_id in mapped.values() if class_id in trained}
+        unsupported = [name for name, cid in mapped.items() if cid and cid not in trained]
+        unmapped = [name for name, cid in mapped.items() if not cid]
+        detected_ids = {entry["class_id"] for entry in prediction["detections"]}
+        missing = sorted(supported_ids - detected_ids)
+        status = ("unknown" if unknown else
+                  "human_label_missed" if missing else
+                  "unsupported_by_profile" if unsupported else
+                  "unmapped_free_text" if unmapped else
+                  "all_mapped_labels_flagged")
+        results.append({"pilot_id": annotation["pilot_id"], "review_id": item["review_id"],
+                        "recording_id": item["recording_id"], "source_id": item["source_id"],
+                        "reviewer_id": reviewer, "human_main_label": annotation["main_label"],
+                        "human_secondary_labels": annotation["secondary_labels"],
+                        "human_event_id": annotation["label_provenance_event_id"],
+                        "human_revision": annotation["revision"],
+                        "human_to_profile_class_ids": mapped,
+                        "unmapped_human_labels": unmapped,
+                        "unsupported_human_labels": unsupported,
+                        "model_profile": profile, "model_version": prediction["model_version"],
+                        "detected_sounds": prediction["detected_sounds"],
+                        "detections": prediction["detections"],
+                        "scores_by_class_id": prediction["probabilities_by_class_id"],
+                        "missing_mapped_class_ids": missing,
+                        "other_model_candidate_ids": sorted(detected_ids - supported_ids),
+                        "comparison_status": status,
+                        "annotation_status": "pilot_single_review_unverified"})
+    output.parent.mkdir(parents=True, exist_ok=True)
+    jsonl = output.with_suffix(".jsonl")
+    csv_path = output.with_suffix(".csv")
+    jsonl.write_text("".join(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n"
+                             for row in results), encoding="utf-8")
+    with csv_path.open("w", encoding="utf-8", newline="") as stream:
+        fields = ["review_id", "recording_id", "source_id", "human_main_label",
+                  "human_secondary_labels", "human_revision", "model_profile", "model_version",
+                  "detected_sounds", "missing_mapped_class_ids", "unmapped_human_labels",
+                  "unsupported_human_labels",
+                  "other_model_candidate_ids", "comparison_status"]
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        for row in results:
+            writer.writerow({key: ", ".join(row[key]) if isinstance(row[key], list) else row[key]
+                             for key in fields})
+    counts = Counter(row["comparison_status"] for row in results)
+    return {"reviewer_id": reviewer, "profile": profile, "compared": len(results),
+            "status_counts": dict(counts), "jsonl": str(jsonl), "csv": str(csv_path),
+            "warning": "Single free-text reviews are provisional; this is diagnostic agreement, not accuracy."}
 
 
 def agreement():
@@ -62,10 +187,28 @@ def leakage():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["init", "status", "agreement", "leakage", "export-draft", "freeze"])
+    parser.add_argument("action", choices=["init", "status", "agreement", "leakage", "export-draft", "freeze",
+                                           "pilot-init", "pilot-status", "pilot-export", "pilot-compare"])
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--reviewer", type=str, help="Stable reviewer ID for pilot actions")
+    parser.add_argument("--profile", choices=["broad", "focused"], default="broad")
     args = parser.parse_args()
-    if args.action == "init":
+    if args.action.startswith("pilot-"):
+        if args.action == "pilot-init":
+            result = build_pilot_manifest()
+        else:
+            if not args.reviewer or not args.reviewer.strip():
+                parser.error("--reviewer is required for pilot status, export and comparison")
+            reviewer = args.reviewer.strip()
+            if args.action == "pilot-status":
+                progress = pilot_progress(reviewer)
+                result = {key: progress[key] for key in ("total", "completed", "pending", "next_review_id")}
+            elif args.action == "pilot-export":
+                result = pilot_export(reviewer, args.output or ROOT / "artifacts/pilot_50/annotations")
+            else:
+                result = pilot_compare(reviewer, args.profile,
+                                       args.output or ROOT / f"artifacts/pilot_50/comparison_{args.profile}")
+    elif args.action == "init":
         result = build_review_manifest()
     elif args.action == "status":
         result = status_report()

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import io
+import csv
 import json
 from pathlib import Path
 
@@ -10,7 +11,9 @@ import streamlit as st
 from scipy.io import wavfile
 
 from .features import resample_mono
-from .ground_truth import ROOT, INDEX, HISTORY, STATES, append_event, latest_events, rows, status_report
+from .ground_truth import (ROOT, INDEX, HISTORY, PILOT, STATES, append_event,
+                           append_pilot_annotation, latest_events, pilot_export_rows,
+                           pilot_latest, pilot_progress, rows, status_report)
 from .inference import load_model, predict_for_processing
 
 
@@ -36,6 +39,90 @@ def _crop(item):
 
 def rows_history(review_id):
     return [event for event in rows(HISTORY) if event["review_id"] == review_id]
+
+
+def render_pilot():
+    st.title("50-recording listening pilot")
+    st.caption("Listen first and write your own words. No dataset tags or model predictions are shown here. "
+               "These single-review notes are provisional, not verified ground truth.")
+    if not PILOT.exists():
+        st.error("Run python -m scripts.ground_truth_workflow pilot-init first.")
+        return
+    items = rows(PILOT)
+    reviewer = st.text_input("Reviewer ID", key="pilot_reviewer_id",
+                             placeholder="Use the same ID each time to resume").strip()
+    if not reviewer:
+        st.info("Enter your stable reviewer ID to begin or resume.")
+        return
+    progress = pilot_progress(reviewer)
+    st.progress(progress["completed"] / progress["total"],
+                text=f"{progress['completed']}/{progress['total']} completed")
+    previous = pilot_latest(reviewer)
+    choices = (["Continue to next recording"] if progress["pending"] else []) + [
+        item["review_id"] for item in progress["completed_items"]]
+    generation = st.session_state.get("pilot_selection_generation", 0)
+    selection = st.selectbox(
+        "Continue or revisit a completed recording", choices,
+        format_func=lambda value: (value if value == "Continue to next recording" else
+                                   next(f"{item['pilot_order']:02d}/50 · {item['recording_id']}"
+                                        for item in items if item["review_id"] == value)),
+        key=f"pilot_selection_{generation}")
+    review_id = (progress["next_review_id"] if selection == "Continue to next recording"
+                 else selection)
+    item = next(item for item in items if item["review_id"] == review_id)
+    prior = previous.get(review_id)
+    st.write(f"Recording {item['pilot_order']}/50 · {item['recording_id']}")
+    st.caption(f"Dataset: {item['dataset']} · Exact crop: "
+               f"{item['crop_start_s']:.2f}–{item['crop_end_s']:.2f} s")
+    try:
+        _, wav_bytes = _crop(item)
+        st.audio(wav_bytes, format="audio/wav")
+    except (OSError, ValueError) as error:
+        st.error(f"Audio unavailable: {error}")
+        return
+    if prior:
+        st.caption(f"Revision {prior['revision']} saved at {prior['created_at_utc']}. "
+                   "Submitting again appends a correction; earlier versions remain in history.")
+    with st.form(f"pilot_annotation_{review_id}_{generation}"):
+        main = st.text_input("Main sound (your words; use Unknown if unsure)",
+                             value=prior["main_label"] if prior else "",
+                             placeholder="e.g. rain, train, Unknown")
+        other = st.text_input("Other audible sounds (optional, comma-separated)",
+                              value=", ".join(prior["secondary_labels"]) if prior else "")
+        saw_predictions = st.checkbox(
+            "I saw model predictions for this recording before this submission",
+            value=prior["predictions_viewed_before_review"] if prior else False)
+        submitted = st.form_submit_button("Save correction" if prior else "Submit and next",
+                                           type="primary")
+    if submitted:
+        try:
+            append_pilot_annotation(review_id, reviewer, main,
+                                    [part.strip() for part in other.split(",") if part.strip()],
+                                    predictions_viewed_before_review=saw_predictions)
+        except (ValueError, TypeError) as error:
+            st.error(str(error))
+            return
+        st.session_state["pilot_selection_generation"] = generation + 1
+        st.session_state["pilot_just_saved"] = item["recording_id"]
+        st.rerun()
+    if st.session_state.get("pilot_just_saved"):
+        st.success(f"Saved {st.session_state.pop('pilot_just_saved')} to append-only history.")
+    exported = pilot_export_rows(reviewer)
+    if exported:
+        st.subheader("Download your provisional annotations")
+        st.download_button("Download JSONL", "".join(json.dumps(row, ensure_ascii=False) + "\n"
+                                                  for row in exported),
+                           file_name=f"{reviewer}_pilot_50.jsonl", mime="application/jsonl")
+        output = io.StringIO()
+        fields = [key for key in exported[0] if key not in {"secondary_labels", "final_labels"}]
+        fields.append("secondary_labels")
+        writer = csv.DictWriter(output, fieldnames=fields)
+        writer.writeheader()
+        for row in exported:
+            writer.writerow({**{key: row[key] for key in fields if key != "secondary_labels"},
+                             "secondary_labels": ", ".join(row["secondary_labels"])})
+        st.download_button("Download CSV", output.getvalue(),
+                           file_name=f"{reviewer}_pilot_50.csv", mime="text/csv")
 
 
 def render():

@@ -37,13 +37,18 @@ def class_evidence_rows(path: str, modified_ns: int) -> dict[str, dict]:
 
 
 st.set_page_config(page_title="QuantaSound", page_icon="🔊", layout="wide")
-section = st.sidebar.radio("QuantaSound", ["Environmental Intelligence", "Crop Review",
+section = st.sidebar.radio("QuantaSound", ["Environmental Intelligence", "50-Recording Pilot", "Crop Review",
                                           "Personalized ANC Studio", "Quantum Lab"])
 st.sidebar.caption("Research prototype · components show their measured capabilities")
 
 if section == "Crop Review":
     from src.quantasound.review_ui import render
     render()
+    st.stop()
+
+if section == "50-Recording Pilot":
+    from src.quantasound.review_ui import render_pilot
+    render_pilot()
     st.stop()
 
 if section == "Personalized ANC Studio":
