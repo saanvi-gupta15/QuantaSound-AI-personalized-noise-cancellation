@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantasound.local/schemas/audio_understanding_v2.schema.json",
+  "title": "QuantaSound audio understanding research exchange",
+  "description": "Offline proposal for Rayna and Trisha; not an application integration or capability claim.",
+  "type": "object",
+  "required": ["schema_version", "audio_id", "model_version", "taxonomy_version", "duration_s", "clip_candidates", "events", "unknown_assessment", "stems"],
+  "properties": {
+    "schema_version": {"const": "2.0-research-draft"},
+    "audio_id": {"type": "string", "minLength": 1},
+    "model_version": {"type": "string", "minLength": 1},
+    "taxonomy_version": {"type": "string", "minLength": 1},
+    "duration_s": {"type": "number", "minimum": 0},
+    "clip_candidates": {"type": "array", "items": {"$ref": "#/$defs/candidate"}},
+    "events": {"type": "array", "items": {
+      "allOf": [{"$ref": "#/$defs/candidate"}],
+      "type": "object",
+      "required": ["start_s", "end_s", "timing_status"],
+      "properties": {
+        "start_s": {"type": "number", "minimum": 0},
+        "end_s": {"type": "number", "minimum": 0},
+        "timing_status": {"enum": ["validated_event", "research_estimate"]}
+      }
+    }},
+    "unknown_assessment": {"type": "object", "required": ["status", "score_kind"], "properties": {
+      "status": {"enum": ["not_evaluated", "known_candidate", "possible_unknown"]},
+      "score_kind": {"enum": ["none", "ood_score_uncalibrated", "ood_score_validated"]},
+      "score": {"type": ["number", "null"]}
+    }},
+    "stems": {"type": "array", "items": {"type": "object", "required": ["stem_id", "origin", "audio_uri"], "properties": {
+      "stem_id": {"type": "string"},
+      "origin": {"enum": ["controlled_reference", "separation_estimate"]},
+      "audio_uri": {"type": "string"},
+      "class_id": {"type": ["string", "null"]}
+    }}}
+  },
+  "$defs": {
+    "candidate": {"type": "object", "required": ["class_id", "display_name", "score", "score_kind", "recognition_status"], "properties": {
+      "class_id": {"type": "string"},
+      "display_name": {"type": "string"},
+      "score": {"type": "number", "minimum": 0, "maximum": 1},
+      "score_kind": {"enum": ["sigmoid_research_score", "calibrated_probability", "text_similarity"]},
+      "recognition_status": {"enum": ["supported", "research_candidate", "unsupported"]}
+    }}
+  }
+}

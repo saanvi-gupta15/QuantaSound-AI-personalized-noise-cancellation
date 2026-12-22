@@ -205,7 +205,9 @@ def recognition_support(name: str) -> str:
 
 st.info(f"The current checkpoint has {len(trained)} trained sound classes. Its scores are research candidates; "
         "no class has been validated for dependable real-world recognition. "
-        "Classification does not separate or cancel sounds.")
+        "Classification does not separate or cancel sounds. Broad recognition, event timing, "
+        "unfamiliar-sound handling and separation are separate research goals; the 11-sound "
+        "experiment below does not define QuantaSound's final scope.")
 with st.expander("Search the 527-class taxonomy"):
     query = st.text_input("Sound name or class ID", placeholder="e.g. rain, dog, /m/03...").strip().lower()
     matches = [row for row in rows if query in row["display_name"].lower()
@@ -388,7 +390,7 @@ with st.expander("First four seconds: original classifier detail"):
         st.dataframe(near_threshold, hide_index=True, width="stretch")
 
 if CANDIDATE_CHECKPOINT.is_file() and CANDIDATE_TAXONOMY.is_file():
-    with st.expander("New 11-sound candidate (research)", expanded=True):
+    with st.expander("11-sound candidate (narrow research experiment)", expanded=False):
         st.caption("Separately trained from random weights on locally available ESC-50 and FSD50K audio. "
                    "All outputs remain unvalidated research candidates; weak crop labels limit the evidence.")
         options = {"Original validation thresholds": CANDIDATE_CHECKPOINT}
