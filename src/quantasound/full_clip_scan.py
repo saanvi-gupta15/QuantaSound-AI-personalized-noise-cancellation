@@ -58,6 +58,9 @@ def scan_full_clip(audio: np.ndarray, sample_rate: int,
                         "main_detected_sounds": main_names,
                         "experimental_detected_sounds": extra_names,
                         "main_probabilities": prediction["probabilities"],
+                        "main_probabilities_by_class_id": prediction.get("probabilities_by_class_id"),
+                        "main_detections": prediction.get("detections"),
+                        "model_version": prediction.get("model_version"),
                         "main_status": prediction["status"]})
     extra_counts = (experimental_scan["detected_window_counts"]
                     if experimental_scan else {})
@@ -83,6 +86,7 @@ def scan_full_clip(audio: np.ndarray, sample_rate: int,
             "detected_sounds": [row["sound"] for row in sounds if row["detected"]],
             "sounds": sounds, "windows": windows,
             "first_window_main_prediction": first_prediction,
+            "main_model_version": first_prediction.get("model_version") if first_prediction else None,
             "experimental": experimental_scan,
             "limitations": "This is a window-based research scan, not accuracy or source separation. Main and experimental scores are uncalibrated and must not be compared to each other. A missing label may be untrained, faint, or missed."}
 

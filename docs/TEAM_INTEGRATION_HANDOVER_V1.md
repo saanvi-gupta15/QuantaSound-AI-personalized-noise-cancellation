@@ -2,7 +2,10 @@
 
 **Status:** proposed contract; neither Rayna nor Trisha has recorded acceptance.
 
-The original waveform is carried as an `AudioPacket`, with `audio_id`, original
+The callable entry point is `src.quantasound.service.predict_sound_context(packet, profile="broad")`;
+`profile="focused"` selects the existing 11-output research checkpoint. Both
+produce SoundContext v1 without blending model scores. The original waveform
+is carried as an `AudioPacket`, with `audio_id`, original
 sample rate, samples × channels float32 in `[-1,1]`, source and optional SHA-256.
 Its JSON metadata is defined by `data/schemas/audio_packet.schema.json`; sample
 arrays travel separately. The classifier result is the JSON `SoundContext`
@@ -27,9 +30,11 @@ control: `automatic_control_allowed=false`. `separation_available` and
 The schema currently has no optional extension fields (`additionalProperties`
 is false). A future event-timing revision needs a new schema version. A
 four-second clip result uses `analysis_window_start_s=0` and
-`analysis_window_end_s≤4`; a full-clip scan must provide one context per
-window, with its own documented offset, and must not silently reuse a zero
-start time. Rayna should verify references and stem alignment independently;
+`analysis_window_end_s≤4`. `scan_sound_context` supplies a separate recording
+scan JSON with each window's `start_s`/`end_s` relative to the original audio,
+plus class-ID scores and detections. The v1 SoundContext describes only the
+first local four-second window; do not interpret its zero start as the timing
+of every full-recording detection. Rayna should verify references and stem alignment independently;
 Trisha should treat the score map as context for optimization, not as an
 objective value or cancellation measurement.
 

@@ -152,3 +152,5 @@ plan is in [`docs/REAL_COLLECTION_PROTOCOL_V1.md`](docs/REAL_COLLECTION_PROTOCOL
 The research evidence and remaining human tasks are recorded in
 [`docs/RESEARCH_EVIDENCE_READINESS_V1.md`](docs/RESEARCH_EVIDENCE_READINESS_V1.md).
 No crop or new-session recording is currently human-adjudicated.
+
+The current two-profile recognition API and demonstration commands are in docs/ML_SYSTEM_CONTINUATION.md.

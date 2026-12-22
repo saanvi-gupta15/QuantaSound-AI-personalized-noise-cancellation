@@ -88,3 +88,17 @@ remain separate from sound recognition.
   while labeling all weak-data numbers as preliminary. A publication or patent
   claim of reliable recognition requires the new experiments above. Novelty
   and patentability have not been established by these model metrics.
+
+## Existing-system continuation
+
+The `broad` and `focused` checkpoints are now accessed through the same
+`src.quantasound.service` API and Streamlit recognition flow. No checkpoint
+was retrained or replaced. The broad checkpoint's new post hoc synthetic
+mixture breakdown is 0.222 micro F1 on 63 two-source, 0.145 on 41 three-source,
+and 0.131 on 46 four-source test clips. This is the same previously inspected
+mixture set, so it is descriptive rather than a new independent result. The
+log-Mel frontend was optimized without changing its fixture tensor, and the
+silence guard now matches the exact four-second model input. The updated
+Rayna/Trisha context keeps stable class IDs and explicit model provenance.
+Calibration, new threshold selection and class promotion remain blocked on
+reviewed validation and independent real-mixture labels.

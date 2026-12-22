@@ -19,7 +19,7 @@ SOURCE = ROOT / "data/manifests/esc50_source_recordings.jsonl"
 MIXTURES = ROOT / "data/generated/esc50_group_stratified/mixtures.jsonl"
 CHECKPOINT = ROOT / "models/esc50_custom_cnn.pt"
 TAXONOMY = ROOT / "data/taxonomy/quantasound_taxonomy.csv"
-REPORT = ROOT / "reports/esc50/heldout_mixture_metrics.json"
+REPORT = ROOT / "reports/esc50/heldout_mixture_metrics_by_source_count.json"
 
 
 def main() -> None:
@@ -44,7 +44,24 @@ def main() -> None:
         metrics = evaluate(model, DataLoader(dataset, batch_size=16),
                            thresholds, torch.device("cpu"))
         label_counts = Counter(len(row["labels"]) for row in dataset.records)
+        by_source_count = {}
+        for source_count in sorted({len(row["mixture_sources"]) for row in dataset.records}):
+            subset_rows = [row for row in dataset.records if len(row["mixture_sources"]) == source_count]
+            subset = ManifestAudioDataset(subset_rows, taxonomy, split, MIXTURES.parent)
+            subgroup = evaluate(model, DataLoader(subset, batch_size=16),
+                                thresholds, torch.device("cpu"))
+            by_source_count[str(source_count)] = {
+                "examples": len(subset), "micro_f1": subgroup["micro_f1"],
+                "macro_f1": subgroup["macro_f1"],
+                "mean_average_precision": subgroup["mean_average_precision"],
+                "hamming_loss": subgroup["hamming_loss"],
+                "per_trained_class": [dict(row, class_id=taxonomy[index]["class_id"],
+                                           display_name=taxonomy[index]["display_name"])
+                                      for index, row in enumerate(subgroup["per_class"])
+                                      if row["support"] > 0],
+            }
         output[split] = {
+            "by_source_count": by_source_count,
             "examples": len(dataset),
             "distinct_source_groups": len({source_groups[source_id]
                                            for row in dataset.records
@@ -64,6 +81,7 @@ def main() -> None:
                           "mean_average_precision": metrics["mean_average_precision"]}), flush=True)
     report = {
         "protocol": "Evaluate the deployed seed-42 checkpoint and its saved validation thresholds on synthetic mixtures from source-group validation/test splits. No mixture is used for selection or retraining.",
+        "analysis_status": "Post-hoc descriptive stratification of a previously inspected synthetic test; not a new unbiased model-selection result",
         "limitations": "Mixtures have known stems but reuse held-out source clips. These scores measure synthetic overlap, not naturally overlapping soundscapes or source-separation/ANC performance.",
         "checkpoint_sha256": hashlib.sha256(CHECKPOINT.read_bytes()).hexdigest(),
         "mixture_manifest_sha256": hashlib.sha256(MIXTURES.read_bytes()).hexdigest(),

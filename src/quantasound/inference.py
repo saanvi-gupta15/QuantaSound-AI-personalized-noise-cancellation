@@ -45,13 +45,14 @@ def predict_audio(audio: np.ndarray, sample_rate: int, model, checkpoint: dict,
         samples=samples.astype(np.float32)/scale
     else:
         samples=samples.astype(np.float32)
-    mono=resample_mono(samples,sample_rate,sample_rate)
-    rms=float(np.sqrt(np.mean(np.square(mono,dtype=np.float64))))
+    mono=resample_mono(samples,sample_rate,16000)
+    model_window=mono[:64000]
+    rms=float(np.sqrt(np.mean(np.square(model_window,dtype=np.float64))))
     silence=rms < 1e-4
     if silence:
         probabilities=np.zeros(len(taxonomy),dtype=np.float32)
     else:
-        features=log_mel_spectrogram(samples,sample_rate)
+        features=log_mel_spectrogram(model_window,16000)
         with torch.inference_mode():
             probabilities=torch.sigmoid(model(features.unsqueeze(0).to(device))).cpu().numpy()[0]
     thresholds=checkpoint["thresholds"]

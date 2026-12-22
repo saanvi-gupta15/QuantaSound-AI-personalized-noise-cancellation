@@ -80,6 +80,23 @@ class InferenceContractTests(unittest.TestCase):
         self.assertIsNone(result["noise_type"])
         self.assertEqual(result["probabilities"],{"Sneeze":0.0})
 
+    def test_silence_guard_uses_the_four_second_model_window(self):
+        class AlwaysPositive(torch.nn.Module):
+            def forward(self, features):
+                return torch.full((len(features), 1), 10.0)
+
+        taxonomy = [{"class_id": "/m/a", "display_name": "Tone",
+                     "recognition_validated": "false", "recognition_status": "aspirational",
+                     "separation_available": "false", "cancellation_available": "false"}]
+        bundle = (AlwaysPositive(), {"thresholds": [0.5], "trained_class_ids": ["/m/a"]},
+                  taxonomy, torch.device("cpu"))
+        audio = np.concatenate([np.zeros(4 * 16000, dtype=np.float32),
+                                np.ones(16000, dtype=np.float32) * 0.3])
+        result = predict_for_processing(audio, 16000, model_bundle=bundle)
+        self.assertEqual(result["status"], "silence")
+        self.assertEqual(result["detected_sounds"], [])
+        self.assertEqual(result["analysis_window_end_s"], 4.0)
+
     def test_integer_pcm_and_float_audio_use_same_scale(self):
         class MeanOutput(torch.nn.Module):
             def forward(self, features):

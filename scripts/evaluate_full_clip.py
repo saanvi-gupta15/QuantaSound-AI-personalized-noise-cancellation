@@ -8,7 +8,8 @@ from pathlib import Path
 from scripts.evaluate_microphone_audio import read_packet
 from src.quantasound.experimental_detector import (load_experimental_detector,
                                                   scan_experimental_sounds)
-from src.quantasound.full_clip_scan import compare_user_labels, scan_full_clip
+from src.quantasound.full_clip_scan import compare_user_labels
+from src.quantasound.service import scan_sound_context
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,20 +23,22 @@ def main() -> None:
     parser.add_argument("--output", type=Path,
                         default=ROOT / "artifacts/full_clip_scan/review.json")
     parser.add_argument("--expected", action="append", default=[])
+    parser.add_argument("--profile", choices=["broad", "focused"], default="broad")
+    parser.add_argument("--legacy-three-sound-comparison", action="store_true")
     args = parser.parse_args()
     packet, source = read_packet(args.audio)
-    extra = None
-    if CNN.is_file() and RF.is_file():
+    full = scan_sound_context(packet, args.profile)
+    legacy = None
+    if args.legacy_three_sound_comparison and CNN.is_file() and RF.is_file():
         bundle = load_experimental_detector(CNN, RF)
-        extra = scan_experimental_sounds(packet.samples, packet.sample_rate, bundle)
-    full = scan_full_clip(packet.samples, packet.sample_rate,
-                          experimental_scan=extra)
+        legacy = scan_experimental_sounds(packet.samples, packet.sample_rate, bundle)
     user_comparison = (compare_user_labels(full, ", ".join(args.expected))
                        if args.expected else None)
     report = {"audio_id": packet.audio_id, "source": source,
               "sample_rate": packet.sample_rate, "channels": packet.channels,
               "expected_descriptions": args.expected,
-              "user_sound_comparison": user_comparison, **full}
+              "user_sound_comparison": user_comparison,
+              "legacy_three_sound_comparison": legacy, **full}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"duration_s": full["duration_s"],
