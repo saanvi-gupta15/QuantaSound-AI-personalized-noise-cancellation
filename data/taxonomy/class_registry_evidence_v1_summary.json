@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "registry": "data/taxonomy/class_registry_evidence_v1.jsonl",
+  "registry_sha256": "4ca200ff7b60e3398e01bea62cd5dd92274f30204bf58a18f0e814805bbe3fb3",
+  "taxonomy_sha256": "546ce3796e739f284c14c7abcad06eac152fbb39f90772abcdbb4e85be1c18a6",
+  "class_count": 527,
+  "experimental_trained_classes": 50,
+  "validated_classes": 0,
+  "exact_crop_reviewed_positive_labels": 0,
+  "experiments": {
+    "esc50_source_group_v1": {
+      "manifest": "data/manifests/esc50_experiment.jsonl",
+      "manifest_sha256": "8c6cb15df0c0d896d0b136a7affa5e201d0f8907e49fd9c2b1dd0349cb33f480",
+      "checkpoint": "models/esc50_custom_cnn.pt",
+      "checkpoint_sha256": "a1a5f8e3f6f5ebc21139f47da12db09944c5a5e5a5410f880ab9fb15895ef0a1",
+      "trained_class_count": 47,
+      "initialization": "random",
+      "pretrained_weights": false
+    },
+    "eleven_class_uploader_grouped_v1": {
+      "manifest": "data/manifests/eleven_class_uploader_grouped_v1.jsonl",
+      "manifest_sha256": "87a746501006c122690660406dbc52d03e1606165203575839cc656858c4f14c",
+      "checkpoint": "models/experimental/eleven_class_cnn.pt",
+      "checkpoint_sha256": "cf42243a90357ede89787ee8ecae0e522185657cf7eaa7e53046177dbb052c38",
+      "trained_class_count": 11,
+      "initialization": "random",
+      "pretrained_weights": false
+    }
+  },
+  "meaning": "Candidate label and checkpoint lineage only; not a recognition validation claim"
+}

@@ -32,6 +32,7 @@ REVIEW_QUEUE = ROOT / "data/manifests/proposals/phase1_v1/phase1_exact_crop_revi
 CANDIDATE_CHECKPOINT = ROOT / "models/experimental/eleven_class_cnn.pt"
 CANDIDATE_RETUNED = ROOT / "models/experimental/eleven_class_cnn_validation_retuned.pt"
 CANDIDATE_TAXONOMY = ROOT / "data/taxonomy/eleven_class_taxonomy_v1.csv"
+CLASS_EVIDENCE = ROOT / "data/taxonomy/class_registry_evidence_v1.jsonl"
 REVIEW_TARGETS = ("Speech", "Music", "Siren", "Train", "Computer keyboard", "Cat",
                   "Screaming", "Vehicle horn", "Engine", "Rain", "Vacuum cleaner")
 
@@ -40,6 +41,12 @@ REVIEW_TARGETS = ("Speech", "Music", "Siren", "Train", "Computer keyboard", "Cat
 def taxonomy_rows(path: str, modified_ns: int) -> list[dict[str, str]]:
     with Path(path).open(encoding="utf-8", newline="") as stream:
         return list(csv.DictReader(stream))
+
+
+@st.cache_data
+def class_evidence_rows(path: str, modified_ns: int) -> dict[str, dict]:
+    return {row["class_id"]: row for row in
+            (json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line)}
 
 
 @st.cache_data
@@ -70,13 +77,13 @@ def candidate_model(checkpoint_path: str, checkpoint_modified_ns: int,
 
 
 st.set_page_config(page_title="QuantaSound", page_icon="🔊", layout="wide")
-section = st.sidebar.radio("QuantaSound", ["Environmental Intelligence", "Crop Review (optional research)",
+section = st.sidebar.radio("QuantaSound", ["Environmental Intelligence", "Crop Review",
                                           "Personalized ANC Studio", "Quantum Lab"])
 st.sidebar.caption("Research prototype · components show their measured capabilities")
 
-if section == "Crop Review (optional research)":
+if section == "Crop Review":
     st.title(section)
-    st.caption("Optional human review for future validation. The current research candidate runs without this review.")
+    st.caption("Exact crop review is required before any validated recognition claim. The current research candidate used weak labels.")
     if not REVIEW_QUEUE.is_file():
         st.error("The exact-crop queue is missing. Build it with scripts/build_exact_crop_review_queue.py.")
         st.stop()
@@ -187,6 +194,7 @@ if not CHECKPOINT.is_file():
     st.stop()
 
 rows = taxonomy_rows(str(TAXONOMY), TAXONOMY.stat().st_mtime_ns)
+evidence = class_evidence_rows(str(CLASS_EVIDENCE), CLASS_EVIDENCE.stat().st_mtime_ns) if CLASS_EVIDENCE.is_file() else {}
 trained = set(trained_class_ids(str(CHECKPOINT), CHECKPOINT.stat().st_mtime_ns))
 threshold_by_id = class_thresholds(str(CHECKPOINT), CHECKPOINT.stat().st_mtime_ns)
 taxonomy_by_name = {row["display_name"]: row for row in rows}
@@ -212,11 +220,15 @@ with st.expander("Search the 527-class taxonomy"):
     query = st.text_input("Sound name or class ID", placeholder="e.g. rain, dog, /m/03...").strip().lower()
     matches = [row for row in rows if query in row["display_name"].lower()
                or query in row["class_id"].lower()] if query else rows
-    st.caption(f"{len(matches)} matching registry classes; {len(trained)} have ESC-50 training evidence.")
+    st.caption(f"{len(matches)} matching registry classes; {len(trained)} have ESC-50 training evidence. "
+               "Source counts describe dataset tags, not verified audible crops.")
     st.dataframe([{"Class": row["display_name"], "Class ID": row["class_id"],
-                   "Trained on ESC-50": row["class_id"] in trained,
+                   "Training experiments": ", ".join(evidence.get(row["class_id"], {}).get("experiments", {})) or "none",
+                   "Candidate source IDs": len({source_id for experiment in evidence.get(row["class_id"], {}).get("experiments", {}).values()
+                                                for dataset in experiment["datasets"].values()
+                                                for source_id in dataset["source_ids"]}),
                    "Supported recognition": row["recognition_validated"] == "true",
-                   "Recognition status": row["recognition_status"]}
+                   "Recognition status": evidence.get(row["class_id"], {}).get("recognition_status", row["recognition_status"])}
                   for row in matches[:100]], hide_index=True, width="stretch")
     if len(matches) > 100:
         st.caption("Showing the first 100 matches. Narrow the search to see a specific class.")
