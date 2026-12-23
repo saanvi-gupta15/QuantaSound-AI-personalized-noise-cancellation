@@ -1,5 +1,8 @@
 # New-session real recording protocol v1
 
+For the collector's step-by-step workflow and incoming-WAV checks, use
+`REAL_RECORDING_COLLECTION_GUIDE_V1.md`.
+
 ## Scope and embargo
 
 Collect 110 new recordings: 80 with overlapping events, 20 primarily single
