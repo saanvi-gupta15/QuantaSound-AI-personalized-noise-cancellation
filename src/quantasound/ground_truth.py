@@ -18,6 +18,9 @@ TAXONOMY = ROOT / "data/taxonomy/eleven_class_taxonomy_v1.csv"
 INDEX = ROOT / "data/manifests/ground_truth_v1/review_manifest_v1.jsonl"
 HISTORY = ROOT / "data/manifests/ground_truth_v1/annotation_history_v1.jsonl"
 PILOT = ROOT / "data/manifests/ground_truth_v1/pilot_50_manifest_v1.jsonl"
+REAL34_ROSTER = ROOT / "data/manifests/proposals/real_collection_34_v1/RECORDING_COHORT_34_V1.csv"
+REAL34_REVIEW = ROOT / "data/raw/real_collection_50_v1/review_34_manifest_v1.jsonl"
+REAL34_HISTORY = ROOT / "data/raw/real_collection_50_v1/review_34_history_v1.jsonl"
 CLARIFICATION_QUEUE = ROOT / "data/manifests/ground_truth_v1/pilot_50_clarification_queue_v1.jsonl"
 CLARIFICATION_HISTORY = ROOT / "data/manifests/ground_truth_v1/pilot_50_clarification_history_v1.jsonl"
 PROTOCOL = ROOT / "data/manifests/ground_truth_v1/evaluation_protocol_v1.json"
@@ -304,10 +307,50 @@ def pilot_latest(reviewer_id: str, history_path: Path = HISTORY):
     return latest
 
 
+def build_real34_review_manifest(*, roster_path: Path = REAL34_ROSTER,
+                                 review_path: Path = REAL34_REVIEW,
+                                 history_path: Path = REAL34_HISTORY):
+    """Freeze a blind 34-file playback queue; never copy reference labels into it."""
+    with roster_path.open(encoding="utf-8", newline="") as stream:
+        source = list(csv.DictReader(stream))
+    if len(source) != 34 or len({r["recording_id"] for r in source}) != 34:
+        raise ValueError("Expected 34 distinct real-audio recordings")
+    output = []
+    for row in source:
+        path = (ROOT / row["analysis_wav_repo_relative"]).resolve()
+        path.relative_to(ROOT)
+        if not path.is_file() or digest(path) != row["analysis_wav_sha256"]:
+            raise ValueError(f"Missing or changed review audio: {row['recording_id']}")
+        review_id = "R34-" + hashlib.sha256(
+            ("real34_blind_v1:" + row["recording_id"] + ":" + row["analysis_wav_sha256"]).encode()
+        ).hexdigest()[:10]
+        output.append({"schema_version": "1.0", "pilot_id": "real_audio_34_diagnostic_v1",
+                       "review_id": review_id, "recording_id": row["recording_id"],
+                       "source_id": review_id, "dataset": "user_supplied_real_audio",
+                       "audio_path": row["analysis_wav_repo_relative"],
+                       "audio_sha256": row["analysis_wav_sha256"],
+                       "crop_start_s": 0.0, "crop_end_s": float(row["decoded_duration_s"]),
+                       "prediction_status": "withheld_from_review_interface"})
+    output.sort(key=lambda item: item["review_id"])
+    for order, item in enumerate(output, 1):
+        item["pilot_order"] = order
+    serialized = "".join(json.dumps(item, ensure_ascii=False, sort_keys=True) + "\n" for item in output)
+    review_path.parent.mkdir(parents=True, exist_ok=True)
+    if review_path.exists():
+        if review_path.read_text(encoding="utf-8") != serialized:
+            raise ValueError("Existing 34-file review queue differs; preserve annotation history")
+    else:
+        review_path.write_text(serialized, encoding="utf-8")
+    history_path.touch(exist_ok=True)
+    return {"recordings": len(output), "review_manifest_sha256": digest(review_path),
+            "history_path": str(history_path)}
+
+
 def append_pilot_annotation(review_id: str, reviewer_id: str, main_label: str,
                             secondary_labels: list[str], *,
                             predictions_viewed_before_review: bool = False,
-                            pilot_path: Path = PILOT, history_path: Path = HISTORY):
+                            pilot_path: Path = PILOT, history_path: Path = HISTORY,
+                            sound_intervals: list[dict] | None = None):
     """Append a first listening decision or correction to the existing history."""
     reviewer_id = reviewer_id.strip()
     main_label = main_label.strip()
@@ -323,6 +366,16 @@ def append_pilot_annotation(review_id: str, reviewer_id: str, main_label: str,
         raise ValueError("Secondary sounds must be a list of nonempty labels")
     if not isinstance(predictions_viewed_before_review, bool):
         raise ValueError("Prediction-view status must be true or false")
+    if sound_intervals is not None:
+        if not isinstance(sound_intervals, list):
+            raise ValueError("Sound intervals must be a list")
+        for interval in sound_intervals:
+            if not isinstance(interval, dict) or not isinstance(interval.get("label"), str):
+                raise ValueError("Each interval needs a sound label")
+            if not interval["label"].strip() or len(interval["label"]) > 80:
+                raise ValueError("Each interval needs a short sound label")
+            if not isinstance(interval.get("start_s"), (int, float)) or not isinstance(interval.get("end_s"), (int, float)):
+                raise ValueError("Each interval needs numeric start and end seconds")
     normalized = []
     seen = {main_label.casefold()}
     for value in secondary_labels:
@@ -334,11 +387,15 @@ def append_pilot_annotation(review_id: str, reviewer_id: str, main_label: str,
             seen.add(value.casefold())
     selected = {item["review_id"]: item for item in rows(pilot_path)}
     if review_id not in selected:
-        raise ValueError("Review ID is outside the frozen 50-recording pilot")
+        raise ValueError("Review ID is outside the selected listening cohort")
     item = selected[review_id]
+    if sound_intervals is not None and any(
+            not (0 <= interval["start_s"] < interval["end_s"] <= item["crop_end_s"] - item["crop_start_s"] + 0.01)
+            for interval in sound_intervals):
+        raise ValueError("Sound intervals must be inside the reviewed audio")
     with _WRITE_LOCK:
         previous = pilot_latest(reviewer_id, history_path).get(review_id)
-        event = {"schema_version": "1.0", "pilot_id": PILOT_ID,
+        event = {"schema_version": "1.0", "pilot_id": item.get("pilot_id", PILOT_ID),
                  "kind": "pilot_annotation", "event_id": None,
                  "review_id": review_id, "recording_id": item["recording_id"],
                  "source_id": item["source_id"], "reviewer_id": reviewer_id,
@@ -348,6 +405,8 @@ def append_pilot_annotation(review_id: str, reviewer_id: str, main_label: str,
                  "supersedes_event_id": previous["event_id"] if previous else None,
                  "predictions_viewed_before_review": predictions_viewed_before_review,
                  "source": "human_listening", "annotation_status": "single_reviewer_unverified"}
+        if sound_intervals is not None:
+            event["sound_intervals"] = sound_intervals
         event["event_id"] = hashlib.sha256(json.dumps(event, sort_keys=True).encode()).hexdigest()[:24]
         history_path.parent.mkdir(parents=True, exist_ok=True)
         with history_path.open("a", encoding="utf-8") as stream:
@@ -380,8 +439,11 @@ def pilot_export_rows(reviewer_id: str, *, pilot_path: Path = PILOT,
                        "label_provenance_event_id": event["event_id"],
                        "revision": event["revision"],
                        "predictions_viewed_before_review": event["predictions_viewed_before_review"],
-                       "annotation_status": "pilot_single_review_unverified",
+                       "annotation_status": ("real34_single_review_unverified" if item.get("pilot_id") == "real_audio_34_diagnostic_v1"
+                                             else "pilot_single_review_unverified"),
                        "final_labels": None})
+        if "sound_intervals" in event:
+            output[-1]["sound_intervals"] = event["sound_intervals"]
     return output
 
 

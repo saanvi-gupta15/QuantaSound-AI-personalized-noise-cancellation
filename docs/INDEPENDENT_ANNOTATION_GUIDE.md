@@ -1,5 +1,7 @@
 # Independent annotation guide: reduced 50-recording study
 
+**Historical 50-study guide.** The blind listening steps below can inform a later review of the 34-file diagnostic cohort, but those already-exposed files cannot be restored to untouched final-test status. See `REAL_WORLD_34_DIAGNOSTIC_PROTOCOL_V1.md`.
+
 This guide applies to the prospective `independent_real_test_50_v1` cohort in `REDUCED_REAL_WORLD_STUDY_PROTOCOL_V1.md`. Two listeners review independently; a third adjudicates disagreements. The coordinator must hide the slot's capture aim, intended sounds, volunteer's sound description, source tags, model predictions, baseline predictions and the other listener's answers. Show only the neutral ID and playable original audio. Preserve every submission and correction as a new timestamped record; do not overwrite an earlier review.
 
 ## Reviewer steps

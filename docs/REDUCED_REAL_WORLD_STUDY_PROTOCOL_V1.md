@@ -1,5 +1,7 @@
 # QuantaSound reduced real-world study protocol v1
 
+**Historical 50-recording plan:** the current, smaller 34-file diagnostic scope is documented in `REAL_WORLD_34_DIAGNOSTIC_PROTOCOL_V1.md`. The original 50-slot design and its prospective acceptance rules below are retained for traceability; they do not describe the status or acceptance of the 34 supplied recordings.
+
 **Status: prospective, uncollected.** This protocol supersedes `REAL_COLLECTION_PROTOCOL_V1.md`, `REAL_STUDY_ACCEPTANCE_DESIGN_V1.md`, and `FINAL_ML_EVALUATION_PROTOCOL_V1.md` **only for the new reduced study**. Their 110-slot design, acceptance rules and hashes remain historical records. This protocol does not change any model, threshold, dataset split, annotation history or historical metric. The 50 new recordings form `independent_real_test_50_v1`, an untouched final test cohort, never training or threshold-validation data. The tracked assignment file is `data/manifests/proposals/real_collection_50_v1/RECORDING_ASSIGNMENT_TRACKER_V1.csv`.
 
 ## 1. Fixed allocation and what it can establish

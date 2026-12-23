@@ -1,0 +1,1957 @@
+{
+  "schema_version": "1.0",
+  "status": "rejected_training_trial_diagnostic_only",
+  "trial_checkpoint_sha256": "01c0c0f9171bf7a7b329eda58a857869d0e7ece2a10235b3d4e399e8a134feb8",
+  "base_checkpoint_sha256": "cf42243a90357ede89787ee8ecae0e522185657cf7eaa7e53046177dbb052c38",
+  "validation_gate_passed": false,
+  "qs50_used_for_training_or_selection": false,
+  "thresholds_unchanged": true,
+  "recordings": [
+    {
+      "recording_id": "QS50-011",
+      "user_supplied_horn_type": "single honk",
+      "status": "success",
+      "duration_s": 11.064,
+      "baseline_horn_peak_score": 0.12452974915504456,
+      "baseline_horn_detected": false,
+      "trial_horn_peak_score": 0.14993497729301453,
+      "trial_horn_detected": false,
+      "horn_threshold_unchanged": 0.5000000000000001,
+      "trial_scan_ms": 258.636,
+      "non_horn_peak_max_abs_delta": 0.0,
+      "additional_detected_classes": [
+        {
+          "class_id": "/m/09x0r",
+          "class_name": "Speech"
+        },
+        {
+          "class_id": "/m/03kmc9",
+          "class_name": "Siren"
+        },
+        {
+          "class_id": "/m/07jdr",
+          "class_name": "Train"
+        },
+        {
+          "class_id": "/m/01yrx",
+          "class_name": "Cat"
+        }
+      ],
+      "class_outputs": [
+        {
+          "class_id": "/m/09x0r",
+          "class_name": "Speech",
+          "peak_score": 0.9578788876533508,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/04rlf",
+          "class_name": "Music",
+          "peak_score": 0.5898736715316772,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/03kmc9",
+          "class_name": "Siren",
+          "peak_score": 0.9319382309913635,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/07jdr",
+          "class_name": "Train",
+          "peak_score": 0.9367098808288574,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/01m2v",
+          "class_name": "Computer keyboard",
+          "peak_score": 0.23278196156024933,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/01yrx",
+          "class_name": "Cat",
+          "peak_score": 0.9009189009666443,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/03qc9zr",
+          "class_name": "Screaming",
+          "peak_score": 0.8042342662811279,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/0912c9",
+          "class_name": "Vehicle horn, car horn, honking",
+          "peak_score": 0.14993497729301453,
+          "threshold": 0.5000000000000001,
+          "detected": false
+        },
+        {
+          "class_id": "/m/02mk9",
+          "class_name": "Engine",
+          "peak_score": 0.05630294233560562,
+          "threshold": 0.3500000000000001,
+          "detected": false
+        },
+        {
+          "class_id": "/m/06mb1",
+          "class_name": "Rain",
+          "peak_score": 0.0127092394977808,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/0d31p",
+          "class_name": "Vacuum cleaner",
+          "peak_score": 0.04711364582180977,
+          "threshold": 0.8000000000000002,
+          "detected": false
+        }
+      ],
+      "windows": [
+        {
+          "start_s": 0.0,
+          "end_s": 4.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.9578788876533508,
+            "/m/04rlf": 0.4447372853755951,
+            "/m/03kmc9": 0.9319382309913635,
+            "/m/07jdr": 0.9356743693351746,
+            "/m/01m2v": 0.17140838503837585,
+            "/m/01yrx": 0.8169628977775574,
+            "/m/03qc9zr": 0.8042342662811279,
+            "/m/0912c9": 0.08115116506814957,
+            "/m/02mk9": 0.004359955433756113,
+            "/m/06mb1": 0.0005460182437673211,
+            "/m/0d31p": 0.024030286818742752
+          }
+        },
+        {
+          "start_s": 2.0,
+          "end_s": 6.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.8178478479385376,
+            "/m/04rlf": 0.4252765476703644,
+            "/m/03kmc9": 0.8695263266563416,
+            "/m/07jdr": 0.9367098808288574,
+            "/m/01m2v": 0.23278196156024933,
+            "/m/01yrx": 0.9009189009666443,
+            "/m/03qc9zr": 0.42082610726356506,
+            "/m/0912c9": 0.1457848697900772,
+            "/m/02mk9": 0.05630294233560562,
+            "/m/06mb1": 0.0127092394977808,
+            "/m/0d31p": 0.03440417721867561
+          }
+        },
+        {
+          "start_s": 4.0,
+          "end_s": 8.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.8639431595802307,
+            "/m/04rlf": 0.5438061952590942,
+            "/m/03kmc9": 0.8196182250976562,
+            "/m/07jdr": 0.9139828681945801,
+            "/m/01m2v": 0.08374298363924026,
+            "/m/01yrx": 0.8146820664405823,
+            "/m/03qc9zr": 0.5612351894378662,
+            "/m/0912c9": 0.14993497729301453,
+            "/m/02mk9": 0.019447671249508858,
+            "/m/06mb1": 0.0026962815318256617,
+            "/m/0d31p": 0.041010476648807526
+          }
+        },
+        {
+          "start_s": 6.0,
+          "end_s": 10.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.828849732875824,
+            "/m/04rlf": 0.5898736715316772,
+            "/m/03kmc9": 0.6630240082740784,
+            "/m/07jdr": 0.8386772871017456,
+            "/m/01m2v": 0.049114275723695755,
+            "/m/01yrx": 0.6385189890861511,
+            "/m/03qc9zr": 0.5642526745796204,
+            "/m/0912c9": 0.06464526057243347,
+            "/m/02mk9": 0.010623087175190449,
+            "/m/06mb1": 0.0015541613101959229,
+            "/m/0d31p": 0.04711364582180977
+          }
+        },
+        {
+          "start_s": 7.064,
+          "end_s": 11.064,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.8671722412109375,
+            "/m/04rlf": 0.5803847312927246,
+            "/m/03kmc9": 0.6994972825050354,
+            "/m/07jdr": 0.8790919184684753,
+            "/m/01m2v": 0.06313042342662811,
+            "/m/01yrx": 0.7425062656402588,
+            "/m/03qc9zr": 0.6089915633201599,
+            "/m/0912c9": 0.07282189279794693,
+            "/m/02mk9": 0.00958332046866417,
+            "/m/06mb1": 0.0015801769914105535,
+            "/m/0d31p": 0.03936879709362984
+          }
+        }
+      ]
+    },
+    {
+      "recording_id": "QS50-012",
+      "user_supplied_horn_type": "short car horn",
+      "status": "success",
+      "duration_s": 11.064,
+      "baseline_horn_peak_score": 0.14163358509540558,
+      "baseline_horn_detected": false,
+      "trial_horn_peak_score": 0.17398302257061005,
+      "trial_horn_detected": false,
+      "horn_threshold_unchanged": 0.5000000000000001,
+      "trial_scan_ms": 92.431,
+      "non_horn_peak_max_abs_delta": 0.0,
+      "additional_detected_classes": [
+        {
+          "class_id": "/m/09x0r",
+          "class_name": "Speech"
+        },
+        {
+          "class_id": "/m/03kmc9",
+          "class_name": "Siren"
+        }
+      ],
+      "class_outputs": [
+        {
+          "class_id": "/m/09x0r",
+          "class_name": "Speech",
+          "peak_score": 0.9428097009658813,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/04rlf",
+          "class_name": "Music",
+          "peak_score": 0.7926391363143921,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/03kmc9",
+          "class_name": "Siren",
+          "peak_score": 0.9630623459815979,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/07jdr",
+          "class_name": "Train",
+          "peak_score": 0.89408940076828,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/01m2v",
+          "class_name": "Computer keyboard",
+          "peak_score": 0.1283392608165741,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/01yrx",
+          "class_name": "Cat",
+          "peak_score": 0.7624844312667847,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/03qc9zr",
+          "class_name": "Screaming",
+          "peak_score": 0.7885223031044006,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/0912c9",
+          "class_name": "Vehicle horn, car horn, honking",
+          "peak_score": 0.17398302257061005,
+          "threshold": 0.5000000000000001,
+          "detected": false
+        },
+        {
+          "class_id": "/m/02mk9",
+          "class_name": "Engine",
+          "peak_score": 0.010900589637458324,
+          "threshold": 0.3500000000000001,
+          "detected": false
+        },
+        {
+          "class_id": "/m/06mb1",
+          "class_name": "Rain",
+          "peak_score": 0.0005874685011804104,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/0d31p",
+          "class_name": "Vacuum cleaner",
+          "peak_score": 0.027933591976761818,
+          "threshold": 0.8000000000000002,
+          "detected": false
+        }
+      ],
+      "windows": [
+        {
+          "start_s": 0.0,
+          "end_s": 4.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.9428097009658813,
+            "/m/04rlf": 0.7321431040763855,
+            "/m/03kmc9": 0.9630623459815979,
+            "/m/07jdr": 0.8896675109863281,
+            "/m/01m2v": 0.1283392608165741,
+            "/m/01yrx": 0.6332736015319824,
+            "/m/03qc9zr": 0.7885223031044006,
+            "/m/0912c9": 0.11654231697320938,
+            "/m/02mk9": 0.0034828928764909506,
+            "/m/06mb1": 9.441020665690303e-05,
+            "/m/0d31p": 0.025616461411118507
+          }
+        },
+        {
+          "start_s": 2.0,
+          "end_s": 6.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.8904476165771484,
+            "/m/04rlf": 0.750054121017456,
+            "/m/03kmc9": 0.8846632838249207,
+            "/m/07jdr": 0.89408940076828,
+            "/m/01m2v": 0.10180919617414474,
+            "/m/01yrx": 0.7624844312667847,
+            "/m/03qc9zr": 0.5125414133071899,
+            "/m/0912c9": 0.16242773830890656,
+            "/m/02mk9": 0.010900589637458324,
+            "/m/06mb1": 0.00048277308815158904,
+            "/m/0d31p": 0.026595138013362885
+          }
+        },
+        {
+          "start_s": 4.0,
+          "end_s": 8.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.8927591443061829,
+            "/m/04rlf": 0.7926391363143921,
+            "/m/03kmc9": 0.8907071948051453,
+            "/m/07jdr": 0.8859533667564392,
+            "/m/01m2v": 0.07446148991584778,
+            "/m/01yrx": 0.7549931406974792,
+            "/m/03qc9zr": 0.5917189717292786,
+            "/m/0912c9": 0.17398302257061005,
+            "/m/02mk9": 0.007763764355331659,
+            "/m/06mb1": 0.0002955663076136261,
+            "/m/0d31p": 0.02545500360429287
+          }
+        },
+        {
+          "start_s": 6.0,
+          "end_s": 10.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.8755707740783691,
+            "/m/04rlf": 0.740444004535675,
+            "/m/03kmc9": 0.8388254642486572,
+            "/m/07jdr": 0.8485198616981506,
+            "/m/01m2v": 0.10035230219364166,
+            "/m/01yrx": 0.7177488803863525,
+            "/m/03qc9zr": 0.5434733629226685,
+            "/m/0912c9": 0.12812304496765137,
+            "/m/02mk9": 0.009266139939427376,
+            "/m/06mb1": 0.0005874685011804104,
+            "/m/0d31p": 0.027933591976761818
+          }
+        },
+        {
+          "start_s": 7.064,
+          "end_s": 11.064,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.8968494534492493,
+            "/m/04rlf": 0.7234613299369812,
+            "/m/03kmc9": 0.8327086567878723,
+            "/m/07jdr": 0.8669572472572327,
+            "/m/01m2v": 0.09910358488559723,
+            "/m/01yrx": 0.7347191572189331,
+            "/m/03qc9zr": 0.5551349520683289,
+            "/m/0912c9": 0.12232474237680435,
+            "/m/02mk9": 0.007550627924501896,
+            "/m/06mb1": 0.0005284370854496956,
+            "/m/0d31p": 0.02653752639889717
+          }
+        }
+      ]
+    },
+    {
+      "recording_id": "QS50-013",
+      "user_supplied_horn_type": "multiple honk",
+      "status": "success",
+      "duration_s": 11.112,
+      "baseline_horn_peak_score": 0.43302586674690247,
+      "baseline_horn_detected": false,
+      "trial_horn_peak_score": 0.5203664302825928,
+      "trial_horn_detected": true,
+      "horn_threshold_unchanged": 0.5000000000000001,
+      "trial_scan_ms": 92.499,
+      "non_horn_peak_max_abs_delta": 0.0,
+      "additional_detected_classes": [
+        {
+          "class_id": "/m/09x0r",
+          "class_name": "Speech"
+        },
+        {
+          "class_id": "/m/04rlf",
+          "class_name": "Music"
+        }
+      ],
+      "class_outputs": [
+        {
+          "class_id": "/m/09x0r",
+          "class_name": "Speech",
+          "peak_score": 0.9880572557449341,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/04rlf",
+          "class_name": "Music",
+          "peak_score": 0.9794127941131592,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/03kmc9",
+          "class_name": "Siren",
+          "peak_score": 0.8911504149436951,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/07jdr",
+          "class_name": "Train",
+          "peak_score": 0.8178890347480774,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/01m2v",
+          "class_name": "Computer keyboard",
+          "peak_score": 0.003723300527781248,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/01yrx",
+          "class_name": "Cat",
+          "peak_score": 0.28665900230407715,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/03qc9zr",
+          "class_name": "Screaming",
+          "peak_score": 0.8514241576194763,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/0912c9",
+          "class_name": "Vehicle horn, car horn, honking",
+          "peak_score": 0.5203664302825928,
+          "threshold": 0.5000000000000001,
+          "detected": true
+        },
+        {
+          "class_id": "/m/02mk9",
+          "class_name": "Engine",
+          "peak_score": 0.0009900889126583934,
+          "threshold": 0.3500000000000001,
+          "detected": false
+        },
+        {
+          "class_id": "/m/06mb1",
+          "class_name": "Rain",
+          "peak_score": 3.5130515243508853e-06,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/0d31p",
+          "class_name": "Vacuum cleaner",
+          "peak_score": 0.02815377525985241,
+          "threshold": 0.8000000000000002,
+          "detected": false
+        }
+      ],
+      "windows": [
+        {
+          "start_s": 0.0,
+          "end_s": 4.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.9880572557449341,
+            "/m/04rlf": 0.9547291994094849,
+            "/m/03kmc9": 0.8911504149436951,
+            "/m/07jdr": 0.6999639272689819,
+            "/m/01m2v": 0.003723300527781248,
+            "/m/01yrx": 0.0490054152905941,
+            "/m/03qc9zr": 0.8514241576194763,
+            "/m/0912c9": 0.1678418219089508,
+            "/m/02mk9": 0.00012720619270112365,
+            "/m/06mb1": 1.2602498600244871e-07,
+            "/m/0d31p": 0.02231471985578537
+          }
+        },
+        {
+          "start_s": 2.0,
+          "end_s": 6.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.9635603427886963,
+            "/m/04rlf": 0.9202255606651306,
+            "/m/03kmc9": 0.6663222312927246,
+            "/m/07jdr": 0.7420927882194519,
+            "/m/01m2v": 0.0033296167384833097,
+            "/m/01yrx": 0.28665900230407715,
+            "/m/03qc9zr": 0.6650148630142212,
+            "/m/0912c9": 0.2734692096710205,
+            "/m/02mk9": 0.0007757982821203768,
+            "/m/06mb1": 3.5130515243508853e-06,
+            "/m/0d31p": 0.02001888118684292
+          }
+        },
+        {
+          "start_s": 4.0,
+          "end_s": 8.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.9745422005653381,
+            "/m/04rlf": 0.9657949209213257,
+            "/m/03kmc9": 0.7729132771492004,
+            "/m/07jdr": 0.7941675186157227,
+            "/m/01m2v": 0.0014895059866830707,
+            "/m/01yrx": 0.08250191807746887,
+            "/m/03qc9zr": 0.7076604962348938,
+            "/m/0912c9": 0.347770631313324,
+            "/m/02mk9": 0.000515744264703244,
+            "/m/06mb1": 3.789020297517709e-07,
+            "/m/0d31p": 0.02815377525985241
+          }
+        },
+        {
+          "start_s": 6.0,
+          "end_s": 10.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.9557274580001831,
+            "/m/04rlf": 0.9794127941131592,
+            "/m/03kmc9": 0.8008170127868652,
+            "/m/07jdr": 0.8178890347480774,
+            "/m/01m2v": 0.0013260816922411323,
+            "/m/01yrx": 0.13281121850013733,
+            "/m/03qc9zr": 0.6202086806297302,
+            "/m/0912c9": 0.5203664302825928,
+            "/m/02mk9": 0.0009900889126583934,
+            "/m/06mb1": 6.836924626441032e-07,
+            "/m/0d31p": 0.028057873249053955
+          }
+        },
+        {
+          "start_s": 7.112,
+          "end_s": 11.112,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.9756535887718201,
+            "/m/04rlf": 0.9332628846168518,
+            "/m/03kmc9": 0.7779603600502014,
+            "/m/07jdr": 0.8161657452583313,
+            "/m/01m2v": 0.001956081250682473,
+            "/m/01yrx": 0.1950184404850006,
+            "/m/03qc9zr": 0.7045692205429077,
+            "/m/0912c9": 0.32259345054626465,
+            "/m/02mk9": 0.0008100036066025496,
+            "/m/06mb1": 1.0565325965217198e-06,
+            "/m/0d31p": 0.023019183427095413
+          }
+        }
+      ]
+    },
+    {
+      "recording_id": "QS50-014",
+      "user_supplied_horn_type": "motorcycle horn",
+      "status": "success",
+      "duration_s": 10.824,
+      "baseline_horn_peak_score": 0.12982586026191711,
+      "baseline_horn_detected": false,
+      "trial_horn_peak_score": 0.1729198396205902,
+      "trial_horn_detected": false,
+      "horn_threshold_unchanged": 0.5000000000000001,
+      "trial_scan_ms": 98.284,
+      "non_horn_peak_max_abs_delta": 0.0,
+      "additional_detected_classes": [
+        {
+          "class_id": "/m/09x0r",
+          "class_name": "Speech"
+        },
+        {
+          "class_id": "/m/04rlf",
+          "class_name": "Music"
+        },
+        {
+          "class_id": "/m/03kmc9",
+          "class_name": "Siren"
+        }
+      ],
+      "class_outputs": [
+        {
+          "class_id": "/m/09x0r",
+          "class_name": "Speech",
+          "peak_score": 0.9825475811958313,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/04rlf",
+          "class_name": "Music",
+          "peak_score": 0.9211050868034363,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/03kmc9",
+          "class_name": "Siren",
+          "peak_score": 0.9651182293891907,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/07jdr",
+          "class_name": "Train",
+          "peak_score": 0.8799026012420654,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/01m2v",
+          "class_name": "Computer keyboard",
+          "peak_score": 0.11810185015201569,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/01yrx",
+          "class_name": "Cat",
+          "peak_score": 0.6235103607177734,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/03qc9zr",
+          "class_name": "Screaming",
+          "peak_score": 0.8533252477645874,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/0912c9",
+          "class_name": "Vehicle horn, car horn, honking",
+          "peak_score": 0.1729198396205902,
+          "threshold": 0.5000000000000001,
+          "detected": false
+        },
+        {
+          "class_id": "/m/02mk9",
+          "class_name": "Engine",
+          "peak_score": 0.005962142255157232,
+          "threshold": 0.3500000000000001,
+          "detected": false
+        },
+        {
+          "class_id": "/m/06mb1",
+          "class_name": "Rain",
+          "peak_score": 0.00010432409180793911,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/0d31p",
+          "class_name": "Vacuum cleaner",
+          "peak_score": 0.013197002001106739,
+          "threshold": 0.8000000000000002,
+          "detected": false
+        }
+      ],
+      "windows": [
+        {
+          "start_s": 0.0,
+          "end_s": 4.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.9825475811958313,
+            "/m/04rlf": 0.8965499997138977,
+            "/m/03kmc9": 0.9651182293891907,
+            "/m/07jdr": 0.8799026012420654,
+            "/m/01m2v": 0.09348542988300323,
+            "/m/01yrx": 0.6235103607177734,
+            "/m/03qc9zr": 0.8533252477645874,
+            "/m/0912c9": 0.1729198396205902,
+            "/m/02mk9": 0.0010727467015385628,
+            "/m/06mb1": 5.258363671600819e-06,
+            "/m/0d31p": 0.008074874989688396
+          }
+        },
+        {
+          "start_s": 2.0,
+          "end_s": 6.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.9436264634132385,
+            "/m/04rlf": 0.8962807655334473,
+            "/m/03kmc9": 0.8120511174201965,
+            "/m/07jdr": 0.7630305290222168,
+            "/m/01m2v": 0.04657578840851784,
+            "/m/01yrx": 0.49848422408103943,
+            "/m/03qc9zr": 0.5491119623184204,
+            "/m/0912c9": 0.16597382724285126,
+            "/m/02mk9": 0.0025714035145938396,
+            "/m/06mb1": 3.034648034372367e-05,
+            "/m/0d31p": 0.012410300783813
+          }
+        },
+        {
+          "start_s": 4.0,
+          "end_s": 8.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.9346232414245605,
+            "/m/04rlf": 0.829342246055603,
+            "/m/03kmc9": 0.7971662878990173,
+            "/m/07jdr": 0.7372783422470093,
+            "/m/01m2v": 0.11810185015201569,
+            "/m/01yrx": 0.49397650361061096,
+            "/m/03qc9zr": 0.5023003816604614,
+            "/m/0912c9": 0.08669540286064148,
+            "/m/02mk9": 0.003997767344117165,
+            "/m/06mb1": 8.678824087837711e-05,
+            "/m/0d31p": 0.012184211984276772
+          }
+        },
+        {
+          "start_s": 6.0,
+          "end_s": 10.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.8975955247879028,
+            "/m/04rlf": 0.8807755708694458,
+            "/m/03kmc9": 0.8402235507965088,
+            "/m/07jdr": 0.7832932472229004,
+            "/m/01m2v": 0.09931977838277817,
+            "/m/01yrx": 0.6010929942131042,
+            "/m/03qc9zr": 0.4960683584213257,
+            "/m/0912c9": 0.1155775859951973,
+            "/m/02mk9": 0.005962142255157232,
+            "/m/06mb1": 0.00010432409180793911,
+            "/m/0d31p": 0.013197002001106739
+          }
+        },
+        {
+          "start_s": 6.824,
+          "end_s": 10.824,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.9309738874435425,
+            "/m/04rlf": 0.9211050868034363,
+            "/m/03kmc9": 0.848051130771637,
+            "/m/07jdr": 0.7342793345451355,
+            "/m/01m2v": 0.07019831240177155,
+            "/m/01yrx": 0.4164237380027771,
+            "/m/03qc9zr": 0.5390200018882751,
+            "/m/0912c9": 0.10626491904258728,
+            "/m/02mk9": 0.0028882967308163643,
+            "/m/06mb1": 2.1309115254553035e-05,
+            "/m/0d31p": 0.011667083948850632
+          }
+        }
+      ]
+    },
+    {
+      "recording_id": "QS50-015",
+      "user_supplied_horn_type": "auto rickshaw hornn",
+      "status": "success",
+      "duration_s": 10.416,
+      "baseline_horn_peak_score": 0.3482902944087982,
+      "baseline_horn_detected": false,
+      "trial_horn_peak_score": 0.416513592004776,
+      "trial_horn_detected": false,
+      "horn_threshold_unchanged": 0.5000000000000001,
+      "trial_scan_ms": 93.385,
+      "non_horn_peak_max_abs_delta": 0.0,
+      "additional_detected_classes": [
+        {
+          "class_id": "/m/09x0r",
+          "class_name": "Speech"
+        },
+        {
+          "class_id": "/m/04rlf",
+          "class_name": "Music"
+        },
+        {
+          "class_id": "/m/07jdr",
+          "class_name": "Train"
+        },
+        {
+          "class_id": "/m/01yrx",
+          "class_name": "Cat"
+        }
+      ],
+      "class_outputs": [
+        {
+          "class_id": "/m/09x0r",
+          "class_name": "Speech",
+          "peak_score": 0.9769440293312073,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/04rlf",
+          "class_name": "Music",
+          "peak_score": 0.9891846179962158,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/03kmc9",
+          "class_name": "Siren",
+          "peak_score": 0.8853294253349304,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/07jdr",
+          "class_name": "Train",
+          "peak_score": 0.9269749522209167,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/01m2v",
+          "class_name": "Computer keyboard",
+          "peak_score": 0.09844570606946945,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/01yrx",
+          "class_name": "Cat",
+          "peak_score": 0.9487337470054626,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/03qc9zr",
+          "class_name": "Screaming",
+          "peak_score": 0.839087188243866,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/0912c9",
+          "class_name": "Vehicle horn, car horn, honking",
+          "peak_score": 0.416513592004776,
+          "threshold": 0.5000000000000001,
+          "detected": false
+        },
+        {
+          "class_id": "/m/02mk9",
+          "class_name": "Engine",
+          "peak_score": 0.010819586925208569,
+          "threshold": 0.3500000000000001,
+          "detected": false
+        },
+        {
+          "class_id": "/m/06mb1",
+          "class_name": "Rain",
+          "peak_score": 0.0010965755209326744,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/0d31p",
+          "class_name": "Vacuum cleaner",
+          "peak_score": 0.029494863003492355,
+          "threshold": 0.8000000000000002,
+          "detected": false
+        }
+      ],
+      "windows": [
+        {
+          "start_s": 0.0,
+          "end_s": 4.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.9769440293312073,
+            "/m/04rlf": 0.9364193081855774,
+            "/m/03kmc9": 0.8853294253349304,
+            "/m/07jdr": 0.7987240552902222,
+            "/m/01m2v": 0.07138560712337494,
+            "/m/01yrx": 0.21546129882335663,
+            "/m/03qc9zr": 0.839087188243866,
+            "/m/0912c9": 0.05707436054944992,
+            "/m/02mk9": 0.0008964535663835704,
+            "/m/06mb1": 4.3254694901406765e-06,
+            "/m/0d31p": 0.016606565564870834
+          }
+        },
+        {
+          "start_s": 2.0,
+          "end_s": 6.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.9231536984443665,
+            "/m/04rlf": 0.9891846179962158,
+            "/m/03kmc9": 0.6424371600151062,
+            "/m/07jdr": 0.7448117733001709,
+            "/m/01m2v": 0.012028366327285767,
+            "/m/01yrx": 0.11071918159723282,
+            "/m/03qc9zr": 0.4927538335323334,
+            "/m/0912c9": 0.23181110620498657,
+            "/m/02mk9": 0.0022449742536991835,
+            "/m/06mb1": 4.279914719518274e-06,
+            "/m/0d31p": 0.029494863003492355
+          }
+        },
+        {
+          "start_s": 4.0,
+          "end_s": 8.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.9500048160552979,
+            "/m/04rlf": 0.9592490792274475,
+            "/m/03kmc9": 0.8033856153488159,
+            "/m/07jdr": 0.8859925866127014,
+            "/m/01m2v": 0.011106275022029877,
+            "/m/01yrx": 0.533637285232544,
+            "/m/03qc9zr": 0.5965418815612793,
+            "/m/0912c9": 0.416513592004776,
+            "/m/02mk9": 0.0018749856390058994,
+            "/m/06mb1": 1.3911640053265728e-05,
+            "/m/0d31p": 0.02426423504948616
+          }
+        },
+        {
+          "start_s": 6.0,
+          "end_s": 10.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.9209231734275818,
+            "/m/04rlf": 0.6505140662193298,
+            "/m/03kmc9": 0.870740532875061,
+            "/m/07jdr": 0.9269749522209167,
+            "/m/01m2v": 0.09844570606946945,
+            "/m/01yrx": 0.9444159865379333,
+            "/m/03qc9zr": 0.6780246496200562,
+            "/m/0912c9": 0.2034856528043747,
+            "/m/02mk9": 0.010819586925208569,
+            "/m/06mb1": 0.0010965755209326744,
+            "/m/0d31p": 0.02050469070672989
+          }
+        },
+        {
+          "start_s": 6.416,
+          "end_s": 10.416,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.9299999475479126,
+            "/m/04rlf": 0.646544337272644,
+            "/m/03kmc9": 0.8624114394187927,
+            "/m/07jdr": 0.9187187552452087,
+            "/m/01m2v": 0.09432052075862885,
+            "/m/01yrx": 0.9487337470054626,
+            "/m/03qc9zr": 0.7158709168434143,
+            "/m/0912c9": 0.18201209604740143,
+            "/m/02mk9": 0.008428294211626053,
+            "/m/06mb1": 0.0008834389154799283,
+            "/m/0d31p": 0.02001851610839367
+          }
+        }
+      ]
+    },
+    {
+      "recording_id": "QS50-016",
+      "user_supplied_horn_type": "multiple car horn",
+      "status": "success",
+      "duration_s": 11.712,
+      "baseline_horn_peak_score": 0.39518672227859497,
+      "baseline_horn_detected": false,
+      "trial_horn_peak_score": 0.4670822322368622,
+      "trial_horn_detected": false,
+      "horn_threshold_unchanged": 0.5000000000000001,
+      "trial_scan_ms": 90.368,
+      "non_horn_peak_max_abs_delta": 0.0,
+      "additional_detected_classes": [
+        {
+          "class_id": "/m/09x0r",
+          "class_name": "Speech"
+        },
+        {
+          "class_id": "/m/04rlf",
+          "class_name": "Music"
+        },
+        {
+          "class_id": "/m/03kmc9",
+          "class_name": "Siren"
+        },
+        {
+          "class_id": "/m/03qc9zr",
+          "class_name": "Screaming"
+        }
+      ],
+      "class_outputs": [
+        {
+          "class_id": "/m/09x0r",
+          "class_name": "Speech",
+          "peak_score": 0.9593722224235535,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/04rlf",
+          "class_name": "Music",
+          "peak_score": 0.9792903661727905,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/03kmc9",
+          "class_name": "Siren",
+          "peak_score": 0.9504920244216919,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/07jdr",
+          "class_name": "Train",
+          "peak_score": 0.8196965456008911,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/01m2v",
+          "class_name": "Computer keyboard",
+          "peak_score": 0.006376180332154036,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/01yrx",
+          "class_name": "Cat",
+          "peak_score": 0.23561662435531616,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/03qc9zr",
+          "class_name": "Screaming",
+          "peak_score": 0.9407148361206055,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/0912c9",
+          "class_name": "Vehicle horn, car horn, honking",
+          "peak_score": 0.4670822322368622,
+          "threshold": 0.5000000000000001,
+          "detected": false
+        },
+        {
+          "class_id": "/m/02mk9",
+          "class_name": "Engine",
+          "peak_score": 0.001428926014341414,
+          "threshold": 0.3500000000000001,
+          "detected": false
+        },
+        {
+          "class_id": "/m/06mb1",
+          "class_name": "Rain",
+          "peak_score": 2.3529404643340968e-05,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/0d31p",
+          "class_name": "Vacuum cleaner",
+          "peak_score": 0.16251294314861298,
+          "threshold": 0.8000000000000002,
+          "detected": false
+        }
+      ],
+      "windows": [
+        {
+          "start_s": 0.0,
+          "end_s": 4.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.9593722224235535,
+            "/m/04rlf": 0.9605968594551086,
+            "/m/03kmc9": 0.9504920244216919,
+            "/m/07jdr": 0.8196965456008911,
+            "/m/01m2v": 0.006376180332154036,
+            "/m/01yrx": 0.23561662435531616,
+            "/m/03qc9zr": 0.9407148361206055,
+            "/m/0912c9": 0.2577146291732788,
+            "/m/02mk9": 0.00039780823863111436,
+            "/m/06mb1": 1.6116889582917793e-06,
+            "/m/0d31p": 0.048510316759347916
+          }
+        },
+        {
+          "start_s": 2.0,
+          "end_s": 6.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.873957633972168,
+            "/m/04rlf": 0.9792903661727905,
+            "/m/03kmc9": 0.7628838419914246,
+            "/m/07jdr": 0.8181977868080139,
+            "/m/01m2v": 0.0033162517938762903,
+            "/m/01yrx": 0.1224459856748581,
+            "/m/03qc9zr": 0.7134871482849121,
+            "/m/0912c9": 0.4670822322368622,
+            "/m/02mk9": 0.001428926014341414,
+            "/m/06mb1": 1.0750033652584534e-05,
+            "/m/0d31p": 0.09566270560026169
+          }
+        },
+        {
+          "start_s": 4.0,
+          "end_s": 8.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.8435735106468201,
+            "/m/04rlf": 0.948113203048706,
+            "/m/03kmc9": 0.6543303728103638,
+            "/m/07jdr": 0.7816885709762573,
+            "/m/01m2v": 0.0012185380328446627,
+            "/m/01yrx": 0.08444657921791077,
+            "/m/03qc9zr": 0.788412868976593,
+            "/m/0912c9": 0.2960515320301056,
+            "/m/02mk9": 0.001169315306469798,
+            "/m/06mb1": 1.5477864508284256e-05,
+            "/m/0d31p": 0.16251294314861298
+          }
+        },
+        {
+          "start_s": 6.0,
+          "end_s": 10.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.8665409088134766,
+            "/m/04rlf": 0.8743871450424194,
+            "/m/03kmc9": 0.5661982893943787,
+            "/m/07jdr": 0.6869505643844604,
+            "/m/01m2v": 0.0018235596362501383,
+            "/m/01yrx": 0.16226647794246674,
+            "/m/03qc9zr": 0.8094511032104492,
+            "/m/0912c9": 0.1253812313079834,
+            "/m/02mk9": 0.0011051312321797013,
+            "/m/06mb1": 2.3529404643340968e-05,
+            "/m/0d31p": 0.09935639798641205
+          }
+        },
+        {
+          "start_s": 7.712,
+          "end_s": 11.712,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.8888437747955322,
+            "/m/04rlf": 0.8759387731552124,
+            "/m/03kmc9": 0.5327281951904297,
+            "/m/07jdr": 0.6161086559295654,
+            "/m/01m2v": 0.003125526010990143,
+            "/m/01yrx": 0.17030981183052063,
+            "/m/03qc9zr": 0.7560244798660278,
+            "/m/0912c9": 0.10583075881004333,
+            "/m/02mk9": 0.0009364278521388769,
+            "/m/06mb1": 2.1479088900377974e-05,
+            "/m/0d31p": 0.06831816583871841
+          }
+        }
+      ]
+    },
+    {
+      "recording_id": "QS50-017",
+      "user_supplied_horn_type": "long car horn",
+      "status": "success",
+      "duration_s": 10.056,
+      "baseline_horn_peak_score": 0.5492856502532959,
+      "baseline_horn_detected": true,
+      "trial_horn_peak_score": 0.6315665245056152,
+      "trial_horn_detected": true,
+      "horn_threshold_unchanged": 0.5000000000000001,
+      "trial_scan_ms": 73.877,
+      "non_horn_peak_max_abs_delta": 0.0,
+      "additional_detected_classes": [
+        {
+          "class_id": "/m/09x0r",
+          "class_name": "Speech"
+        },
+        {
+          "class_id": "/m/04rlf",
+          "class_name": "Music"
+        },
+        {
+          "class_id": "/m/03kmc9",
+          "class_name": "Siren"
+        },
+        {
+          "class_id": "/m/07jdr",
+          "class_name": "Train"
+        },
+        {
+          "class_id": "/m/01yrx",
+          "class_name": "Cat"
+        }
+      ],
+      "class_outputs": [
+        {
+          "class_id": "/m/09x0r",
+          "class_name": "Speech",
+          "peak_score": 0.9762017726898193,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/04rlf",
+          "class_name": "Music",
+          "peak_score": 0.9850723147392273,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/03kmc9",
+          "class_name": "Siren",
+          "peak_score": 0.9540897607803345,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/07jdr",
+          "class_name": "Train",
+          "peak_score": 0.940310001373291,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/01m2v",
+          "class_name": "Computer keyboard",
+          "peak_score": 0.27235373854637146,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/01yrx",
+          "class_name": "Cat",
+          "peak_score": 0.938864529132843,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/03qc9zr",
+          "class_name": "Screaming",
+          "peak_score": 0.850501537322998,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/0912c9",
+          "class_name": "Vehicle horn, car horn, honking",
+          "peak_score": 0.6315665245056152,
+          "threshold": 0.5000000000000001,
+          "detected": true
+        },
+        {
+          "class_id": "/m/02mk9",
+          "class_name": "Engine",
+          "peak_score": 0.03639121726155281,
+          "threshold": 0.3500000000000001,
+          "detected": false
+        },
+        {
+          "class_id": "/m/06mb1",
+          "class_name": "Rain",
+          "peak_score": 0.005193338263779879,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/0d31p",
+          "class_name": "Vacuum cleaner",
+          "peak_score": 0.030871182680130005,
+          "threshold": 0.8000000000000002,
+          "detected": false
+        }
+      ],
+      "windows": [
+        {
+          "start_s": 0.0,
+          "end_s": 4.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.9762017726898193,
+            "/m/04rlf": 0.9848067164421082,
+            "/m/03kmc9": 0.9540897607803345,
+            "/m/07jdr": 0.9291587471961975,
+            "/m/01m2v": 0.021876970306038857,
+            "/m/01yrx": 0.4772028625011444,
+            "/m/03qc9zr": 0.850501537322998,
+            "/m/0912c9": 0.6315665245056152,
+            "/m/02mk9": 0.0008002048125490546,
+            "/m/06mb1": 2.1182916043471778e-06,
+            "/m/0d31p": 0.024229690432548523
+          }
+        },
+        {
+          "start_s": 2.0,
+          "end_s": 6.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.8829869031906128,
+            "/m/04rlf": 0.9850723147392273,
+            "/m/03kmc9": 0.8142557144165039,
+            "/m/07jdr": 0.8634911775588989,
+            "/m/01m2v": 0.017392802983522415,
+            "/m/01yrx": 0.5213466882705688,
+            "/m/03qc9zr": 0.5551301836967468,
+            "/m/0912c9": 0.6019184589385986,
+            "/m/02mk9": 0.003624820150434971,
+            "/m/06mb1": 2.7096988560515456e-05,
+            "/m/0d31p": 0.030871182680130005
+          }
+        },
+        {
+          "start_s": 4.0,
+          "end_s": 8.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.8052148818969727,
+            "/m/04rlf": 0.8113173246383667,
+            "/m/03kmc9": 0.8892810940742493,
+            "/m/07jdr": 0.913193941116333,
+            "/m/01m2v": 0.11792539805173874,
+            "/m/01yrx": 0.8997437357902527,
+            "/m/03qc9zr": 0.5202189087867737,
+            "/m/0912c9": 0.2800792455673218,
+            "/m/02mk9": 0.021283119916915894,
+            "/m/06mb1": 0.0015433700755238533,
+            "/m/0d31p": 0.024946510791778564
+          }
+        },
+        {
+          "start_s": 6.0,
+          "end_s": 10.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.7975781559944153,
+            "/m/04rlf": 0.6401325464248657,
+            "/m/03kmc9": 0.9270132780075073,
+            "/m/07jdr": 0.940310001373291,
+            "/m/01m2v": 0.27235373854637146,
+            "/m/01yrx": 0.938864529132843,
+            "/m/03qc9zr": 0.5677839517593384,
+            "/m/0912c9": 0.180060014128685,
+            "/m/02mk9": 0.03639121726155281,
+            "/m/06mb1": 0.005193338263779879,
+            "/m/0d31p": 0.028406335040926933
+          }
+        }
+      ]
+    },
+    {
+      "recording_id": "QS50-018",
+      "user_supplied_horn_type": "distant car horn",
+      "status": "success",
+      "duration_s": 10.632,
+      "baseline_horn_peak_score": 0.24696259200572968,
+      "baseline_horn_detected": false,
+      "trial_horn_peak_score": 0.28510794043540955,
+      "trial_horn_detected": false,
+      "horn_threshold_unchanged": 0.5000000000000001,
+      "trial_scan_ms": 89.95,
+      "non_horn_peak_max_abs_delta": 0.0,
+      "additional_detected_classes": [
+        {
+          "class_id": "/m/09x0r",
+          "class_name": "Speech"
+        },
+        {
+          "class_id": "/m/03kmc9",
+          "class_name": "Siren"
+        },
+        {
+          "class_id": "/m/07jdr",
+          "class_name": "Train"
+        },
+        {
+          "class_id": "/m/01yrx",
+          "class_name": "Cat"
+        }
+      ],
+      "class_outputs": [
+        {
+          "class_id": "/m/09x0r",
+          "class_name": "Speech",
+          "peak_score": 0.9230302572250366,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/04rlf",
+          "class_name": "Music",
+          "peak_score": 0.8609628081321716,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/03kmc9",
+          "class_name": "Siren",
+          "peak_score": 0.9821754097938538,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/07jdr",
+          "class_name": "Train",
+          "peak_score": 0.9656413197517395,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/01m2v",
+          "class_name": "Computer keyboard",
+          "peak_score": 0.3302084803581238,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/01yrx",
+          "class_name": "Cat",
+          "peak_score": 0.9349395036697388,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/03qc9zr",
+          "class_name": "Screaming",
+          "peak_score": 0.8429721593856812,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/0912c9",
+          "class_name": "Vehicle horn, car horn, honking",
+          "peak_score": 0.28510794043540955,
+          "threshold": 0.5000000000000001,
+          "detected": false
+        },
+        {
+          "class_id": "/m/02mk9",
+          "class_name": "Engine",
+          "peak_score": 0.033647358417510986,
+          "threshold": 0.3500000000000001,
+          "detected": false
+        },
+        {
+          "class_id": "/m/06mb1",
+          "class_name": "Rain",
+          "peak_score": 0.003876057453453541,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/0d31p",
+          "class_name": "Vacuum cleaner",
+          "peak_score": 0.033768270164728165,
+          "threshold": 0.8000000000000002,
+          "detected": false
+        }
+      ],
+      "windows": [
+        {
+          "start_s": 0.0,
+          "end_s": 4.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.9230302572250366,
+            "/m/04rlf": 0.6881371736526489,
+            "/m/03kmc9": 0.9821754097938538,
+            "/m/07jdr": 0.9656413197517395,
+            "/m/01m2v": 0.3302084803581238,
+            "/m/01yrx": 0.9349395036697388,
+            "/m/03qc9zr": 0.8429721593856812,
+            "/m/0912c9": 0.24145685136318207,
+            "/m/02mk9": 0.014586464501917362,
+            "/m/06mb1": 0.001197309815324843,
+            "/m/0d31p": 0.02465137094259262
+          }
+        },
+        {
+          "start_s": 2.0,
+          "end_s": 6.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.7998768091201782,
+            "/m/04rlf": 0.7906362414360046,
+            "/m/03kmc9": 0.9346014857292175,
+            "/m/07jdr": 0.9481559991836548,
+            "/m/01m2v": 0.2162458747625351,
+            "/m/01yrx": 0.9186335802078247,
+            "/m/03qc9zr": 0.627844512462616,
+            "/m/0912c9": 0.27554062008857727,
+            "/m/02mk9": 0.033647358417510986,
+            "/m/06mb1": 0.003876057453453541,
+            "/m/0d31p": 0.033768270164728165
+          }
+        },
+        {
+          "start_s": 4.0,
+          "end_s": 8.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.8242616653442383,
+            "/m/04rlf": 0.8609628081321716,
+            "/m/03kmc9": 0.9414160251617432,
+            "/m/07jdr": 0.9493151307106018,
+            "/m/01m2v": 0.1996428519487381,
+            "/m/01yrx": 0.9232025742530823,
+            "/m/03qc9zr": 0.7220211625099182,
+            "/m/0912c9": 0.28510794043540955,
+            "/m/02mk9": 0.023613369092345238,
+            "/m/06mb1": 0.0021300429943948984,
+            "/m/0d31p": 0.03010179102420807
+          }
+        },
+        {
+          "start_s": 6.0,
+          "end_s": 10.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.8044965863227844,
+            "/m/04rlf": 0.8040648102760315,
+            "/m/03kmc9": 0.9292224645614624,
+            "/m/07jdr": 0.9436343312263489,
+            "/m/01m2v": 0.22620831429958344,
+            "/m/01yrx": 0.9185107350349426,
+            "/m/03qc9zr": 0.6394138336181641,
+            "/m/0912c9": 0.23993295431137085,
+            "/m/02mk9": 0.03071710281074047,
+            "/m/06mb1": 0.003424485446885228,
+            "/m/0d31p": 0.0315939337015152
+          }
+        },
+        {
+          "start_s": 6.632,
+          "end_s": 10.632,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.8188052177429199,
+            "/m/04rlf": 0.8043396472930908,
+            "/m/03kmc9": 0.9262136816978455,
+            "/m/07jdr": 0.9415994882583618,
+            "/m/01m2v": 0.23840190470218658,
+            "/m/01yrx": 0.9200182557106018,
+            "/m/03qc9zr": 0.645834743976593,
+            "/m/0912c9": 0.22290699183940887,
+            "/m/02mk9": 0.028733739629387856,
+            "/m/06mb1": 0.0030977188143879175,
+            "/m/0d31p": 0.02903430536389351
+          }
+        }
+      ]
+    },
+    {
+      "recording_id": "QS50-019",
+      "user_supplied_horn_type": "bus horn",
+      "status": "success",
+      "duration_s": 11.856,
+      "baseline_horn_peak_score": 0.24678047001361847,
+      "baseline_horn_detected": false,
+      "trial_horn_peak_score": 0.3262578248977661,
+      "trial_horn_detected": false,
+      "horn_threshold_unchanged": 0.5000000000000001,
+      "trial_scan_ms": 93.148,
+      "non_horn_peak_max_abs_delta": 0.0,
+      "additional_detected_classes": [
+        {
+          "class_id": "/m/09x0r",
+          "class_name": "Speech"
+        },
+        {
+          "class_id": "/m/04rlf",
+          "class_name": "Music"
+        },
+        {
+          "class_id": "/m/03kmc9",
+          "class_name": "Siren"
+        },
+        {
+          "class_id": "/m/03qc9zr",
+          "class_name": "Screaming"
+        }
+      ],
+      "class_outputs": [
+        {
+          "class_id": "/m/09x0r",
+          "class_name": "Speech",
+          "peak_score": 0.9938428401947021,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/04rlf",
+          "class_name": "Music",
+          "peak_score": 0.9478681087493896,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/03kmc9",
+          "class_name": "Siren",
+          "peak_score": 0.9648871421813965,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/07jdr",
+          "class_name": "Train",
+          "peak_score": 0.6296390295028687,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/01m2v",
+          "class_name": "Computer keyboard",
+          "peak_score": 0.0009279984515160322,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/01yrx",
+          "class_name": "Cat",
+          "peak_score": 0.6536597013473511,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/03qc9zr",
+          "class_name": "Screaming",
+          "peak_score": 0.9903229475021362,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/0912c9",
+          "class_name": "Vehicle horn, car horn, honking",
+          "peak_score": 0.3262578248977661,
+          "threshold": 0.5000000000000001,
+          "detected": false
+        },
+        {
+          "class_id": "/m/02mk9",
+          "class_name": "Engine",
+          "peak_score": 0.000305922090774402,
+          "threshold": 0.3500000000000001,
+          "detected": false
+        },
+        {
+          "class_id": "/m/06mb1",
+          "class_name": "Rain",
+          "peak_score": 8.030629032873549e-07,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/0d31p",
+          "class_name": "Vacuum cleaner",
+          "peak_score": 0.04843791201710701,
+          "threshold": 0.8000000000000002,
+          "detected": false
+        }
+      ],
+      "windows": [
+        {
+          "start_s": 0.0,
+          "end_s": 4.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.9887407422065735,
+            "/m/04rlf": 0.5859909057617188,
+            "/m/03kmc9": 0.9648871421813965,
+            "/m/07jdr": 0.5619423985481262,
+            "/m/01m2v": 0.0007301184814423323,
+            "/m/01yrx": 0.28683462738990784,
+            "/m/03qc9zr": 0.9903229475021362,
+            "/m/0912c9": 0.040519312024116516,
+            "/m/02mk9": 7.062256190693006e-05,
+            "/m/06mb1": 1.3578163304828195e-07,
+            "/m/0d31p": 0.03157186880707741
+          }
+        },
+        {
+          "start_s": 2.0,
+          "end_s": 6.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.9650932550430298,
+            "/m/04rlf": 0.7700742483139038,
+            "/m/03kmc9": 0.8556644916534424,
+            "/m/07jdr": 0.564906656742096,
+            "/m/01m2v": 0.0003172473516315222,
+            "/m/01yrx": 0.32562074065208435,
+            "/m/03qc9zr": 0.9560481309890747,
+            "/m/0912c9": 0.11763227730989456,
+            "/m/02mk9": 0.000305922090774402,
+            "/m/06mb1": 8.030629032873549e-07,
+            "/m/0d31p": 0.04843791201710701
+          }
+        },
+        {
+          "start_s": 4.0,
+          "end_s": 8.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.9909042716026306,
+            "/m/04rlf": 0.9478681087493896,
+            "/m/03kmc9": 0.925990104675293,
+            "/m/07jdr": 0.6296390295028687,
+            "/m/01m2v": 0.00039442634442821145,
+            "/m/01yrx": 0.3139714002609253,
+            "/m/03qc9zr": 0.9494016170501709,
+            "/m/0912c9": 0.3262578248977661,
+            "/m/02mk9": 0.00015538441948592663,
+            "/m/06mb1": 4.706982892344058e-08,
+            "/m/0d31p": 0.021265879273414612
+          }
+        },
+        {
+          "start_s": 6.0,
+          "end_s": 10.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.9928187727928162,
+            "/m/04rlf": 0.8967634439468384,
+            "/m/03kmc9": 0.8139324188232422,
+            "/m/07jdr": 0.616089940071106,
+            "/m/01m2v": 0.0009279984515160322,
+            "/m/01yrx": 0.6536597013473511,
+            "/m/03qc9zr": 0.9206672310829163,
+            "/m/0912c9": 0.2837390899658203,
+            "/m/02mk9": 0.0001716838014544919,
+            "/m/06mb1": 2.5788827429096273e-07,
+            "/m/0d31p": 0.009031991474330425
+          }
+        },
+        {
+          "start_s": 7.856,
+          "end_s": 11.856,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.9938428401947021,
+            "/m/04rlf": 0.8956177830696106,
+            "/m/03kmc9": 0.8607218265533447,
+            "/m/07jdr": 0.5779610276222229,
+            "/m/01m2v": 0.0003512369585223496,
+            "/m/01yrx": 0.5618162751197815,
+            "/m/03qc9zr": 0.9454737305641174,
+            "/m/0912c9": 0.3066028952598572,
+            "/m/02mk9": 0.00012171365960966796,
+            "/m/06mb1": 7.824129966138571e-08,
+            "/m/0d31p": 0.009656325913965702
+          }
+        }
+      ]
+    },
+    {
+      "recording_id": "QS50-020",
+      "user_supplied_horn_type": "truck horn",
+      "status": "success",
+      "duration_s": 12.264,
+      "baseline_horn_peak_score": 0.10280399024486542,
+      "baseline_horn_detected": false,
+      "trial_horn_peak_score": 0.1228707879781723,
+      "trial_horn_detected": false,
+      "horn_threshold_unchanged": 0.5000000000000001,
+      "trial_scan_ms": 109.91,
+      "non_horn_peak_max_abs_delta": 0.0,
+      "additional_detected_classes": [
+        {
+          "class_id": "/m/09x0r",
+          "class_name": "Speech"
+        },
+        {
+          "class_id": "/m/07jdr",
+          "class_name": "Train"
+        }
+      ],
+      "class_outputs": [
+        {
+          "class_id": "/m/09x0r",
+          "class_name": "Speech",
+          "peak_score": 0.9308291673660278,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/04rlf",
+          "class_name": "Music",
+          "peak_score": 0.5156874060630798,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/03kmc9",
+          "class_name": "Siren",
+          "peak_score": 0.8649107813835144,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/07jdr",
+          "class_name": "Train",
+          "peak_score": 0.9407077431678772,
+          "threshold": 0.9000000000000002,
+          "detected": true
+        },
+        {
+          "class_id": "/m/01m2v",
+          "class_name": "Computer keyboard",
+          "peak_score": 0.10553258657455444,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/01yrx",
+          "class_name": "Cat",
+          "peak_score": 0.6625452041625977,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/03qc9zr",
+          "class_name": "Screaming",
+          "peak_score": 0.8590819835662842,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/0912c9",
+          "class_name": "Vehicle horn, car horn, honking",
+          "peak_score": 0.1228707879781723,
+          "threshold": 0.5000000000000001,
+          "detected": false
+        },
+        {
+          "class_id": "/m/02mk9",
+          "class_name": "Engine",
+          "peak_score": 0.041986189782619476,
+          "threshold": 0.3500000000000001,
+          "detected": false
+        },
+        {
+          "class_id": "/m/06mb1",
+          "class_name": "Rain",
+          "peak_score": 0.04659118503332138,
+          "threshold": 0.9000000000000002,
+          "detected": false
+        },
+        {
+          "class_id": "/m/0d31p",
+          "class_name": "Vacuum cleaner",
+          "peak_score": 0.11558360606431961,
+          "threshold": 0.8000000000000002,
+          "detected": false
+        }
+      ],
+      "windows": [
+        {
+          "start_s": 0.0,
+          "end_s": 4.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.9308291673660278,
+            "/m/04rlf": 0.20723558962345123,
+            "/m/03kmc9": 0.8649107813835144,
+            "/m/07jdr": 0.9407077431678772,
+            "/m/01m2v": 0.07254821807146072,
+            "/m/01yrx": 0.6488403677940369,
+            "/m/03qc9zr": 0.8590819835662842,
+            "/m/0912c9": 0.053444791585206985,
+            "/m/02mk9": 0.0077758668921887875,
+            "/m/06mb1": 0.005260098725557327,
+            "/m/0d31p": 0.09487375617027283
+          }
+        },
+        {
+          "start_s": 2.0,
+          "end_s": 6.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.7619366645812988,
+            "/m/04rlf": 0.5156874060630798,
+            "/m/03kmc9": 0.6423812508583069,
+            "/m/07jdr": 0.911278247833252,
+            "/m/01m2v": 0.10553258657455444,
+            "/m/01yrx": 0.6625452041625977,
+            "/m/03qc9zr": 0.3287469148635864,
+            "/m/0912c9": 0.1228707879781723,
+            "/m/02mk9": 0.03708222880959511,
+            "/m/06mb1": 0.014379463158547878,
+            "/m/0d31p": 0.06682503968477249
+          }
+        },
+        {
+          "start_s": 4.0,
+          "end_s": 8.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.8624849319458008,
+            "/m/04rlf": 0.4402286410331726,
+            "/m/03kmc9": 0.5826026201248169,
+            "/m/07jdr": 0.9155997633934021,
+            "/m/01m2v": 0.03536106273531914,
+            "/m/01yrx": 0.4814692437648773,
+            "/m/03qc9zr": 0.5724159479141235,
+            "/m/0912c9": 0.09991177916526794,
+            "/m/02mk9": 0.011305863037705421,
+            "/m/06mb1": 0.0052040652371943,
+            "/m/0d31p": 0.11558360606431961
+          }
+        },
+        {
+          "start_s": 6.0,
+          "end_s": 10.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.757133424282074,
+            "/m/04rlf": 0.2691633999347687,
+            "/m/03kmc9": 0.5276101231575012,
+            "/m/07jdr": 0.9047765731811523,
+            "/m/01m2v": 0.07064607739448547,
+            "/m/01yrx": 0.6253958940505981,
+            "/m/03qc9zr": 0.45873042941093445,
+            "/m/0912c9": 0.06669895350933075,
+            "/m/02mk9": 0.041986189782619476,
+            "/m/06mb1": 0.04659118503332138,
+            "/m/0d31p": 0.11000651121139526
+          }
+        },
+        {
+          "start_s": 8.0,
+          "end_s": 12.0,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.8126596808433533,
+            "/m/04rlf": 0.44428080320358276,
+            "/m/03kmc9": 0.5443257689476013,
+            "/m/07jdr": 0.906731367111206,
+            "/m/01m2v": 0.0632963627576828,
+            "/m/01yrx": 0.6067428588867188,
+            "/m/03qc9zr": 0.3664854168891907,
+            "/m/0912c9": 0.11295158416032791,
+            "/m/02mk9": 0.02823640964925289,
+            "/m/06mb1": 0.011881588026881218,
+            "/m/0d31p": 0.07132934778928757
+          }
+        },
+        {
+          "start_s": 8.264,
+          "end_s": 12.264,
+          "scores_by_class_id": {
+            "/m/09x0r": 0.810448944568634,
+            "/m/04rlf": 0.4652036428451538,
+            "/m/03kmc9": 0.5342243909835815,
+            "/m/07jdr": 0.9027439951896667,
+            "/m/01m2v": 0.049851320683956146,
+            "/m/01yrx": 0.5557312369346619,
+            "/m/03qc9zr": 0.38937580585479736,
+            "/m/0912c9": 0.11290685087442398,
+            "/m/02mk9": 0.024148613214492798,
+            "/m/06mb1": 0.009028309024870396,
+            "/m/0d31p": 0.08089509606361389
+          }
+        }
+      ]
+    }
+  ]
+}

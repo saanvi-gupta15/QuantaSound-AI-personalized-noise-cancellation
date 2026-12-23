@@ -12,6 +12,7 @@ from scipy.io import wavfile
 
 from .features import resample_mono
 from .ground_truth import (CLARIFICATION_QUEUE, ROOT, INDEX, HISTORY, PILOT, STATES,
+                           REAL34_HISTORY, REAL34_REVIEW, build_real34_review_manifest,
                            append_clarification, append_event, append_pilot_annotation,
                            clarification_latest, clarification_progress,
                            clarification_report_rows, digest, latest_events,
@@ -244,6 +245,89 @@ def render_pilot():
                              "secondary_labels": ", ".join(row["secondary_labels"])})
         st.download_button("Download CSV", output.getvalue(),
                            file_name=f"{reviewer}_pilot_50.csv", mime="text/csv")
+
+
+def render_real34():
+    """Blind human review of the already-exposed 34-file diagnostic cohort."""
+    st.title("34-recording blind listening review")
+    st.caption("The queue hides filenames, supplied labels and model predictions. Your listening notes "
+               "are independent of the displayed predictions, but these recordings are already exposed "
+               "diagnostics and cannot become an untouched final test.")
+    try:
+        build_real34_review_manifest()
+    except (OSError, ValueError) as error:
+        st.error(f"Review queue unavailable: {error}")
+        return
+    reviewer = st.text_input("Stable reviewer ID", key="real34_reviewer_id").strip()
+    if not reviewer:
+        st.info("Enter your reviewer ID to begin or resume.")
+        return
+    items = rows(REAL34_REVIEW)
+    progress = pilot_progress(reviewer, pilot_path=REAL34_REVIEW, history_path=REAL34_HISTORY)
+    st.progress(progress["completed"] / progress["total"],
+                text=f"{progress['completed']}/{progress['total']} reviewed")
+    previous = pilot_latest(reviewer, REAL34_HISTORY)
+    choices = (["Next unreviewed recording"] if progress["pending"] else []) + [
+        item["review_id"] for item in progress["completed_items"]]
+    generation = st.session_state.get("real34_selection_generation", 0)
+    selected = st.selectbox("Continue or correct a previous review", choices,
+                            key=f"real34_selection_{generation}")
+    review_id = progress["next_review_id"] if selected == "Next unreviewed recording" else selected
+    item = next(row for row in items if row["review_id"] == review_id)
+    prior = previous.get(review_id)
+    st.write(f"Review {item['pilot_order']}/34 · {review_id}")
+    try:
+        if digest(ROOT / item["audio_path"]) != item["audio_sha256"]:
+            raise ValueError("Audio hash changed after queue creation")
+        _, audio = _crop(item)
+        st.audio(audio, format="audio/wav")
+    except (OSError, ValueError) as error:
+        st.error(f"Audio unavailable: {error}")
+        return
+    if prior:
+        st.caption(f"Revision {prior['revision']} was saved at {prior['created_at_utc']}. "
+                   "A correction appends a new event and preserves the earlier one.")
+    old_intervals = prior.get("sound_intervals", []) if prior else []
+    lines = "\n".join(f"{entry['label']}, {entry['start_s']}, {entry['end_s']}" for entry in old_intervals)
+    with st.form(f"real34_review_{review_id}_{generation}"):
+        main = st.text_input("Main sound in your own words (or Unknown)",
+                             value=prior["main_label"] if prior else "")
+        other = st.text_input("Other audible sounds, comma-separated (optional)",
+                              value=", ".join(prior["secondary_labels"]) if prior else "")
+        intervals_text = st.text_area(
+            "Approximate sound times (optional): one line per sound as label, start seconds, end seconds",
+            value=lines, placeholder="siren, 1.2, 6.5\nrain, 0, 9.8")
+        saw = st.checkbox("I had seen model predictions for this recording before listening",
+                          value=prior["predictions_viewed_before_review"] if prior else False)
+        submitted = st.form_submit_button("Save correction" if prior else "Submit and next", type="primary")
+    if submitted:
+        try:
+            intervals = []
+            for line in intervals_text.splitlines():
+                if not line.strip():
+                    continue
+                parts = [part.strip() for part in line.split(",")]
+                if len(parts) != 3:
+                    raise ValueError("Each sound-time line needs label, start seconds, end seconds")
+                intervals.append({"label": parts[0], "start_s": float(parts[1]), "end_s": float(parts[2])})
+            append_pilot_annotation(review_id, reviewer, main,
+                                    [part.strip() for part in other.split(",") if part.strip()],
+                                    predictions_viewed_before_review=saw,
+                                    pilot_path=REAL34_REVIEW, history_path=REAL34_HISTORY,
+                                    sound_intervals=intervals)
+        except (ValueError, TypeError) as error:
+            st.error(str(error))
+            return
+        st.session_state["real34_selection_generation"] = generation + 1
+        st.session_state["real34_just_saved"] = review_id
+        st.rerun()
+    if st.session_state.get("real34_just_saved"):
+        st.success(f"Saved {st.session_state.pop('real34_just_saved')} in append-only history.")
+    if not progress["pending"]:
+        exported = pilot_export_rows(reviewer, pilot_path=REAL34_REVIEW, history_path=REAL34_HISTORY)
+        st.download_button("Download your review JSONL",
+                           "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in exported),
+                           file_name=f"{reviewer}_real34_review.jsonl", mime="application/jsonl")
 
 
 def render():

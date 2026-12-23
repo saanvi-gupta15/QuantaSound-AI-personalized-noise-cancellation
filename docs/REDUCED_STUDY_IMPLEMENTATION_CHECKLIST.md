@@ -1,5 +1,7 @@
 # Reduced 50-recording study: implementation checklist
 
+**Historical checklist.** The active 34-file diagnostic scope is `REAL_WORLD_34_DIAGNOSTIC_PROTOCOL_V1.md`. The prospective steps below were not completed for the already-exposed 34-file cohort.
+
 1. **Distribute** `VOLUNTEER_RECORDING_GUIDE.md` and assign the 50 coded slots using a private working copy of `RECORDING_ASSIGNMENT_TRACKER_V1.csv` under ignored `data/raw/real_collection_50_v1/`. Keep the tracked template blank. Share capture aims privately with collectors; do not show aims to reviewers. Confirm safe access and consent/permission.
 2. **Collect** new, unedited originals and metadata. Use distinct source events and sessions. Keep audio and private consent details outside Git. The 50 slots are a target for **eligible** recordings, not a file-count goal.
 3. **Intake before predictions:** verify format/playback, duration, SHA-256, privacy, required metadata, unique source/session/event, and nonoverlap with historical data and the pilot. Log failures and replacement IDs; retain failed originals. The old 110-slot WAV audit does not validate this new roster or native M4A.

@@ -1,0 +1,135 @@
+{
+  "status": "trained_trial_rejected_on_validation",
+  "candidate_deployed": false,
+  "base_checkpoint_sha256": "cf42243a90357ede89787ee8ecae0e522185657cf7eaa7e53046177dbb052c38",
+  "trial_checkpoint_sha256": "b07170d95334d35f48111c9b0d5dd8e9d1d0427fedd85e72539760a7b80e9b73",
+  "trial_checkpoint": "artifacts\\horn_lastblock_v1\\eleven_class_horn_lastblock_rejected_trial.pt",
+  "qs50_used_for_training_or_selection": false,
+  "test_features_or_predictions_used": false,
+  "thresholds_unchanged": true,
+  "train_positive_horn_rows": 28,
+  "train_known_negative_horn_rows": 1288,
+  "base_validation": {
+    "horn": {
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4,
+      "support": 8,
+      "average_precision": 0.37112558777429466,
+      "confusion_matrix": {
+        "tn": 246,
+        "fp": 0,
+        "fn": 6,
+        "tp": 2
+      }
+    },
+    "micro_f1": 0.484593837535014,
+    "macro_f1": 0.4919697689370194
+  },
+  "selected_validation": {
+    "epoch": 4,
+    "train_loss": 0.8623405553400516,
+    "horn": {
+      "precision": 0.175,
+      "recall": 0.875,
+      "f1": 0.2916666666666667,
+      "support": 8,
+      "average_precision": 0.25244673050379574,
+      "confusion_matrix": {
+        "tn": 213,
+        "fp": 33,
+        "fn": 1,
+        "tp": 7
+      }
+    },
+    "micro_f1": 0.49230769230769234,
+    "macro_f1": 0.45393276260206983,
+    "mean_average_precision": 0.5131940975247672
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.9199854999780654,
+      "horn": {
+        "precision": 0.14285714285714285,
+        "recall": 0.25,
+        "f1": 0.18181818181818182,
+        "support": 8,
+        "average_precision": 0.3741182302170205,
+        "confusion_matrix": {
+          "tn": 234,
+          "fp": 12,
+          "fn": 6,
+          "tp": 2
+        }
+      },
+      "micro_f1": 0.47592067988668557,
+      "macro_f1": 0.44597666897544225,
+      "mean_average_precision": 0.5089167790460757
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.8261098548769951,
+      "horn": {
+        "precision": 0.19047619047619047,
+        "recall": 0.5,
+        "f1": 0.27586206896551724,
+        "support": 8,
+        "average_precision": 0.34200216144149964,
+        "confusion_matrix": {
+          "tn": 229,
+          "fp": 17,
+          "fn": 4,
+          "tp": 4
+        }
+      },
+      "micro_f1": 0.4942857142857143,
+      "macro_f1": 0.47345349865189607,
+      "mean_average_precision": 0.5062464906492896
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.8566823959350586,
+      "horn": {
+        "precision": 0.16666666666666666,
+        "recall": 0.875,
+        "f1": 0.28,
+        "support": 8,
+        "average_precision": 0.25425048230754754,
+        "confusion_matrix": {
+          "tn": 211,
+          "fp": 35,
+          "fn": 1,
+          "tp": 7
+        }
+      },
+      "micro_f1": 0.48032564450474896,
+      "macro_f1": 0.4460038948521712,
+      "mean_average_precision": 0.5080748811741558
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.8623405553400516,
+      "horn": {
+        "precision": 0.175,
+        "recall": 0.875,
+        "f1": 0.2916666666666667,
+        "support": 8,
+        "average_precision": 0.25244673050379574,
+        "confusion_matrix": {
+          "tn": 213,
+          "fp": 33,
+          "fn": 1,
+          "tp": 7
+        }
+      },
+      "micro_f1": 0.49230769230769234,
+      "macro_f1": 0.45393276260206983,
+      "mean_average_precision": 0.5131940975247672
+    }
+  ],
+  "validation_gate_passed": false,
+  "cpu_seconds": 103.057,
+  "peak_process_rss_mb": 537.2,
+  "note": "Existing four-block CNN; first three blocks frozen, last block and classifier continued on train only; validation selects epoch. Source labels are weak."
+}

@@ -1,0 +1,21 @@
+recording_id,horn_type,profile,vehicle_horn_detected,vehicle_horn_peak_score,vehicle_horn_threshold,additional_detected_count,scan_ms,max_absolute_class_score_delta,any_detection_changed
+QS50-011,single honk,broad,False,0.024026812985539436,0.1,0,229.908,0.0,False
+QS50-011,single honk,focused,False,0.12452974915504456,0.5000000000000001,4,52.522,0.0,False
+QS50-012,short car horn,broad,False,0.021318817511200905,0.1,0,56.384,0.0,False
+QS50-012,short car horn,focused,False,0.14163358509540558,0.5000000000000001,2,58.938,0.0,False
+QS50-013,multiple honk,broad,False,0.09378858655691147,0.1,1,58.382,0.0,False
+QS50-013,multiple honk,focused,False,0.43302586674690247,0.5000000000000001,2,58.158,0.0,False
+QS50-014,motorcycle horn,broad,False,0.012635491788387299,0.1,0,59.66,0.0,False
+QS50-014,motorcycle horn,focused,False,0.12982586026191711,0.5000000000000001,3,83.603,0.0,False
+QS50-015,auto rickshaw hornn,broad,False,0.05681715905666351,0.1,1,60.137,0.0,False
+QS50-015,auto rickshaw hornn,focused,False,0.3482902944087982,0.5000000000000001,4,57.718,0.0,False
+QS50-016,multiple car horn,broad,True,0.1274653524160385,0.1,2,60.124,0.0,False
+QS50-016,multiple car horn,focused,False,0.39518672227859497,0.5000000000000001,4,54.267,0.0,False
+QS50-017,long car horn,broad,True,0.10540807992219925,0.1,2,46.911,0.0,False
+QS50-017,long car horn,focused,True,0.5492856502532959,0.5000000000000001,5,45.511,0.0,False
+QS50-018,distant car horn,broad,False,0.019696636125445366,0.1,0,59.034,0.0,False
+QS50-018,distant car horn,focused,False,0.24696259200572968,0.5000000000000001,4,59.061,0.0,False
+QS50-019,bus horn,broad,False,0.010581710375845432,0.1,3,61.107,0.0,False
+QS50-019,bus horn,focused,False,0.24678047001361847,0.5000000000000001,4,59.468,0.0,False
+QS50-020,truck horn,broad,False,0.03034955821931362,0.1,0,72.993,0.0,False
+QS50-020,truck horn,focused,False,0.10280399024486542,0.5000000000000001,2,69.767,0.0,False

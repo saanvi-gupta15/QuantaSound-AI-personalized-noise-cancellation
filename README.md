@@ -2,6 +2,8 @@
 
 QuantaSound is a research prototype combining broad multi-label environmental sound recognition, personalized adaptive audio processing, and a simulated QAOA configuration optimizer. This repository is being implemented in three Saanvi work blocks: (1) taxonomy and dataset foundation, (2) custom model and training/evaluation pipeline, and (3) inference, integration, and Environmental Intelligence interface.
 
+**Current ML handoff:** see [the integration API and fixture guide](docs/FINAL_ML_INTEGRATION_HANDOVER.md), [the 34-recording diagnostic protocol](docs/REAL_WORLD_34_DIAGNOSTIC_PROTOCOL_V1.md), [results and exports](docs/real_audio_34_v1/README.md), [blind review instructions](docs/REAL_WORLD_34_REVIEW_HANDOFF.md), and [completion status](docs/ML_34_COHORT_COMPLETION_STATUS.md). The earlier 50- and 110-recording plans remain historical. The 34 supplied recordings have already been exposed to model predictions and are not an untouched final test. Raw user audio is local and excluded from Git; the reports and hash roster are shareable without it.
+
 ## Model built from scratch
 
 The classification models are implemented in PyTorch, initialized with random weights, and trained on licensed/available audio data. **No pretrained model, pretrained weights, model API, imported embeddings, or internet-hosted inference is used as the project classifier.** Publicly available datasets and label metadata may be used as training/evaluation data after license and provenance review; this is distinct from importing a pretrained model. The AudioSet taxonomy files in `data/taxonomy/` define labels only.

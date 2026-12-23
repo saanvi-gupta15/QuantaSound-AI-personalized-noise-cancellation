@@ -1,5 +1,7 @@
 # QuantaSound volunteer recording guide (50-recording study)
 
+**Historical guide for the inactive 50-slot plan.** The current 34-file diagnostic cohort is described in `REAL_WORLD_34_DIAGNOSTIC_PROTOCOL_V1.md`; no further recordings are required for that diagnostic scope.
+
 Thank you for helping with a small research study. A coordinator will give you a coded slot ID such as `QS50-021` and a capture **aim**. The aim is not the true label: independent listeners decide what is actually audible. Please record a **new real acoustic scene** with your phone. Do not play a dataset clip, video, synthetic mixture or another recording through a speaker.
 
 ## What to capture
