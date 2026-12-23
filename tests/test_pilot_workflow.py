@@ -21,6 +21,15 @@ SCHEMA = json.loads((ROOT / "data/schemas/pilot_annotation_event_v1.schema.json"
 
 
 class PilotWorkflowTests(unittest.TestCase):
+    def test_resampled_pilot_crop_obeys_audio_packet_range(self):
+        from src.quantasound.contracts import AudioPacket
+        item = next(row for row in ground_truth.rows(ground_truth.PILOT)
+                    if row["review_id"] == "freesound:76831::1-76831-E-42.wav")
+        crop, playable = review_ui._crop(item)
+        self.assertTrue(playable.startswith(b"RIFF"))
+        self.assertLessEqual(float(abs(crop).max()), 1.0)
+        AudioPacket.from_array(crop, 16000, "pilot_exact_crop", item["review_id"])
+
     def test_streamlit_submit_advances_and_resumes_without_live_history(self):
         with tempfile.TemporaryDirectory() as folder:
             history = Path(folder) / "history.jsonl"

@@ -32,6 +32,9 @@ def _crop(item):
     crop = mono[start:start + count]
     if len(crop) < count:
         crop = np.pad(crop, (0, count - len(crop)))
+    # Resampling can overshoot full scale. Keep the analysis crop inside the
+    # AudioPacket contract, just as the playback WAV already does.
+    crop = np.clip(crop, -1.0, 1.0)
     buffer = io.BytesIO()
     wavfile.write(buffer, 16000, np.clip(crop * 32767, -32768, 32767).astype(np.int16))
     return crop, buffer.getvalue()
