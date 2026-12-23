@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:quantasound:pilot-label-clarification-event:1.0",
+  "title": "Append-only free-text pilot label clarification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "kind", "event_id", "clarification_id", "review_id",
+    "recording_id", "reviewer_id", "created_at_utc", "original_annotation_event_id",
+    "original_main_label", "decision", "class_id", "class_name", "proposed_label",
+    "notes", "predictions_viewed_before_decision", "revision", "supersedes_event_id", "source"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "kind": {"const": "pilot_label_clarification"},
+    "event_id": {"type": "string", "minLength": 1},
+    "clarification_id": {"type": "string", "minLength": 1},
+    "review_id": {"type": "string", "minLength": 1},
+    "recording_id": {"type": "string", "minLength": 1},
+    "reviewer_id": {"type": "string", "minLength": 1},
+    "created_at_utc": {"type": "string", "format": "date-time"},
+    "original_annotation_event_id": {"type": "string", "minLength": 1},
+    "original_main_label": {"type": "string", "minLength": 1},
+    "decision": {"enum": ["matched", "unresolved", "excluded"]},
+    "class_id": {"type": ["string", "null"]},
+    "class_name": {"type": ["string", "null"]},
+    "proposed_label": {"type": ["string", "null"]},
+    "notes": {"type": "string"},
+    "predictions_viewed_before_decision": {"type": "boolean"},
+    "revision": {"type": "integer", "minimum": 1},
+    "supersedes_event_id": {"type": ["string", "null"]},
+    "source": {"const": "human_clarification"}
+  },
+  "allOf": [
+    {"if": {"properties": {"decision": {"const": "matched"}}},
+     "then": {"properties": {"class_id": {"type": "string"}, "class_name": {"type": "string"},
+                            "proposed_label": {"type": "null"}}}},
+    {"if": {"properties": {"decision": {"enum": ["unresolved", "excluded"]}}},
+     "then": {"properties": {"class_id": {"type": "null"}, "class_name": {"type": "null"}}}}
+  ]
+}

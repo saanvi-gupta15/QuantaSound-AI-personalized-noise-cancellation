@@ -7,10 +7,14 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from src.quantasound.ground_truth import (INDEX, HISTORY, KNOWN, PILOT, ROOT,
-                                          build_pilot_manifest, build_review_manifest,
-                                          digest, export_ground_truth, latest_events,
-                                          pilot_export_rows, pilot_progress, rows, status_report)
+from src.quantasound.ground_truth import (CLARIFICATION_HISTORY, CLARIFICATION_QUEUE,
+                                          INDEX, HISTORY, KNOWN, PILOT, ROOT,
+                                          build_clarification_queue, build_pilot_manifest,
+                                          build_review_manifest, clarification_progress,
+                                          clarification_report_rows, digest,
+                                          export_ground_truth, latest_events,
+                                          pilot_export_rows, pilot_progress, rows,
+                                          status_report, taxonomy_name_index)
 
 
 def pilot_export(reviewer: str, output: Path, *, pilot_path: Path = PILOT,
@@ -41,28 +45,43 @@ def _name_index(profile: str):
     from src.quantasound.service import get_profile_bundle
     _, checkpoint, _, _ = get_profile_bundle(profile)
     trained = set(checkpoint["trained_class_ids"])
-    with (ROOT / "data/taxonomy/quantasound_taxonomy.csv").open(encoding="utf-8", newline="") as stream:
-        taxonomy = list(csv.DictReader(stream))
-    names = {}
-    ambiguous = set()
-    for row in taxonomy:
-        for name in (row["display_name"], row["display_name"].split(",")[0]):
-            key = name.casefold().strip()
-            if key in names and names[key] != row["class_id"]:
-                ambiguous.add(key)
-            else:
-                names[key] = row["class_id"]
-    for key in ambiguous:
-        names.pop(key, None)
-    aliases = {"keyboard": "Computer keyboard", "typing": "Computer keyboard",
-               "scream": "Screaming", "horn": "Vehicle horn, car horn, honking",
-               "vacuum": "Vacuum cleaner", "bird": "Bird vocalization, bird call, bird song"}
-    for alias, canonical in aliases.items():
-        match = next((row["class_id"] for row in taxonomy
-                      if row["display_name"] == canonical), None)
-        if match:
-            names[alias] = match
-    return names, trained
+    return taxonomy_name_index(), trained
+
+
+def clarification_report(reviewer: str, output: Path, *,
+                         queue_path: Path = CLARIFICATION_QUEUE,
+                         history_path: Path = CLARIFICATION_HISTORY):
+    selected = clarification_report_rows(reviewer, queue_path=queue_path,
+                                         history_path=history_path)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    jsonl = output.with_suffix(".jsonl")
+    csv_path = output.with_suffix(".csv")
+    summary_path = output.with_suffix(".summary.json")
+    jsonl.write_text("".join(json.dumps(item, ensure_ascii=False, sort_keys=True) + "\n"
+                             for item in selected), encoding="utf-8")
+    if selected:
+        fields = [key for key in selected[0] if key != "original_secondary_labels"]
+        fields.append("original_secondary_labels")
+        with csv_path.open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=fields)
+            writer.writeheader()
+            for item in selected:
+                writer.writerow({**{key: item[key] for key in fields
+                                    if key != "original_secondary_labels"},
+                                 "original_secondary_labels": ", ".join(item["original_secondary_labels"])})
+    counts = Counter(item["decision"] for item in selected)
+    summary = {"schema_version": "1.0", "reviewer_id": reviewer,
+               "queue_size": len(selected), "decision_counts": dict(counts),
+               "complete": len(selected) == 22 and counts["pending"] == 0,
+               "queue_sha256": digest(queue_path),
+               "clarification_history_sha256": digest(history_path) if history_path.exists() else None,
+               "original_annotation_history_sha256_at_queue_creation": (
+                   selected[0]["annotation_history_sha256_at_creation"] if selected else None),
+               "jsonl": str(jsonl), "csv": str(csv_path),
+               "note": "Single-reviewer clarification only; original annotations and model predictions are unchanged."}
+    summary_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    summary["summary_json"] = str(summary_path)
+    return summary
 
 
 def pilot_compare(reviewer: str, profile: str, output: Path, *,
@@ -188,7 +207,8 @@ def leakage():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["init", "status", "agreement", "leakage", "export-draft", "freeze",
-                                           "pilot-init", "pilot-status", "pilot-export", "pilot-compare"])
+                                           "pilot-init", "pilot-status", "pilot-export", "pilot-compare",
+                                           "pilot-clarify-init", "pilot-clarify-status", "pilot-clarify-report"])
     parser.add_argument("--output", type=Path)
     parser.add_argument("--reviewer", type=str, help="Stable reviewer ID for pilot actions")
     parser.add_argument("--profile", choices=["broad", "focused"], default="broad")
@@ -205,6 +225,13 @@ def main():
                 result = {key: progress[key] for key in ("total", "completed", "pending", "next_review_id")}
             elif args.action == "pilot-export":
                 result = pilot_export(reviewer, args.output or ROOT / "artifacts/pilot_50/annotations")
+            elif args.action == "pilot-clarify-init":
+                result = build_clarification_queue(reviewer)
+            elif args.action == "pilot-clarify-status":
+                progress = clarification_progress(reviewer)
+                result = {key: progress[key] for key in ("total", "completed", "pending", "next_clarification_id")}
+            elif args.action == "pilot-clarify-report":
+                result = clarification_report(reviewer, args.output or ROOT / "artifacts/pilot_50/clarification_mapping")
             else:
                 result = pilot_compare(reviewer, args.profile,
                                        args.output or ROOT / f"artifacts/pilot_50/comparison_{args.profile}")

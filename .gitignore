@@ -10,6 +10,8 @@ data/generated/
 data/processed/
 
 data/manifests/ground_truth_v1/annotation_history_v1.jsonl
+data/manifests/ground_truth_v1/pilot_50_clarification_queue_v1.jsonl
+data/manifests/ground_truth_v1/pilot_50_clarification_history_v1.jsonl
 data/manifests/ground_truth_v1/ground_truth_*.jsonl
 data/manifests/ground_truth_v1/ground_truth_*.meta.json
 data/manifests/real_collection_v1/recording_log.csv

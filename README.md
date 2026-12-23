@@ -152,6 +152,8 @@ plan is in [`docs/REAL_COLLECTION_PROTOCOL_V1.md`](docs/REAL_COLLECTION_PROTOCOL
 For a faster first pass, the [50-recording free-text pilot](docs/PILOT_50_ANNOTATION.md)
 uses the same append-only history. Run `python -m scripts.ground_truth_workflow pilot-init`,
 then `python -m streamlit run app.py` and choose **50-Recording Pilot**.
+The [22-label clarification step](docs/PILOT_50_CLARIFICATION.md) uses the same
+pilot page and a separate append-only decision history.
 The research evidence and remaining human tasks are recorded in
 [`docs/RESEARCH_EVIDENCE_READINESS_V1.md`](docs/RESEARCH_EVIDENCE_READINESS_V1.md).
 No crop or new-session recording is currently human-adjudicated.

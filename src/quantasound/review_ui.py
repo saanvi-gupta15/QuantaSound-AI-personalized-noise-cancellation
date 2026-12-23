@@ -11,9 +11,12 @@ import streamlit as st
 from scipy.io import wavfile
 
 from .features import resample_mono
-from .ground_truth import (ROOT, INDEX, HISTORY, PILOT, STATES, append_event,
-                           append_pilot_annotation, latest_events, pilot_export_rows,
-                           pilot_latest, pilot_progress, rows, status_report)
+from .ground_truth import (CLARIFICATION_QUEUE, ROOT, INDEX, HISTORY, PILOT, STATES,
+                           append_clarification, append_event, append_pilot_annotation,
+                           clarification_latest, clarification_progress,
+                           clarification_report_rows, digest, latest_events,
+                           pilot_export_rows, pilot_latest, pilot_progress, rows,
+                           status_report, suggest_taxonomy_classes, taxonomy_rows)
 from .inference import load_model, predict_for_processing
 
 
@@ -44,6 +47,117 @@ def rows_history(review_id):
     return [event for event in rows(HISTORY) if event["review_id"] == review_id]
 
 
+def render_pilot_clarification(reviewer: str):
+    st.subheader("Clarify the 22 unmapped main labels")
+    st.caption("Listen to the same exact crop. Taxonomy suggestions come from words in your annotation, "
+               "not from a model. No model predictions or scores appear on this page.")
+    if not CLARIFICATION_QUEUE.exists():
+        st.error("Run python -m scripts.ground_truth_workflow pilot-clarify-init --reviewer SG first.")
+        return
+    queue = rows(CLARIFICATION_QUEUE)
+    if not queue or queue[0]["reviewer_id"] != reviewer:
+        st.error("Use the reviewer ID that created this frozen clarification queue.")
+        return
+    progress = clarification_progress(reviewer)
+    st.progress(progress["completed"] / progress["total"],
+                text=f"{progress['completed']}/{progress['total']} clarified")
+    previous = clarification_latest(reviewer)
+    options = (["Next undecided label"] if progress["pending"] else []) + [
+        item["clarification_id"] for item in queue]
+    generation = st.session_state.get("clarification_selection_generation", 0)
+    selection = st.selectbox(
+        "Continue or revisit a clarification", options,
+        format_func=lambda value: (value if value == "Next undecided label" else
+                                   next(f"{item['queue_order']:02d}/22 · {item['recording_id']}"
+                                        for item in queue if item["clarification_id"] == value)),
+        key=f"clarification_selection_{generation}")
+    clarification_id = (progress["next_clarification_id"] if selection == "Next undecided label"
+                        else selection)
+    item = next(item for item in queue if item["clarification_id"] == clarification_id)
+    prior = previous.get(clarification_id)
+    st.write(f"Recording {item['queue_order']}/22 · {item['recording_id']}")
+    st.write(f"**Your original main label:** {item['original_main_label']}")
+    if item["original_secondary_labels"]:
+        st.write("**Your original other sounds:** " + ", ".join(item["original_secondary_labels"]))
+    try:
+        if digest(ROOT / item["audio_path"]) != item["audio_sha256"]:
+            raise ValueError("Source audio hash changed since the pilot")
+        _, wav_bytes = _crop(item)
+        st.audio(wav_bytes, format="audio/wav")
+    except (OSError, ValueError) as error:
+        st.error(f"Audio unavailable: {error}")
+        return
+    suggestions = suggest_taxonomy_classes(item["original_main_label"])
+    st.write("**Potential taxonomy matches from wording (not selected):**")
+    st.write([f"{row['display_name']} · {row['class_id']}" for row in suggestions]
+             if suggestions else "No direct word match; search the full taxonomy below.")
+    taxonomy = taxonomy_rows()
+    by_id = {row["class_id"]: row["display_name"] for row in taxonomy}
+    suggested_ids = [row["class_id"] for row in suggestions]
+    all_ids = suggested_ids + [row["class_id"] for row in taxonomy
+                               if row["class_id"] not in suggested_ids]
+    decision_options = ["Choose a decision", "Match an existing taxonomy class",
+                        "Propose a different class name", "Leave unresolved",
+                        "Exclude from class mapping"]
+    prior_choice = ("Match an existing taxonomy class" if prior and prior["decision"] == "matched" else
+                    "Propose a different class name" if prior and prior["proposed_label"] else
+                    "Exclude from class mapping" if prior and prior["decision"] == "excluded" else
+                    "Leave unresolved" if prior else "Choose a decision")
+    if prior:
+        st.caption(f"Revision {prior['revision']} saved at {prior['created_at_utc']}. "
+                   "A new submission preserves that earlier decision.")
+    with st.form(f"pilot_clarification_{clarification_id}_{generation}"):
+        choice = st.selectbox("Your decision", decision_options,
+                              index=decision_options.index(prior_choice))
+        class_choices = [None] + all_ids
+        selected_class = st.selectbox(
+            "Existing taxonomy class (type a name or ID to search)", class_choices,
+            index=class_choices.index(prior["class_id"]) if prior and prior["class_id"] else 0,
+            format_func=lambda cid: "No class selected" if cid is None else f"{by_id[cid]} · {cid}")
+        proposed = st.text_input("Different class name, if the taxonomy has no suitable class",
+                                 value=prior["proposed_label"] or "" if prior else "")
+        notes = st.text_area("Reason or uncertainty (required only for exclusion)",
+                             value=prior["notes"] if prior else "")
+        saw_predictions = st.checkbox(
+            "I had seen model predictions for this recording before this clarification",
+            value=prior["predictions_viewed_before_decision"] if prior else False)
+        submitted = st.form_submit_button("Save correction" if prior else "Save and next", type="primary")
+    if submitted:
+        decision = {"Match an existing taxonomy class": "matched",
+                    "Propose a different class name": "unresolved",
+                    "Leave unresolved": "unresolved",
+                    "Exclude from class mapping": "excluded"}.get(choice)
+        if decision is None:
+            st.error("Choose a decision before saving.")
+            return
+        if choice == "Propose a different class name" and not proposed.strip():
+            st.error("Enter your proposed class name, or choose Leave unresolved.")
+            return
+        if choice != "Propose a different class name" and proposed.strip():
+            st.error("Clear the different-class field unless you are proposing a new class.")
+            return
+        try:
+            append_clarification(clarification_id, reviewer, decision,
+                                 class_id=selected_class if decision == "matched" else None,
+                                 proposed_label=proposed, notes=notes,
+                                 predictions_viewed_before_decision=saw_predictions)
+        except (ValueError, TypeError) as error:
+            st.error(str(error))
+            return
+        st.session_state["clarification_selection_generation"] = generation + 1
+        st.session_state["clarification_just_saved"] = item["recording_id"]
+        st.rerun()
+    if st.session_state.get("clarification_just_saved"):
+        st.success(f"Saved {st.session_state.pop('clarification_just_saved')} to separate append-only history.")
+    if progress["pending"] == 0:
+        st.success("All 22 decisions recorded. Generate the mapping report with: "
+                   f"python -m scripts.ground_truth_workflow pilot-clarify-report --reviewer {reviewer}")
+        report_rows = clarification_report_rows(reviewer)
+        st.download_button("Download mapping JSONL", "".join(
+            json.dumps(row, ensure_ascii=False) + "\n" for row in report_rows),
+            file_name=f"{reviewer}_clarification_mapping.jsonl", mime="application/jsonl")
+
+
 def render_pilot():
     st.title("50-recording listening pilot")
     st.caption("Listen first and write your own words. No dataset tags or model predictions are shown here. "
@@ -56,6 +170,10 @@ def render_pilot():
                              placeholder="Use the same ID each time to resume").strip()
     if not reviewer:
         st.info("Enter your stable reviewer ID to begin or resume.")
+        return
+    task = st.radio("Pilot task", ["Listen / annotate 50", "Clarify 22 main labels"], horizontal=True)
+    if task == "Clarify 22 main labels":
+        render_pilot_clarification(reviewer)
         return
     progress = pilot_progress(reviewer)
     st.progress(progress["completed"] / progress["total"],

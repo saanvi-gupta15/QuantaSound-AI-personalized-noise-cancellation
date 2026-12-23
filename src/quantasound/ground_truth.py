@@ -4,6 +4,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import re
 import threading
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -17,6 +18,8 @@ TAXONOMY = ROOT / "data/taxonomy/eleven_class_taxonomy_v1.csv"
 INDEX = ROOT / "data/manifests/ground_truth_v1/review_manifest_v1.jsonl"
 HISTORY = ROOT / "data/manifests/ground_truth_v1/annotation_history_v1.jsonl"
 PILOT = ROOT / "data/manifests/ground_truth_v1/pilot_50_manifest_v1.jsonl"
+CLARIFICATION_QUEUE = ROOT / "data/manifests/ground_truth_v1/pilot_50_clarification_queue_v1.jsonl"
+CLARIFICATION_HISTORY = ROOT / "data/manifests/ground_truth_v1/pilot_50_clarification_history_v1.jsonl"
 PROTOCOL = ROOT / "data/manifests/ground_truth_v1/evaluation_protocol_v1.json"
 _WRITE_LOCK = threading.Lock()
 STATES = {"definitely_present", "definitely_absent", "uncertain", "inaudible_or_ambiguous", "not_assessable"}
@@ -380,3 +383,177 @@ def pilot_export_rows(reviewer_id: str, *, pilot_path: Path = PILOT,
                        "annotation_status": "pilot_single_review_unverified",
                        "final_labels": None})
     return output
+
+
+def taxonomy_rows():
+    with (ROOT / "data/taxonomy/quantasound_taxonomy.csv").open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def taxonomy_name_index():
+    """Use the exact conservative free-text mapping used by pilot comparison."""
+    taxonomy = taxonomy_rows()
+    names = {}
+    ambiguous = set()
+    for row in taxonomy:
+        for name in (row["display_name"], row["display_name"].split(",")[0]):
+            key = name.casefold().strip()
+            if key in names and names[key] != row["class_id"]:
+                ambiguous.add(key)
+            else:
+                names[key] = row["class_id"]
+    for key in ambiguous:
+        names.pop(key, None)
+    aliases = {"keyboard": "Computer keyboard", "typing": "Computer keyboard",
+               "scream": "Screaming", "horn": "Vehicle horn, car horn, honking",
+               "vacuum": "Vacuum cleaner", "bird": "Bird vocalization, bird call, bird song"}
+    for alias, canonical in aliases.items():
+        match = next((row["class_id"] for row in taxonomy
+                      if row["display_name"] == canonical), None)
+        if match:
+            names[alias] = match
+    return names
+
+
+def suggest_taxonomy_classes(wording: str, limit: int = 6):
+    """Lexical suggestions only; never create a clarification decision."""
+    stop = {"a", "an", "the", "and", "or", "in", "of", "low", "loud", "slow",
+            "multiple", "echoed", "running", "machine", "machinery"}
+    tokens = set(re.findall(r"[a-z0-9]+", wording.casefold())) - stop
+    ranked = []
+    for row in taxonomy_rows():
+        name = row["display_name"].casefold()
+        name_tokens = set(re.findall(r"[a-z0-9]+", name))
+        shared = tokens & name_tokens
+        prefix_matches = {token for token in tokens - shared if len(token) >= 5
+                          and any(len(candidate) >= 5 and token[:5] == candidate[:5]
+                                  for candidate in name_tokens)}
+        if shared or prefix_matches:
+            ranked.append((len(shared) * 2 + len(prefix_matches), len(shared),
+                           row["display_name"], row))
+    ranked.sort(key=lambda value: (-value[0], -value[1], len(value[2]), value[2]))
+    return [row for _, _, _, row in ranked[:limit]]
+
+
+def build_clarification_queue(reviewer_id: str, *, queue_path: Path = CLARIFICATION_QUEUE,
+                              pilot_path: Path = PILOT, history_path: Path = HISTORY):
+    """Freeze original wording and audio references without touching annotations."""
+    reviewer_id = reviewer_id.strip()
+    if not reviewer_id:
+        raise ValueError("Reviewer ID is required")
+    pilot_items = rows(pilot_path)
+    annotations = pilot_export_rows(reviewer_id, pilot_path=pilot_path,
+                                    history_path=history_path)
+    if len(pilot_items) != 50 or len(annotations) != 50:
+        raise ValueError("Clarification requires all 50 original pilot annotations")
+    names = taxonomy_name_index()
+    selected = [item for item in annotations if item["main_label"] != "Unknown"
+                and names.get(item["main_label"].casefold().strip()) is None]
+    if len(selected) != 22:
+        raise ValueError(f"Expected the completed pilot's 22 unmapped main labels; found {len(selected)}")
+    queue = [{"schema_version": "1.0", "clarification_id": f"{PILOT_ID}:main:{item['review_id']}",
+              "queue_order": index + 1, "pilot_id": PILOT_ID,
+              "reviewer_id": reviewer_id, "review_id": item["review_id"],
+              "recording_id": item["recording_id"], "source_id": item["source_id"],
+              "audio_path": item["audio_path"], "audio_sha256": item["audio_sha256"],
+              "crop_start_s": item["crop_start_s"], "crop_end_s": item["crop_end_s"],
+              "original_main_label": item["main_label"],
+              "original_secondary_labels": item["secondary_labels"],
+              "original_annotation_event_id": item["label_provenance_event_id"],
+              "original_annotation_created_at_utc": item["created_at_utc"],
+              "annotation_history_sha256_at_creation": digest(history_path),
+              "taxonomy_sha256_at_creation": digest(ROOT / "data/taxonomy/quantasound_taxonomy.csv")}
+             for index, item in enumerate(selected)]
+    serialized = "".join(json.dumps(item, ensure_ascii=False, sort_keys=True) + "\n"
+                         for item in queue)
+    queue_path.parent.mkdir(parents=True, exist_ok=True)
+    if queue_path.exists():
+        if queue_path.read_text(encoding="utf-8") != serialized:
+            raise ValueError("Existing clarification queue differs; do not replace its audit trail")
+    else:
+        queue_path.write_text(serialized, encoding="utf-8")
+    return {"reviewer_id": reviewer_id, "items": len(queue),
+            "queue_sha256": digest(queue_path), "history_sha256": digest(history_path),
+            "clarification_history_path": str(CLARIFICATION_HISTORY)}
+
+
+def clarification_latest(reviewer_id: str, history_path: Path = CLARIFICATION_HISTORY):
+    result = {}
+    if history_path.exists():
+        for event in rows(history_path):
+            if event.get("kind") == "pilot_label_clarification" and event["reviewer_id"] == reviewer_id:
+                result[event["clarification_id"]] = event
+    return result
+
+
+def clarification_progress(reviewer_id: str, *, queue_path: Path = CLARIFICATION_QUEUE,
+                           history_path: Path = CLARIFICATION_HISTORY):
+    queue = rows(queue_path)
+    latest = clarification_latest(reviewer_id.strip(), history_path)
+    pending = [item for item in queue if item["clarification_id"] not in latest]
+    return {"total": len(queue), "completed": len(queue) - len(pending),
+            "pending": len(pending), "next_clarification_id": pending[0]["clarification_id"] if pending else None}
+
+
+def append_clarification(clarification_id: str, reviewer_id: str, decision: str,
+                         *, class_id: str | None = None, proposed_label: str = "",
+                         notes: str = "", predictions_viewed_before_decision: bool = False,
+                         queue_path: Path = CLARIFICATION_QUEUE,
+                         history_path: Path = CLARIFICATION_HISTORY):
+    reviewer_id = reviewer_id.strip()
+    queue = {item["clarification_id"]: item for item in rows(queue_path)}
+    if clarification_id not in queue or queue[clarification_id]["reviewer_id"] != reviewer_id:
+        raise ValueError("Clarification ID or reviewer is not in the frozen queue")
+    if decision not in {"matched", "unresolved", "excluded"}:
+        raise ValueError("Choose matched, unresolved or excluded")
+    if not isinstance(predictions_viewed_before_decision, bool):
+        raise ValueError("Prediction-view status must be true or false")
+    proposed_label = proposed_label.strip()
+    notes = notes.strip()
+    if len(proposed_label) > 100 or len(notes) > 1000:
+        raise ValueError("Proposed label or notes are too long")
+    class_by_id = {row["class_id"]: row["display_name"] for row in taxonomy_rows()}
+    if decision == "matched":
+        if class_id not in class_by_id:
+            raise ValueError("A matched decision needs one existing taxonomy class ID")
+        if proposed_label:
+            raise ValueError("Use unresolved to propose a class outside the taxonomy")
+    elif class_id is not None:
+        raise ValueError("Only a matched decision can have a class ID")
+    if decision == "excluded" and not notes:
+        raise ValueError("Explain why this recording should be excluded from mapping")
+    item = queue[clarification_id]
+    with _WRITE_LOCK:
+        previous = clarification_latest(reviewer_id, history_path).get(clarification_id)
+        event = {"schema_version": "1.0", "kind": "pilot_label_clarification",
+                 "event_id": None, "clarification_id": clarification_id,
+                 "review_id": item["review_id"], "recording_id": item["recording_id"],
+                 "reviewer_id": reviewer_id, "created_at_utc": datetime.now(timezone.utc).isoformat(),
+                 "original_annotation_event_id": item["original_annotation_event_id"],
+                 "original_main_label": item["original_main_label"], "decision": decision,
+                 "class_id": class_id, "class_name": class_by_id[class_id] if class_id else None,
+                 "proposed_label": proposed_label or None, "notes": notes,
+                 "predictions_viewed_before_decision": predictions_viewed_before_decision,
+                 "revision": previous["revision"] + 1 if previous else 1,
+                 "supersedes_event_id": previous["event_id"] if previous else None,
+                 "source": "human_clarification"}
+        event["event_id"] = hashlib.sha256(json.dumps(event, sort_keys=True).encode()).hexdigest()[:24]
+        history_path.parent.mkdir(parents=True, exist_ok=True)
+        with history_path.open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps(event, ensure_ascii=False, sort_keys=True) + "\n")
+    return event
+
+
+def clarification_report_rows(reviewer_id: str, *, queue_path: Path = CLARIFICATION_QUEUE,
+                              history_path: Path = CLARIFICATION_HISTORY):
+    latest = clarification_latest(reviewer_id.strip(), history_path)
+    return [{**item, "decision": event["decision"] if event else "pending",
+             "class_id": event["class_id"] if event else None,
+             "class_name": event["class_name"] if event else None,
+             "proposed_label": event["proposed_label"] if event else None,
+             "notes": event["notes"] if event else None,
+             "clarification_event_id": event["event_id"] if event else None,
+             "clarification_revision": event["revision"] if event else None,
+             "clarified_at_utc": event["created_at_utc"] if event else None}
+            for item in rows(queue_path)
+            for event in [latest.get(item["clarification_id"])]]
