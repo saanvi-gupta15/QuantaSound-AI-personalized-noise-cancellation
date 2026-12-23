@@ -11,6 +11,9 @@ selection. Keep them outside the existing ESC-50/FSD50K experiment manifests.
 Use the prospective slot assignments and scoring rules in
 `REAL_STUDY_ACCEPTANCE_DESIGN_V1.md` and
 `data/manifests/proposals/real_collection_v1/recording_design_110_v1.csv`.
+The final numerical acceptance definitions and freeze checklist are in
+`FINAL_ML_EVALUATION_PROTOCOL_V1.md` and
+`FINAL_ML_EVALUATION_FREEZE_CHECKLIST_V1.md`.
 The planned slots are in
 `data/manifests/proposals/real_collection_v1/recording_log_110_v1.csv`.
 The tracked log is a collection plan; all 110 rows currently say `not_recorded`.
