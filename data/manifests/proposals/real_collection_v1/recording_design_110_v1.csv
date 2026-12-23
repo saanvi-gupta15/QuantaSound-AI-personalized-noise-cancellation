@@ -1,0 +1,111 @@
+design_version,planned_id,evaluation_split,planned_subset,intended_source_count,preselected_class_id,preselected_class_name,target_condition,planned_environment,ground_truth_status
+real_study_v1,QSREAL1-001,independent_real_test_v1,overlap,2,,,natural_overlap,indoor home,unrecorded_unverified
+real_study_v1,QSREAL1-002,independent_real_test_v1,overlap,3+,,,natural_overlap,classroom or office,unrecorded_unverified
+real_study_v1,QSREAL1-003,independent_real_test_v1,overlap,2,,,natural_overlap,kitchen or household,unrecorded_unverified
+real_study_v1,QSREAL1-004,independent_real_test_v1,overlap,3+,,,natural_overlap,outdoor street,unrecorded_unverified
+real_study_v1,QSREAL1-005,independent_real_test_v1,overlap,2,,,natural_overlap,transport platform,unrecorded_unverified
+real_study_v1,QSREAL1-006,independent_real_test_v1,overlap,3+,,,natural_overlap,inside transport,unrecorded_unverified
+real_study_v1,QSREAL1-007,independent_real_test_v1,overlap,2,,,natural_overlap,park or nature,unrecorded_unverified
+real_study_v1,QSREAL1-008,independent_real_test_v1,overlap,3+,,,natural_overlap,public space,unrecorded_unverified
+real_study_v1,QSREAL1-009,independent_real_test_v1,overlap,2,,,natural_overlap,mechanical workshop,unrecorded_unverified
+real_study_v1,QSREAL1-010,independent_real_test_v1,overlap,3+,,,natural_overlap,music setting,unrecorded_unverified
+real_study_v1,QSREAL1-011,independent_real_test_v1,overlap,2,,,natural_overlap,rain or weather,unrecorded_unverified
+real_study_v1,QSREAL1-012,independent_real_test_v1,overlap,3+,,,natural_overlap,indoor home,unrecorded_unverified
+real_study_v1,QSREAL1-013,independent_real_test_v1,overlap,2,,,natural_overlap,classroom or office,unrecorded_unverified
+real_study_v1,QSREAL1-014,independent_real_test_v1,overlap,3+,,,natural_overlap,kitchen or household,unrecorded_unverified
+real_study_v1,QSREAL1-015,independent_real_test_v1,overlap,2,,,natural_overlap,outdoor street,unrecorded_unverified
+real_study_v1,QSREAL1-016,independent_real_test_v1,overlap,3+,,,natural_overlap,transport platform,unrecorded_unverified
+real_study_v1,QSREAL1-017,independent_real_test_v1,overlap,2,,,natural_overlap,inside transport,unrecorded_unverified
+real_study_v1,QSREAL1-018,independent_real_test_v1,overlap,3+,,,natural_overlap,park or nature,unrecorded_unverified
+real_study_v1,QSREAL1-019,independent_real_test_v1,overlap,2,,,natural_overlap,public space,unrecorded_unverified
+real_study_v1,QSREAL1-020,independent_real_test_v1,overlap,3+,,,natural_overlap,mechanical workshop,unrecorded_unverified
+real_study_v1,QSREAL1-021,independent_real_test_v1,overlap,2,,,natural_overlap,music setting,unrecorded_unverified
+real_study_v1,QSREAL1-022,independent_real_test_v1,overlap,3+,,,natural_overlap,rain or weather,unrecorded_unverified
+real_study_v1,QSREAL1-023,independent_real_test_v1,overlap,2,,,natural_overlap,indoor home,unrecorded_unverified
+real_study_v1,QSREAL1-024,independent_real_test_v1,overlap,3+,,,natural_overlap,classroom or office,unrecorded_unverified
+real_study_v1,QSREAL1-025,independent_real_test_v1,overlap,2,,,natural_overlap,kitchen or household,unrecorded_unverified
+real_study_v1,QSREAL1-026,independent_real_test_v1,overlap,3+,,,natural_overlap,outdoor street,unrecorded_unverified
+real_study_v1,QSREAL1-027,independent_real_test_v1,overlap,2,,,natural_overlap,transport platform,unrecorded_unverified
+real_study_v1,QSREAL1-028,independent_real_test_v1,overlap,3+,,,natural_overlap,inside transport,unrecorded_unverified
+real_study_v1,QSREAL1-029,independent_real_test_v1,overlap,2,,,natural_overlap,park or nature,unrecorded_unverified
+real_study_v1,QSREAL1-030,independent_real_test_v1,overlap,3+,,,natural_overlap,public space,unrecorded_unverified
+real_study_v1,QSREAL1-031,independent_real_test_v1,overlap,2,,,natural_overlap,mechanical workshop,unrecorded_unverified
+real_study_v1,QSREAL1-032,independent_real_test_v1,overlap,3+,,,natural_overlap,music setting,unrecorded_unverified
+real_study_v1,QSREAL1-033,independent_real_test_v1,overlap,2,,,natural_overlap,rain or weather,unrecorded_unverified
+real_study_v1,QSREAL1-034,independent_real_test_v1,overlap,3+,,,natural_overlap,indoor home,unrecorded_unverified
+real_study_v1,QSREAL1-035,independent_real_test_v1,overlap,2,,,natural_overlap,classroom or office,unrecorded_unverified
+real_study_v1,QSREAL1-036,independent_real_test_v1,overlap,3+,,,natural_overlap,kitchen or household,unrecorded_unverified
+real_study_v1,QSREAL1-037,independent_real_test_v1,overlap,2,,,natural_overlap,outdoor street,unrecorded_unverified
+real_study_v1,QSREAL1-038,independent_real_test_v1,overlap,3+,,,natural_overlap,transport platform,unrecorded_unverified
+real_study_v1,QSREAL1-039,independent_real_test_v1,overlap,2,,,natural_overlap,inside transport,unrecorded_unverified
+real_study_v1,QSREAL1-040,independent_real_test_v1,overlap,3+,,,natural_overlap,park or nature,unrecorded_unverified
+real_study_v1,QSREAL1-041,independent_real_test_v1,overlap,2,,,natural_overlap,public space,unrecorded_unverified
+real_study_v1,QSREAL1-042,independent_real_test_v1,overlap,3+,,,natural_overlap,mechanical workshop,unrecorded_unverified
+real_study_v1,QSREAL1-043,independent_real_test_v1,overlap,2,,,natural_overlap,music setting,unrecorded_unverified
+real_study_v1,QSREAL1-044,independent_real_test_v1,overlap,3+,,,natural_overlap,rain or weather,unrecorded_unverified
+real_study_v1,QSREAL1-045,independent_real_test_v1,overlap,2,,,natural_overlap,indoor home,unrecorded_unverified
+real_study_v1,QSREAL1-046,independent_real_test_v1,overlap,3+,,,natural_overlap,classroom or office,unrecorded_unverified
+real_study_v1,QSREAL1-047,independent_real_test_v1,overlap,2,,,natural_overlap,kitchen or household,unrecorded_unverified
+real_study_v1,QSREAL1-048,independent_real_test_v1,overlap,3+,,,natural_overlap,outdoor street,unrecorded_unverified
+real_study_v1,QSREAL1-049,independent_real_test_v1,overlap,2,,,natural_overlap,transport platform,unrecorded_unverified
+real_study_v1,QSREAL1-050,independent_real_test_v1,overlap,3+,,,natural_overlap,inside transport,unrecorded_unverified
+real_study_v1,QSREAL1-051,independent_real_test_v1,overlap,2,,,natural_overlap,park or nature,unrecorded_unverified
+real_study_v1,QSREAL1-052,independent_real_test_v1,overlap,3+,,,natural_overlap,public space,unrecorded_unverified
+real_study_v1,QSREAL1-053,independent_real_test_v1,overlap,2,,,natural_overlap,mechanical workshop,unrecorded_unverified
+real_study_v1,QSREAL1-054,independent_real_test_v1,overlap,3+,,,natural_overlap,music setting,unrecorded_unverified
+real_study_v1,QSREAL1-055,independent_real_test_v1,overlap,2,,,natural_overlap,rain or weather,unrecorded_unverified
+real_study_v1,QSREAL1-056,independent_real_test_v1,overlap,3+,,,natural_overlap,indoor home,unrecorded_unverified
+real_study_v1,QSREAL1-057,independent_real_test_v1,overlap,2,,,natural_overlap,classroom or office,unrecorded_unverified
+real_study_v1,QSREAL1-058,independent_real_test_v1,overlap,3+,,,natural_overlap,kitchen or household,unrecorded_unverified
+real_study_v1,QSREAL1-059,independent_real_test_v1,overlap,2,,,natural_overlap,outdoor street,unrecorded_unverified
+real_study_v1,QSREAL1-060,independent_real_test_v1,overlap,3+,,,natural_overlap,transport platform,unrecorded_unverified
+real_study_v1,QSREAL1-061,independent_real_test_v1,overlap,2,,,natural_overlap,inside transport,unrecorded_unverified
+real_study_v1,QSREAL1-062,independent_real_test_v1,overlap,3+,,,natural_overlap,park or nature,unrecorded_unverified
+real_study_v1,QSREAL1-063,independent_real_test_v1,overlap,2,,,natural_overlap,public space,unrecorded_unverified
+real_study_v1,QSREAL1-064,independent_real_test_v1,overlap,3+,,,natural_overlap,mechanical workshop,unrecorded_unverified
+real_study_v1,QSREAL1-065,independent_real_test_v1,overlap,2,,,natural_overlap,music setting,unrecorded_unverified
+real_study_v1,QSREAL1-066,independent_real_test_v1,overlap,3+,,,natural_overlap,rain or weather,unrecorded_unverified
+real_study_v1,QSREAL1-067,independent_real_test_v1,overlap,2,,,natural_overlap,indoor home,unrecorded_unverified
+real_study_v1,QSREAL1-068,independent_real_test_v1,overlap,3+,,,natural_overlap,classroom or office,unrecorded_unverified
+real_study_v1,QSREAL1-069,independent_real_test_v1,overlap,2,,,natural_overlap,kitchen or household,unrecorded_unverified
+real_study_v1,QSREAL1-070,independent_real_test_v1,overlap,3+,,,natural_overlap,outdoor street,unrecorded_unverified
+real_study_v1,QSREAL1-071,independent_real_test_v1,overlap,2,,,natural_overlap,transport platform,unrecorded_unverified
+real_study_v1,QSREAL1-072,independent_real_test_v1,overlap,3+,,,natural_overlap,inside transport,unrecorded_unverified
+real_study_v1,QSREAL1-073,independent_real_test_v1,overlap,2,,,natural_overlap,park or nature,unrecorded_unverified
+real_study_v1,QSREAL1-074,independent_real_test_v1,overlap,3+,,,natural_overlap,public space,unrecorded_unverified
+real_study_v1,QSREAL1-075,independent_real_test_v1,overlap,2,,,natural_overlap,mechanical workshop,unrecorded_unverified
+real_study_v1,QSREAL1-076,independent_real_test_v1,overlap,3+,,,natural_overlap,music setting,unrecorded_unverified
+real_study_v1,QSREAL1-077,independent_real_test_v1,overlap,2,,,natural_overlap,rain or weather,unrecorded_unverified
+real_study_v1,QSREAL1-078,independent_real_test_v1,overlap,3+,,,natural_overlap,indoor home,unrecorded_unverified
+real_study_v1,QSREAL1-079,independent_real_test_v1,overlap,2,,,natural_overlap,classroom or office,unrecorded_unverified
+real_study_v1,QSREAL1-080,independent_real_test_v1,overlap,3+,,,natural_overlap,kitchen or household,unrecorded_unverified
+real_study_v1,QSREAL1-081,independent_real_test_v1,single_sound,1,/m/03kmc9,Siren,single_primary_sound,outdoor street,unrecorded_unverified
+real_study_v1,QSREAL1-082,independent_real_test_v1,single_sound,1,/m/0912c9,"Vehicle horn, car horn, honking",single_primary_sound,transport platform,unrecorded_unverified
+real_study_v1,QSREAL1-083,independent_real_test_v1,single_sound,1,/m/03kmc9,Siren,single_primary_sound,inside transport,unrecorded_unverified
+real_study_v1,QSREAL1-084,independent_real_test_v1,single_sound,1,/m/0912c9,"Vehicle horn, car horn, honking",single_primary_sound,park or nature,unrecorded_unverified
+real_study_v1,QSREAL1-085,independent_real_test_v1,single_sound,1,/m/03kmc9,Siren,single_primary_sound,public space,unrecorded_unverified
+real_study_v1,QSREAL1-086,independent_real_test_v1,single_sound,1,/m/0912c9,"Vehicle horn, car horn, honking",single_primary_sound,mechanical workshop,unrecorded_unverified
+real_study_v1,QSREAL1-087,independent_real_test_v1,single_sound,1,/m/03kmc9,Siren,single_primary_sound,music setting,unrecorded_unverified
+real_study_v1,QSREAL1-088,independent_real_test_v1,single_sound,1,/m/0912c9,"Vehicle horn, car horn, honking",single_primary_sound,rain or weather,unrecorded_unverified
+real_study_v1,QSREAL1-089,independent_real_test_v1,single_sound,1,/m/03kmc9,Siren,single_primary_sound,indoor home,unrecorded_unverified
+real_study_v1,QSREAL1-090,independent_real_test_v1,single_sound,1,/m/0912c9,"Vehicle horn, car horn, honking",single_primary_sound,classroom or office,unrecorded_unverified
+real_study_v1,QSREAL1-091,independent_real_test_v1,single_sound,1,/m/03kmc9,Siren,single_primary_sound,kitchen or household,unrecorded_unverified
+real_study_v1,QSREAL1-092,independent_real_test_v1,single_sound,1,/m/0912c9,"Vehicle horn, car horn, honking",single_primary_sound,outdoor street,unrecorded_unverified
+real_study_v1,QSREAL1-093,independent_real_test_v1,single_sound,1,/m/03kmc9,Siren,single_primary_sound,transport platform,unrecorded_unverified
+real_study_v1,QSREAL1-094,independent_real_test_v1,single_sound,1,/m/0912c9,"Vehicle horn, car horn, honking",single_primary_sound,inside transport,unrecorded_unverified
+real_study_v1,QSREAL1-095,independent_real_test_v1,single_sound,1,/m/03kmc9,Siren,single_primary_sound,park or nature,unrecorded_unverified
+real_study_v1,QSREAL1-096,independent_real_test_v1,single_sound,1,/m/0912c9,"Vehicle horn, car horn, honking",single_primary_sound,public space,unrecorded_unverified
+real_study_v1,QSREAL1-097,independent_real_test_v1,single_sound,1,/m/03kmc9,Siren,single_primary_sound,mechanical workshop,unrecorded_unverified
+real_study_v1,QSREAL1-098,independent_real_test_v1,single_sound,1,/m/0912c9,"Vehicle horn, car horn, honking",single_primary_sound,music setting,unrecorded_unverified
+real_study_v1,QSREAL1-099,independent_real_test_v1,single_sound,1,/m/03kmc9,Siren,single_primary_sound,rain or weather,unrecorded_unverified
+real_study_v1,QSREAL1-100,independent_real_test_v1,single_sound,1,/m/0912c9,"Vehicle horn, car horn, honking",single_primary_sound,indoor home,unrecorded_unverified
+real_study_v1,QSREAL1-101,independent_real_test_v1,quiet_or_unfamiliar,0,,,quiet,classroom or office,unrecorded_unverified
+real_study_v1,QSREAL1-102,independent_real_test_v1,quiet_or_unfamiliar,unknown,,,unfamiliar_sound,kitchen or household,unrecorded_unverified
+real_study_v1,QSREAL1-103,independent_real_test_v1,quiet_or_unfamiliar,0,,,quiet,outdoor street,unrecorded_unverified
+real_study_v1,QSREAL1-104,independent_real_test_v1,quiet_or_unfamiliar,unknown,,,unfamiliar_sound,transport platform,unrecorded_unverified
+real_study_v1,QSREAL1-105,independent_real_test_v1,quiet_or_unfamiliar,0,,,quiet,inside transport,unrecorded_unverified
+real_study_v1,QSREAL1-106,independent_real_test_v1,quiet_or_unfamiliar,unknown,,,unfamiliar_sound,park or nature,unrecorded_unverified
+real_study_v1,QSREAL1-107,independent_real_test_v1,quiet_or_unfamiliar,0,,,quiet,public space,unrecorded_unverified
+real_study_v1,QSREAL1-108,independent_real_test_v1,quiet_or_unfamiliar,unknown,,,unfamiliar_sound,mechanical workshop,unrecorded_unverified
+real_study_v1,QSREAL1-109,independent_real_test_v1,quiet_or_unfamiliar,0,,,quiet,music setting,unrecorded_unverified
+real_study_v1,QSREAL1-110,independent_real_test_v1,quiet_or_unfamiliar,unknown,,,unfamiliar_sound,rain or weather,unrecorded_unverified

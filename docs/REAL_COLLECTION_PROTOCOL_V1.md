@@ -8,6 +8,9 @@ research evaluation set, not evidence of universal recognition. Give every
 recording a new session, location code and device ID. Do not use these files
 for model training, threshold selection, recipe design or architecture
 selection. Keep them outside the existing ESC-50/FSD50K experiment manifests.
+Use the prospective slot assignments and scoring rules in
+`REAL_STUDY_ACCEPTANCE_DESIGN_V1.md` and
+`data/manifests/proposals/real_collection_v1/recording_design_110_v1.csv`.
 The planned slots are in
 `data/manifests/proposals/real_collection_v1/recording_log_110_v1.csv`.
 The tracked log is a collection plan; all 110 rows currently say `not_recorded`.
@@ -47,9 +50,11 @@ foreground/background roles. The 80 overlap slots should include two and
 three simultaneous events where they occur naturally, without scripting every
 clip to the same pair. Include human activity, transportation, household,
 nature/weather, mechanical, music and public-space scenes. The 20 single slots
-should include different categories. The 10 quiet/unfamiliar slots should
-include quiet environments and sounds outside the 11 candidate outputs. Do
-not assign verified labels from this plan; listeners decide from the audio.
+preselect Siren and Vehicle horn, ten intended independent recordings each.
+The older suggested environments may be changed before capture to sites where
+the target can naturally occur; log the actual site and any change. The 10
+quiet/unfamiliar slots target five quiet and five unfamiliar recordings.
+These are capture aims, not verified labels; listeners decide from the audio.
 
 ## Consent, privacy and storage
 

@@ -17,6 +17,11 @@ On 383 held-out isolated ESC-50 clips, the CNN exceeded the declared Random Fore
 
 ## Prospective gate for a validated class
 
+The 110-recording provisional research study has a separate, weaker evidence
+floor and scoped metrics in `REAL_STUDY_ACCEPTANCE_DESIGN_V1.md`. Its minimum
+ten positive recordings per assessed class does **not** replace the following
+registry-promotion gate or automatically set `recognition_validated=true`.
+
 Before any class is marked `recognition_validated=true`, freeze the model, class mapping, thresholds and acceptance criteria, then evaluate on **new independent recordings** from the intended microphone/environment, including real overlapping sounds and quiet/unknown examples. A proposed starting gate is at least 20 positive recordings from distinct source groups and at least 100 relevant negatives for each class, with measured precision at least 0.80, recall at least 0.70, and no hidden failure mode in the reviewed errors. Report uncertainty intervals and the actual support. Ayantika and Saanvi should approve the class-level evidence and capability description before a registry promotion. These numbers are prospective research criteria, not results achieved by the present ESC-50 experiment.
 
 Unlabeled sounds cannot be treated as confirmed negatives. The current ESC-50 labels describe one benchmark category per source clip; synthetic mixtures add known component labels but do not reproduce all natural soundscapes. A class score cannot certify a source waveform, a correlated ANC reference, or cancellation quality. Rayna must verify those separately.
