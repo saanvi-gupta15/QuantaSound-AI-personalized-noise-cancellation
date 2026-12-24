@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "profile": "focused",
+  "parent_checkpoint_sha256": "cf42243a90357ede89787ee8ecae0e522185657cf7eaa7e53046177dbb052c38",
+  "threshold_version": "focused-validation-retuned-v1",
+  "weights_changed": false,
+  "thresholds_by_class": {
+    "Speech": 0.95,
+    "Music": 0.975,
+    "Siren": 0.925,
+    "Train": 0.925,
+    "Computer keyboard": 0.975,
+    "Cat": 0.875,
+    "Screaming": 0.925,
+    "Vehicle horn, car horn, honking": 0.5,
+    "Engine": 0.325,
+    "Rain": 0.95,
+    "Vacuum cleaner": 0.825
+  },
+  "validation_metrics": {
+    "micro_f1": 0.5445544554455446,
+    "macro_f1": 0.5638281550863787,
+    "hamming_loss": 0.09249329758713137,
+    "exact_match_fully_observed_rows": 0.41338582677165353,
+    "mean_average_precision": 0.4973082644497841
+  },
+  "use_caveat": "Validation selected. Prior test report was inspected; exploratory test metrics are not a fresh independent result."
+}
