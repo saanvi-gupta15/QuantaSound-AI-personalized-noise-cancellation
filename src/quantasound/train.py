@@ -112,17 +112,61 @@ def evaluate(model: nn.Module, loader: DataLoader, thresholds: torch.Tensor, dev
     return result
 
 
+def sweep_validation_thresholds(logits: np.ndarray, targets: np.ndarray,
+                                observed: np.ndarray, class_ids: list[str],
+                                output_path: Path) -> dict[str, float]:
+    """Select per-class F1 thresholds using observed validation decisions only."""
+    logits = np.asarray(logits, dtype=np.float32)
+    targets = np.asarray(targets, dtype=np.float32)
+    observed = np.asarray(observed, dtype=bool)
+    if logits.shape != targets.shape or targets.shape != observed.shape or logits.ndim != 2:
+        raise ValueError("Validation logits, targets and masks must have equal [clip, class] shape")
+    if logits.shape[1] != len(class_ids) or not np.isfinite(logits).all():
+        raise ValueError("Class IDs or validation logits are invalid")
+    probabilities = torch.sigmoid(torch.from_numpy(logits)).numpy()
+    grid = np.arange(15, 86, 5, dtype=np.float64) / 100.0
+    thresholds: dict[str, float] = {}
+    details = {}
+    for index, class_id in enumerate(class_ids):
+        known = observed[:, index] & np.isfinite(targets[:, index]) & (targets[:, index] >= 0)
+        truth = targets[known, index]
+        if truth.size and not np.isin(truth, (0, 1)).all():
+            raise ValueError(f"Non-binary observed target for {class_id}")
+        if not truth.size or not np.any(truth == 1):
+            chosen, best_f1 = 0.5, None
+        else:
+            scores = [f1_score(truth, probabilities[known, index] >= value,
+                               zero_division=0) for value in grid]
+            best_f1 = float(max(scores))
+            # Prefer fewer false alarms when several thresholds have the same F1.
+            chosen = round(float(grid[max(i for i, score in enumerate(scores) if score == best_f1)]), 2)
+        thresholds[class_id] = chosen
+        details[class_id] = {"threshold": chosen, "validation_f1": best_f1,
+                             "known_positive": int(np.sum(truth == 1)),
+                             "known_negative": int(np.sum(truth == 0))}
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps({"grid": grid.tolist(), "thresholds_by_class_id": thresholds,
+                                       "validation_evidence": details}, indent=2) + "\n",
+                           encoding="utf-8")
+    return thresholds
+
+
 def run(manifest: Path, taxonomy_path: Path, output_dir: Path, epochs: int = 20,
         batch_size: int = 32, learning_rate: float = 1e-3, seed: int = 42,
         max_pos_weight: float | None = None, balanced_sampling: bool = False,
-        cache_features: bool = False) -> dict:
+        cache_features: bool = False, pooling: str = "avg",
+        mixup_probability: float = 0.0, feature_cache_dir: Path | None = None,
+        evaluate_test: bool = True) -> dict:
     if epochs < 1 or batch_size < 1 or learning_rate <= 0:
         raise ValueError("epochs and batch size must be positive, and learning rate must be positive")
+    if (pooling == "avg_max" or mixup_probability) and evaluate_test:
+        raise ValueError("Experimental pooling/mixup must pass validation before test evaluation")
     seed_everything(seed)
     torch.set_num_threads(min(4, torch.get_num_threads()))
     output_dir.mkdir(parents=True, exist_ok=True)
     taxonomy=load_taxonomy(taxonomy_path); records=load_manifest(manifest)
-    train_set=ManifestAudioDataset(records,taxonomy,"train",manifest.parent)
+    train_set=ManifestAudioDataset(records,taxonomy,"train",manifest.parent,
+                                   mixup_probability=mixup_probability)
     val_set=ManifestAudioDataset(records,taxonomy,"validation",manifest.parent)
     test_set=ManifestAudioDataset(records,taxonomy,"test",manifest.parent)
     if not train_set or not val_set or not test_set:
@@ -130,12 +174,15 @@ def run(manifest: Path, taxonomy_path: Path, output_dir: Path, epochs: int = 20,
     if cache_features:
         manifest_digest=hashlib.sha256(manifest.read_bytes()).hexdigest()
         taxonomy_digest=hashlib.sha256(taxonomy_path.read_bytes()).hexdigest()
-        cache_root=output_dir/"feature_cache"
-        train_data=FeatureCacheDataset(train_set,cache_root,"train",manifest_digest,taxonomy_digest)
+        cache_root=feature_cache_dir or output_dir/"feature_cache"
+        # A feature cache would bypass waveform mixing, so cache only unaugmented splits.
+        train_data=(train_set if mixup_probability else
+                    FeatureCacheDataset(train_set,cache_root,"train",manifest_digest,taxonomy_digest))
         val_data=FeatureCacheDataset(val_set,cache_root,"validation",manifest_digest,taxonomy_digest)
-        test_data=FeatureCacheDataset(test_set,cache_root,"test",manifest_digest,taxonomy_digest)
+        test_data=(FeatureCacheDataset(test_set,cache_root,"test",manifest_digest,taxonomy_digest)
+                   if evaluate_test else None)
     else:
-        train_data,val_data,test_data=train_set,val_set,test_set
+        train_data,val_data,test_data=train_set,val_set,test_set if evaluate_test else None
     positive_counts={class_id:sum(class_id in row["labels"] for row in train_set.records)
                      for class_id in train_set.class_ids}
     observed_counts={class_id:sum(class_id in row.get("observed_labels", train_set.class_ids)
@@ -158,9 +205,10 @@ def run(manifest: Path, taxonomy_path: Path, output_dir: Path, epochs: int = 20,
     train_loader=DataLoader(train_data,batch_size=batch_size,shuffle=sampler is None,
                             sampler=sampler,num_workers=0)
     val_loader=DataLoader(val_data,batch_size=batch_size,shuffle=False,num_workers=0)
-    test_loader=DataLoader(test_data,batch_size=batch_size,shuffle=False,num_workers=0)
+    test_loader=(DataLoader(test_data,batch_size=batch_size,shuffle=False,num_workers=0)
+                 if test_data is not None else None)
     device=torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model=QuantaSoundCNN(len(taxonomy)).to(device)
+    model=QuantaSoundCNN(len(taxonomy),pooling=pooling).to(device)
     optimizer=torch.optim.Adam(model.parameters(),lr=learning_rate)
     best=float("inf"); best_state=None; best_optimizer_state=None; patience=5; stale=0; history=[]
     for epoch in range(epochs):
@@ -201,21 +249,31 @@ def run(manifest: Path, taxonomy_path: Path, output_dir: Path, epochs: int = 20,
     assert best_state is not None
     model.load_state_dict(best_state)
     # Thresholds are selected on validation predictions only.
-    model.eval(); ys=[]; ps=[]; masks=[]
+    model.eval(); ys=[]; logits_list=[]; masks=[]
     with torch.no_grad():
         for features,targets,observed in val_loader:
-            ys.append(targets.numpy()); ps.append(torch.sigmoid(model(features.to(device))).cpu().numpy()); masks.append(observed.numpy().astype(bool))
-    y=np.concatenate(ys); p=np.concatenate(ps); mask=np.concatenate(masks)
-    grid=np.r_[np.arange(0.05,0.951,0.025),0.975,0.99,0.995,0.999]
-    thresholds=[]
-    for j in range(y.shape[1]):
-        known=mask[:,j]
-        if not known.any() or y[known,j].sum()==0: thresholds.append(0.5); continue
-        scores=[f1_score(y[known,j],p[known,j]>=threshold,zero_division=0) for threshold in grid]
-        thresholds.append(float(grid[int(np.argmax(scores))]))
+            ys.append(targets.numpy()); logits_list.append(model(features.to(device)).cpu().numpy())
+            masks.append(observed.numpy().astype(bool))
+    y=np.concatenate(ys); logits=np.concatenate(logits_list); mask=np.concatenate(masks)
+    if pooling == "avg_max" or mixup_probability:
+        threshold_map=sweep_validation_thresholds(logits,y,mask,train_set.class_ids,
+                                                  output_dir/"validation_thresholds.json")
+        thresholds=[threshold_map[class_id] for class_id in train_set.class_ids]
+        threshold_selection="validation F1 grid 0.15 to 0.85 by 0.05"
+    else:
+        # Preserve the established sweep for unchanged training runs.
+        p=torch.sigmoid(torch.from_numpy(logits)).numpy()
+        grid=np.r_[np.arange(0.05,0.951,0.025),0.975,0.99,0.995,0.999]
+        thresholds=[]
+        for j in range(y.shape[1]):
+            known=mask[:,j]
+            if not known.any() or y[known,j].sum()==0: thresholds.append(0.5); continue
+            scores=[f1_score(y[known,j],p[known,j]>=threshold,zero_division=0) for threshold in grid]
+            thresholds.append(float(grid[int(np.argmax(scores))]))
+        threshold_selection="established validation F1 grid"
     threshold_tensor=torch.tensor(thresholds)
     validation_metrics=evaluate(model,val_loader,threshold_tensor,device)
-    test_metrics=evaluate(model,test_loader,threshold_tensor,device)
+    test_metrics=evaluate(model,test_loader,threshold_tensor,device) if test_loader is not None else None
     output_dir.mkdir(parents=True,exist_ok=True)
     torch.save({"model_state_dict":best_state,"optimizer_state_dict":best_optimizer_state,"num_classes":len(taxonomy),
                 "class_ids":[r["class_id"] for r in taxonomy],
@@ -227,16 +285,21 @@ def run(manifest: Path, taxonomy_path: Path, output_dir: Path, epochs: int = 20,
                 "training_manifest_sha256":__import__("hashlib").sha256(manifest.read_bytes()).hexdigest(),
                 "taxonomy_sha256":__import__("hashlib").sha256(taxonomy_path.read_bytes()).hexdigest(),
                 "max_pos_weight":max_pos_weight,"balanced_sampling":balanced_sampling,
-                "cache_features":cache_features},
+                "cache_features":cache_features,"pooling":pooling,
+                "mixup_probability":mixup_probability,
+                "threshold_selection":threshold_selection},
                output_dir/"quantasound_cnn.pt")
     report={"best_validation_loss":best,"epochs_run":len(history),"history":history,
             "validation_metrics":validation_metrics,"test_metrics":test_metrics,
             "device":str(device),"seed":seed,"pretrained_weights":False,"model":"QuantaSoundCNN",
             "max_pos_weight":max_pos_weight,"balanced_sampling":balanced_sampling,
-            "cache_features":cache_features,
+            "cache_features":cache_features,"pooling":pooling,
+            "mixup_probability":mixup_probability,
             "training_positive_counts":positive_counts,"training_observed_counts":observed_counts}
     (output_dir/"training_report.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
     try:
+        import matplotlib
+        matplotlib.use("Agg")  # Render loss curves in headless Windows training sessions.
         import matplotlib.pyplot as plt
         fig,axis=plt.subplots(figsize=(8,4))
         axis.plot([row["epoch"] for row in history],[row["train_loss"] for row in history],label="Train")
@@ -259,10 +322,15 @@ def main() -> None:
     parser.add_argument("--max-pos-weight",type=float,default=None)
     parser.add_argument("--balanced-sampling",action="store_true")
     parser.add_argument("--cache-features",action="store_true")
+    parser.add_argument("--pooling",choices=("avg","avg_max"),default="avg")
+    parser.add_argument("--waveform-mixup-probability",type=float,default=0.0)
+    parser.add_argument("--feature-cache-dir",type=Path)
+    parser.add_argument("--skip-test-evaluation",action="store_true")
     args=parser.parse_args()
     report=run(args.manifest,args.taxonomy,args.output_dir,args.epochs,args.batch_size,
                args.learning_rate,args.seed,args.max_pos_weight,args.balanced_sampling,
-               args.cache_features)
+               args.cache_features,args.pooling,args.waveform_mixup_probability,
+               args.feature_cache_dir,not args.skip_test_evaluation)
     print(json.dumps({k:v for k,v in report.items() if k!="history"},indent=2))
 
 

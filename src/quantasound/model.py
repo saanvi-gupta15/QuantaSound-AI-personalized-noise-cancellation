@@ -21,16 +21,23 @@ class ConvBlock(nn.Module):
 
 class QuantaSoundCNN(nn.Module):
     """Four-block CNN with one independent logit per registered sound class."""
-    def __init__(self, num_classes: int, dropout: float = 0.3) -> None:
+    def __init__(self, num_classes: int, dropout: float = 0.3,
+                 pooling: str = "avg") -> None:
         super().__init__()
         if num_classes < 1:
             raise ValueError("num_classes must be positive")
+        if pooling not in {"avg", "avg_max"}:
+            raise ValueError("pooling must be 'avg' or 'avg_max'")
+        self.pooling = pooling
         self.features = nn.Sequential(
             ConvBlock(1, 32), ConvBlock(32, 64),
             ConvBlock(64, 128), ConvBlock(128, 256),
-            nn.AdaptiveAvgPool2d((1, 1)),
+            nn.AdaptiveAvgPool2d((1, 1)) if pooling == "avg" else nn.Identity(),
         )
-        self.classifier = nn.Sequential(nn.Flatten(), nn.Dropout(dropout), nn.Linear(256, num_classes))
+        self.max_pool = nn.AdaptiveMaxPool2d((1, 1)) if pooling == "avg_max" else None
+        self.avg_pool = nn.AdaptiveAvgPool2d((1, 1)) if pooling == "avg_max" else None
+        self.classifier = nn.Sequential(nn.Flatten(), nn.Dropout(dropout),
+                                        nn.Linear(512 if pooling == "avg_max" else 256, num_classes))
         self.reset_parameters()
 
     def reset_parameters(self) -> None:
@@ -42,4 +49,8 @@ class QuantaSoundCNN(nn.Module):
                 nn.init.zeros_(module.bias)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.classifier(self.features(x))
+        features = self.features(x)
+        if self.pooling == "avg_max":
+            # Retain both sustained energy and short peaks for the experimental profile.
+            features = torch.cat((self.avg_pool(features), self.max_pool(features)), dim=1)
+        return self.classifier(features)

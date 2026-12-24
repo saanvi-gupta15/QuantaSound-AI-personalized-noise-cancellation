@@ -5,6 +5,7 @@ import hashlib
 import numpy as np
 import json
 import tempfile
+from unittest.mock import patch
 from pathlib import Path
 from scipy.io import wavfile
 from quantasound.dataset import ManifestAudioDataset, load_manifest
@@ -91,6 +92,29 @@ class DataFoundationTests(unittest.TestCase):
             _,target,observed=ManifestAudioDataset(records,taxonomy,"train",root)[0]
             self.assertEqual(target.tolist(),[1.0,0.0,0.0])
             self.assertEqual(observed.tolist(),[1.0,1.0,0.0])
+
+    def test_training_waveform_mixup_merges_three_state_labels(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            wave=(0.8*np.sin(2*np.pi*440*np.arange(64000)/16000)).astype(np.float32)
+            wavfile.write(root/"a.wav",16000,wave)
+            wavfile.write(root/"b.wav",16000,wave)
+            rows=[{"recording_id":"a","source_id":"a","group_id":"a","audio_uri":"a.wav",
+                   "labels":["a"],"observed_labels":["a","b","c"],
+                   "label_completeness":"weak","split":"train"},
+                  {"recording_id":"b","source_id":"b","group_id":"b","audio_uri":"b.wav",
+                   "labels":["d"],"observed_labels":["b","d"],
+                   "label_completeness":"weak","split":"train"}]
+            taxonomy=[{"class_id":name} for name in ("a","b","c","d")]
+            dataset=ManifestAudioDataset(rows,taxonomy,"train",root,mixup_probability=1.0)
+            with patch("quantasound.dataset.log_mel_spectrogram",side_effect=lambda audio, rate: audio) as frontend:
+                mixed,target,observed=dataset[0]
+            self.assertEqual(target.tolist(),[1.0,0.0,0.0,1.0])
+            self.assertEqual(observed.tolist(),[1.0,1.0,0.0,1.0])
+            self.assertEqual(frontend.call_args.args[1],16000)
+            self.assertLessEqual(float(np.max(np.abs(mixed))),1.0)
+            with self.assertRaises(ValueError):
+                ManifestAudioDataset(rows,taxonomy,"validation",root,mixup_probability=0.5)
 
     def test_mixture_cli_generator_respects_splits_and_preserves_stems(self):
         with tempfile.TemporaryDirectory() as folder:

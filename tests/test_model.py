@@ -1,10 +1,13 @@
 import unittest
+import tempfile
+from pathlib import Path
 
 import numpy as np
 import torch
 
 from quantasound.features import log_mel_spectrogram, resample_mono
 from quantasound.model import QuantaSoundCNN
+from quantasound.train import sweep_validation_thresholds
 from quantasound.baseline import summarize_log_mel
 
 
@@ -23,6 +26,24 @@ class FromScratchModelTests(unittest.TestCase):
         torch.manual_seed(21); third=QuantaSoundCNN(3).classifier[-1].weight.detach().clone()
         self.assertTrue(torch.equal(first,second))
         self.assertFalse(torch.equal(first,third))
+
+    def test_avg_max_pooling_keeps_legacy_head_and_doubles_experimental_head(self):
+        legacy=QuantaSoundCNN(11)
+        experimental=QuantaSoundCNN(11,pooling="avg_max")
+        self.assertEqual(legacy.classifier[-1].in_features,256)
+        self.assertEqual(experimental.classifier[-1].in_features,512)
+        self.assertEqual(tuple(experimental(torch.randn(1,1,128,251)).shape),(1,11))
+
+    def test_threshold_sweep_ignores_unknown_and_saves_class_ids(self):
+        logits=np.array([[2.0],[-2.0],[10.0],[10.0]],dtype=np.float32)
+        targets=np.array([[1.0],[0.0],[-1.0],[np.nan]],dtype=np.float32)
+        observed=np.ones_like(targets,dtype=bool)
+        with tempfile.TemporaryDirectory() as folder:
+            output=Path(folder)/"thresholds.json"
+            selected=sweep_validation_thresholds(logits,targets,observed,["horn"],output)
+            self.assertTrue(output.is_file())
+            self.assertGreaterEqual(selected["horn"],0.15)
+            self.assertLessEqual(selected["horn"],0.85)
 
     def test_log_mel_shape_and_audio_resampling(self):
         audio=np.sin(2*np.pi*440*np.arange(8000)/8000).astype(np.float32)
