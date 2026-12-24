@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "audio_id": "controlled_3_source_v1",
+  "sample_rate": 16000,
+  "classifier_sample_rate": 16000,
+  "analysis_window_start_s": 0.0,
+  "analysis_window_end_s": 4.0,
+  "noise_type": "Screaming",
+  "confidence": 0.9992848038673401,
+  "confidence_kind": "uncalibrated_sigmoid_score",
+  "probabilities": {
+    "Speech": 0.9981850981712341,
+    "Music": 0.9966570138931274,
+    "Siren": 0.9980689883232117,
+    "Train": 0.9093967080116272,
+    "Computer keyboard": 0.00970922876149416,
+    "Cat": 0.9769968390464783,
+    "Screaming": 0.9992848038673401,
+    "Vehicle horn, car horn, honking": 0.18150007724761963,
+    "Engine": 7.133992039598525e-05,
+    "Rain": 1.0661537208633831e-09,
+    "Vacuum cleaner": 0.001303293276578188
+  },
+  "probabilities_by_class_id": {
+    "/m/09x0r": 0.9981850981712341,
+    "/m/04rlf": 0.9966570138931274,
+    "/m/03kmc9": 0.9980689883232117,
+    "/m/07jdr": 0.9093967080116272,
+    "/m/01m2v": 0.00970922876149416,
+    "/m/01yrx": 0.9769968390464783,
+    "/m/03qc9zr": 0.9992848038673401,
+    "/m/0912c9": 0.18150007724761963,
+    "/m/02mk9": 7.133992039598525e-05,
+    "/m/06mb1": 1.0661537208633831e-09,
+    "/m/0d31p": 0.001303293276578188
+  },
+  "detected_sounds": [
+    "Screaming",
+    "Speech",
+    "Siren",
+    "Music",
+    "Cat",
+    "Train"
+  ],
+  "detections": [
+    {
+      "class_id": "/m/03qc9zr",
+      "noise_type": "Screaming",
+      "confidence": 0.9992848038673401,
+      "threshold": 0.9000000000000002,
+      "recognition_status": "research_candidate",
+      "separation_available": false,
+      "cancellation_available": false
+    },
+    {
+      "class_id": "/m/09x0r",
+      "noise_type": "Speech",
+      "confidence": 0.9981850981712341,
+      "threshold": 0.9000000000000002,
+      "recognition_status": "research_candidate",
+      "separation_available": false,
+      "cancellation_available": false
+    },
+    {
+      "class_id": "/m/03kmc9",
+      "noise_type": "Siren",
+      "confidence": 0.9980689883232117,
+      "threshold": 0.9000000000000002,
+      "recognition_status": "research_candidate",
+      "separation_available": false,
+      "cancellation_available": false
+    },
+    {
+      "class_id": "/m/04rlf",
+      "noise_type": "Music",
+      "confidence": 0.9966570138931274,
+      "threshold": 0.9000000000000002,
+      "recognition_status": "research_candidate",
+      "separation_available": false,
+      "cancellation_available": false
+    },
+    {
+      "class_id": "/m/01yrx",
+      "noise_type": "Cat",
+      "confidence": 0.9769968390464783,
+      "threshold": 0.9000000000000002,
+      "recognition_status": "research_candidate",
+      "separation_available": false,
+      "cancellation_available": false
+    },
+    {
+      "class_id": "/m/07jdr",
+      "noise_type": "Train",
+      "confidence": 0.9093967080116272,
+      "threshold": 0.9000000000000002,
+      "recognition_status": "research_candidate",
+      "separation_available": false,
+      "cancellation_available": false
+    }
+  ],
+  "status": "research_candidate",
+  "input_rms": 0.18764616144877244,
+  "automatic_control_allowed": false,
+  "model_version": "candidate-11-cnn-cf42243a9035",
+  "taxonomy_version": "audioset-11-632fc7458521",
+  "inference_ms": 49.93549999198876,
+  "recognition_profile": "focused",
+  "checkpoint_sha256": "cf42243a90357ede89787ee8ecae0e522185657cf7eaa7e53046177dbb052c38"
+}
