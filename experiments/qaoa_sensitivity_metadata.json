@@ -1,0 +1,27 @@
+{
+    "input_data": "synthetic_benchmark.csv",
+    "data_type": "synthetic",
+    "number_of_records": 4,
+    "number_of_configurations": 4,
+    "classical_optimum_energy": 0.3500000000000001,
+    "classical_optimum_algorithm": "RLS",
+    "classical_optimum_filter_length": 32,
+    "penalty": 2.0,
+    "depths": [
+        1,
+        2,
+        3
+    ],
+    "shot_counts": [
+        512,
+        1024,
+        2048
+    ],
+    "seeds": [
+        42,
+        123,
+        2026
+    ],
+    "maxiter": 60,
+    "total_qaoa_runs": 27
+}

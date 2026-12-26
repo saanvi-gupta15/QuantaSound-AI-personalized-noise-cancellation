@@ -2,6 +2,7 @@
 from pathlib import Path
 import tempfile
 import time
+import json
 
 import pandas as pd
 import streamlit as st
@@ -459,9 +460,349 @@ if results is not None:
         "advantage or real-world noise cancellation improvement."
     )
 
+
+# --------------------------------------------------
+# 8. ACTUAL ANC EVALUATION
+# --------------------------------------------------
+
+st.divider()
+
+st.header("8. Actual ANC Evaluation")
+
+st.write(
+    "Results from the controlled synthetic ANC parameter sweep. "
+    "This evaluation uses 45 configurations tested across "
+    "three controlled audio mixtures."
+)
+
+EXPERIMENTS_DIR = ROOT / "experiments"
+
+ANC_SCORES_FILE = (
+    EXPERIMENTS_DIR / "anc_configuration_scores.csv"
+)
+
+ANC_COMPARISON_FILE = (
+    EXPERIMENTS_DIR / "anc_qaoa_evaluation.csv"
+)
+
+ANC_SUMMARY_FILE = (
+    EXPERIMENTS_DIR / "anc_qaoa_evaluation_summary.json"
+)
+
+if all(
+    path.exists()
+    for path in [
+        ANC_SCORES_FILE,
+        ANC_COMPARISON_FILE,
+        ANC_SUMMARY_FILE,
+    ]
+):
+
+    try:
+        anc_scores = pd.read_csv(ANC_SCORES_FILE)
+        anc_comparison = pd.read_csv(ANC_COMPARISON_FILE)
+
+        with open(
+            ANC_SUMMARY_FILE,
+            "r",
+            encoding="utf-8",
+        ) as file:
+            anc_summary = json.load(file)
+
+        anc_qaoa = anc_summary["qaoa"]
+        anc_classical = anc_summary["classical"]
+
+        # ------------------------------------------
+        # EXPERIMENT OVERVIEW
+        # ------------------------------------------
+
+        st.subheader("ANC Experiment Overview")
+
+        overview1, overview2, overview3 = st.columns(3)
+
+        overview1.metric(
+            "Configurations Tested",
+            anc_summary["total_configurations"],
+        )
+
+        overview2.metric(
+            "Controlled Mixtures",
+            anc_summary["mixtures_per_configuration"],
+        )
+
+        overview3.metric(
+            "QAOA Candidates",
+            anc_summary["screened_candidates"],
+        )
+
+        # ------------------------------------------
+        # SELECTED CONFIGURATION
+        # ------------------------------------------
+
+        classical_index = anc_classical["selected_candidate"]
+        qaoa_index = anc_qaoa["selected_candidate"]
+
+        classical_row = anc_comparison.iloc[classical_index]
+        qaoa_row = anc_comparison.iloc[qaoa_index]
+
+        st.subheader("Optimal ANC Configuration")
+
+        result1, result2, result3 = st.columns(3)
+
+        result1.metric(
+            "Selected Algorithm",
+            str(qaoa_row["algorithm"]),
+        )
+
+        result2.metric(
+            "Filter Length",
+            int(qaoa_row["filter_length"]),
+        )
+
+        result3.metric(
+            "Mean SNR Improvement",
+            f"{qaoa_row['mean_snr_improvement']:.2f} dB",
+        )
+
+        result4, result5 = st.columns(2)
+
+        result4.metric(
+            "Mean Latency",
+            f"{qaoa_row['mean_latency_ms']:.2f} ms",
+        )
+
+        result5.metric(
+            "Objective Cost",
+            f"{qaoa_row['objective_cost']:.6f}",
+        )
+
+        # ------------------------------------------
+        # CLASSICAL VS QAOA
+        # ------------------------------------------
+
+        st.subheader("Classical vs QAOA")
+
+        comparison_col1, comparison_col2 = st.columns(2)
+
+        with comparison_col1:
+            st.markdown("**Classical Exhaustive Search**")
+
+            st.write(
+                f"Algorithm: {classical_row['algorithm']}"
+            )
+
+            st.write(
+                f"Filter length: {classical_row['filter_length']}"
+            )
+
+            st.write(
+                f"Objective cost: "
+                f"{anc_classical['objective_cost']:.6f}"
+            )
+
+            st.write(
+                f"Runtime: "
+                f"{anc_classical['runtime_seconds']:.6f} seconds"
+            )
+
+        with comparison_col2:
+            st.markdown("**QAOA**")
+
+            st.write(
+                f"Algorithm: {qaoa_row['algorithm']}"
+            )
+
+            st.write(
+                f"Filter length: {qaoa_row['filter_length']}"
+            )
+
+            st.write(
+                f"Objective cost: "
+                f"{anc_qaoa['objective_cost']:.6f}"
+            )
+
+            st.write(
+                f"Runtime: "
+                f"{anc_qaoa['runtime_seconds']:.6f} seconds"
+            )
+
+        same_solution = anc_summary["same_configuration_selected"]
+
+        if same_solution:
+            st.success(
+                "QAOA and classical exhaustive search selected "
+                "the same ANC configuration."
+            )
+        else:
+            st.warning(
+                "QAOA and classical exhaustive search selected "
+                "different configurations."
+            )
+
+        # ------------------------------------------
+        # QAOA PERFORMANCE
+        # ------------------------------------------
+
+        st.subheader("QAOA Performance")
+
+        qcol1, qcol2, qcol3 = st.columns(3)
+
+        qcol1.metric(
+            "Feasible Probability",
+            f"{anc_qaoa['feasible_probability']:.2%}",
+        )
+
+        qcol2.metric(
+            "Optimizer Iterations",
+            anc_qaoa["optimizer_iterations"],
+        )
+
+        qcol3.metric(
+            "Optimizer Convergence",
+            "Success" if anc_qaoa["optimizer_success"]
+            else "Not converged",
+        )
+
+        st.caption(
+            "QAOA feasible probability represents the probability "
+            "of sampling a valid one-hot solution."
+        )
+
+        # ------------------------------------------
+        # TOP CONFIGURATIONS
+        # ------------------------------------------
+
+        st.subheader("ANC Configuration Ranking")
+
+        top_configs = anc_scores.head(15).copy()
+
+        top_configs["Configuration"] = (
+            top_configs["algorithm"].astype(str)
+            + " | "
+            + top_configs["filter_length"].astype(str)
+            + " taps"
+        )
+
+        st.bar_chart(
+            top_configs.set_index("Configuration")[
+                ["objective_cost"]
+            ]
+        )
+
+        table_columns = [
+            column for column in [
+                "algorithm",
+                "filter_length",
+                "step_size",
+                "forgetting_factor",
+                "delta",
+                "mean_snr_improvement",
+                "mean_latency_ms",
+                "objective_cost",
+                "classical_selected",
+                "qaoa_selected",
+            ]
+            if column in anc_comparison.columns
+        ]
+
+        st.markdown("**Eight candidates evaluated by QAOA**")
+
+        st.dataframe(
+            anc_comparison[table_columns],
+            width="stretch",
+        )
+
+        # ------------------------------------------
+        # OBJECTIVE WEIGHTS
+        # ------------------------------------------
+
+        st.subheader("Actual ANC Objective")
+
+        weights = anc_summary["objective_weights"]
+
+        weight_col1, weight_col2 = st.columns(2)
+
+        weight_col1.metric(
+            "SNR Improvement Weight",
+            f"{weights['snr_improvement']:.0%}",
+        )
+
+        weight_col2.metric(
+            "Latency Weight",
+            f"{weights['latency']:.0%}",
+        )
+
+        # ------------------------------------------
+        # DOWNLOAD RESULTS
+        # ------------------------------------------
+
+        st.subheader("Download ANC Results")
+
+        download1, download2 = st.columns(2)
+
+        with download1:
+            st.download_button(
+                "Download all ANC configuration scores",
+                data=anc_scores.to_csv(
+                    index=False
+                ).encode("utf-8"),
+                file_name="anc_configuration_scores.csv",
+                mime="text/csv",
+            )
+
+        with download2:
+            st.download_button(
+                "Download QAOA comparison",
+                data=anc_comparison.to_csv(
+                    index=False
+                ).encode("utf-8"),
+                file_name="anc_qaoa_evaluation.csv",
+                mime="text/csv",
+            )
+
+        # ------------------------------------------
+        # SCIENTIFIC LIMITATIONS
+        # ------------------------------------------
+
+        with st.expander("Experimental limitations"):
+
+            st.markdown(
+                """
+                - The benchmark uses controlled synthetic audio mixtures,
+                  not real-world microphone recordings.
+                - The optimization considers SNR improvement and latency.
+                - The objective uses a 65% SNR and 35% latency weighting.
+                - QAOA was evaluated on eight screened configurations,
+                  not all 45 configurations simultaneously.
+                - Classical exhaustive search was faster for this
+                  small optimization problem.
+                - Agreement with the classical optimum does not establish
+                  quantum advantage.
+                """
+            )
+
+    except Exception as error:
+
+        st.error(
+            f"Could not load actual ANC evaluation results: {error}"
+        )
+
+else:
+
+    st.warning(
+        "Actual ANC evaluation files were not found. "
+        "Run experiments/run_actual_anc_evaluation.py first."
+    )
+
+
+# --------------------------------------------------
+# FOOTER
+# --------------------------------------------------
+
 st.divider()
 
 st.caption(
-    "QuantaSound AI | Research prototype | Synthetic results "
-    "must not be interpreted as validated audio performance."
+    "QuantaSound AI | Quantum optimization research prototype | "
+    "Controlled synthetic ANC evaluation | "
+    "No quantum advantage or real-world performance claim."
 )
