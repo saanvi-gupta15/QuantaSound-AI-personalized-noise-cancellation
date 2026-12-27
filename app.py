@@ -63,9 +63,8 @@ if section == "Personalized ANC Studio":
     st.caption("No processing or cancellation result is presented without Rayna's implementation.")
     st.stop()
 if section == "Quantum Lab":
-    st.title(section)
-    st.info("Trisha's optimizer will be connected here when its branch is ready.")
-    st.caption("No QAOA result or quantum advantage is claimed by this page.")
+    from src.quantum_lab.ui import render
+    render()
     st.stop()
 
 st.title("Environmental Intelligence")

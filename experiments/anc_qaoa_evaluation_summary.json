@@ -1,0 +1,35 @@
+{
+    "input_file": "anc_parameter_sweep.csv",
+    "total_configurations": 45,
+    "screened_candidates": 8,
+    "mixtures_per_configuration": 3,
+    "objective_weights": {
+        "snr_improvement": 0.65,
+        "latency": 0.35
+    },
+    "classical": {
+        "selected_candidate": 0,
+        "objective_cost": 0.08841022801964837,
+        "runtime_seconds": 0.00045030000001133885
+    },
+    "qaoa": {
+        "selected_candidate": 0,
+        "bitstring": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "objective_cost": 0.08841022801964837,
+        "feasible_probability": 0.328125,
+        "runtime_seconds": 0.4801401000004262,
+        "optimizer_success": false,
+        "optimizer_iterations": 60
+    },
+    "same_configuration_selected": true,
+    "quantum_advantage_claimed": false
+}
