@@ -15,6 +15,7 @@ class IntegratedFixtureDemoTests(unittest.TestCase):
                 report = result["report"]
                 context = report["sound_context"]
                 self.assertEqual(report["audio_id"], context["audio_id"])
+                self.assertEqual(report["audio"]["mode"], "controlled_integration")
                 self.assertEqual(context["recognition_profile"], profile)
                 self.assertEqual(len(context["probabilities_by_class_id"]), output_count)
                 self.assertFalse(context["automatic_control_allowed"])

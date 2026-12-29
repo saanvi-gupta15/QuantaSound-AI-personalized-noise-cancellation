@@ -5,6 +5,7 @@ import csv
 import hashlib
 import json
 import math
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -74,7 +75,7 @@ def run_controlled_fixture_demo(profile: str = "focused", mixture_id: str = "con
     mixture = next((row for row in manifest["mixtures"] if row["mixture_id"] == mixture_id), None)
     if mixture is None:
         raise ValueError(f"Unknown controlled fixture: {mixture_id}")
-    mixed = _fixture_packet(mixture["mixture"], mixture_id)
+    mixed = replace(_fixture_packet(mixture["mixture"], mixture_id), mode="controlled_integration")
     reference = _fixture_packet(mixture["unwanted_reference"], mixture_id)
     desired = _fixture_packet(mixture["desired_stem"], mixture_id)
     if not (mixed.sample_count == reference.sample_count == desired.sample_count):

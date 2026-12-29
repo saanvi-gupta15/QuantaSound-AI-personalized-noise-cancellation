@@ -77,6 +77,13 @@ python -c "from quantasound.integration_demo import run_controlled_fixture_demo;
 python -m streamlit run app.py
 ```
 
+Integration check on the Windows Python 3.13 CPU environment: the `tests/`
+unittest suite passed 72 tests, all 18 function-style tests under
+`experiments/` passed, and Streamlit's app test opened all routed pages and
+ran Quantum Lab's QAOA/classical button without an exception. The controlled
+bridge ran the two-, three- and four-source fixtures. These are software and
+synthetic-signal checks, not independent real-world acceptance results.
+
 Validate the original examples with:
 
 ```powershell
