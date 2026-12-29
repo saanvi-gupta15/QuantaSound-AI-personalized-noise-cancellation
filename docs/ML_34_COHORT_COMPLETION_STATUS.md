@@ -1,5 +1,7 @@
 # ML work status after the 34-recording diagnostic cohort
 
+**Status update, 2026-12-29:** The 34 recordings now have completed `pv` and `trisha#1` review histories in local Git-ignored storage, and Rayna and Trisha accepted the tested integration paths. The reviews are not yet adjudicated. The tables below preserve the original 2026-12-23 status; use [project conclusion and handover](PROJECT_CONCLUSION_AND_HANDOVER_V1.md) for the current team-wide status.
+
 **2026-12-23.** The active supplied-audio scope is 34 recordings, not the old prospective 50-slot collection plan. `REAL_WORLD_34_DIAGNOSTIC_PROTOCOL_V1.md` defines the current evidence boundary; the 34-row roster is `data/manifests/proposals/real_collection_34_v1/RECORDING_COHORT_34_V1.csv`. The old 50-slot template and 110-slot protocol remain historical.
 
 ## Done now

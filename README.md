@@ -1,6 +1,6 @@
 # QuantaSound — AI Personalized Noise Cancellation
 
-QuantaSound is a research prototype combining broad multi-label environmental sound recognition, personalized adaptive audio processing, and a simulated QAOA configuration optimizer. This repository is being implemented in three Saanvi work blocks: (1) taxonomy and dataset foundation, (2) custom model and training/evaluation pipeline, and (3) inference, integration, and Environmental Intelligence interface.
+QuantaSound is a research prototype combining broad multi-label environmental sound recognition, personalized adaptive audio processing, and a simulated QAOA configuration optimizer. The shared app now connects the three components for a controlled software demonstration. See the [project conclusion and handover](docs/PROJECT_CONCLUSION_AND_HANDOVER_V1.md) for accepted integration scope, measured results, and remaining research evidence requirements.
 
 **Current ML handoff:** see [the integration API and fixture guide](docs/FINAL_ML_INTEGRATION_HANDOVER.md), [the 34-recording diagnostic protocol](docs/REAL_WORLD_34_DIAGNOSTIC_PROTOCOL_V1.md), [results and exports](docs/real_audio_34_v1/README.md), [blind review instructions](docs/REAL_WORLD_34_REVIEW_HANDOFF.md), and [completion status](docs/ML_34_COHORT_COMPLETION_STATUS.md). The earlier 50- and 110-recording plans remain historical. The 34 supplied recordings have already been exposed to model predictions and are not an untouched final test. Raw user audio is local and excluded from Git; the reports and hash roster are shareable without it.
 
