@@ -22,6 +22,9 @@ class AppSmokeTests(unittest.TestCase):
         app.sidebar.radio[0].set_value("Quantum Lab").run()
         self.assertFalse(app.exception)
         self.assertEqual(app.title[0].value, "Quantum Lab")
+        app.sidebar.radio[0].set_value("Controlled Integration Demo").run()
+        self.assertFalse(app.exception)
+        self.assertEqual(app.title[0].value, "Controlled Integration Demo")
 
 
 if __name__ == "__main__":

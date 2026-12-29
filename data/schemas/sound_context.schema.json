@@ -32,6 +32,7 @@
     "model_version": {"type": "string", "minLength": 1},
     "recognition_profile": {"enum": ["broad", "focused"]},
     "checkpoint_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "threshold_version": {"enum": ["checkpoint-saved-v1", "focused-validation-retuned-v1"]},
     "taxonomy_version": {"type": "string", "minLength": 1},
     "inference_ms": {"type": "number", "minimum": 0}
   },

@@ -38,7 +38,7 @@ def class_evidence_rows(path: str, modified_ns: int) -> dict[str, dict]:
 
 st.set_page_config(page_title="QuantaSound", page_icon="🔊", layout="wide")
 section = st.sidebar.radio("QuantaSound", ["Environmental Intelligence", "34-Recording Blind Review", "50-Recording Pilot", "Crop Review",
-                                          "Personalized ANC Studio", "Quantum Lab"])
+                                          "Personalized ANC Studio", "Quantum Lab", "Controlled Integration Demo"])
 st.sidebar.caption("Research prototype · components show their measured capabilities")
 
 if section == "Crop Review":
@@ -62,8 +62,53 @@ if section == "Personalized ANC Studio":
     render_anc_studio()
     st.stop()
 if section == "Quantum Lab":
-    from src.quantum_lab.ui import render
+    try:
+        from src.quantum_lab.ui import render
+    except ModuleNotFoundError as error:
+        if error.name not in {"qiskit", "qiskit_aer"}:
+            raise
+        st.title(section)
+        st.error("Quantum Lab needs the Qiskit dependencies listed in requirements.txt.")
+        st.stop()
     render()
+    st.stop()
+
+if section == "Controlled Integration Demo":
+    from src.quantasound.integration_demo import run_controlled_fixture_demo
+
+    st.title(section)
+    st.caption("One controlled synthetic audio ID through sound recognition, a recorded QAOA setting, and offline ANC.")
+    st.info("The classifier supplies context only. The recorded QAOA setting comes from a separate ANC parameter sweep; "
+            "its selection does not depend on classifier scores. The reference is an exact synthetic stem.")
+    demo_profile = st.selectbox("Recognition profile", ["broad", "focused"], key="integration_profile")
+    demo_mixture = st.selectbox("Controlled mixture", ["controlled_2_source_v1", "controlled_3_source_v1",
+                                                    "controlled_4_source_v1"], key="integration_mixture")
+    if st.button("Run controlled integration", type="primary"):
+        try:
+            st.session_state["integration_result"] = run_controlled_fixture_demo(demo_profile, demo_mixture)
+            st.session_state["integration_selection"] = (demo_profile, demo_mixture)
+        except (ValueError, RuntimeError, OSError) as error:
+            st.session_state.pop("integration_result", None)
+            st.error(f"Controlled integration failed: {error}")
+    integrated = st.session_state.get("integration_result")
+    if integrated is not None and st.session_state.get("integration_selection") == (demo_profile, demo_mixture):
+        report = integrated["report"]
+        st.success(f"Processed {report['audio_id']} with {report['processing']['algorithm']}.")
+        st.caption(f"Classifier: {report['sound_context']['model_version']} · "
+                   f"Thresholds: {report['sound_context']['threshold_version']} · "
+                   f"Selected configuration: {report['optimization']['filter_config']}")
+        if not report["optimization"]["optimizer_success"]:
+            st.caption("The recorded QAOA run found a feasible configuration but did not report optimizer convergence.")
+        st.write("Classifier detections:", ", ".join(report["sound_context"]["detected_sounds"]) or "none")
+        st.json(report["processing"]["metrics"])
+        left, right = st.columns(2)
+        left.audio(integrated["original_audio"], sample_rate=integrated["sample_rate"])
+        right.audio(integrated["processed_audio"], sample_rate=integrated["sample_rate"])
+        st.download_button("Download joined integration report (JSON)",
+                           data=json.dumps(report, indent=2),
+                           file_name=f"{demo_mixture}_{demo_profile}_integration.json",
+                           mime="application/json")
+        st.caption("Synthetic fixture results do not establish environmental recognition, live ANC, or quantum advantage.")
     st.stop()
 
 st.title("Environmental Intelligence")

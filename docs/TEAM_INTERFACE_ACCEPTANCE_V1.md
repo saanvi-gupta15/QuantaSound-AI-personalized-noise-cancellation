@@ -1,8 +1,9 @@
 # Team interface acceptance record template
 
 Schema: `sound_context.schema.json` version 1.0 and `audio_packet.schema.json`.
-Fixture: `tests/fixtures/sound_context_eleven_v1.json` paired with
-`tests/fixtures/audio_packet_metadata_v1.json` and `mixture.wav`.
+Fixture: `tests/fixtures/integration_audio_v1/manifest.json` with its
+two-, three- and four-source WAVs, aligned references and stems, plus the
+SoundContext examples and `Controlled Integration Demo` in `app.py`.
 
 | Consumer | Reviewer ID | Date | Schema accepted? | Fixture validated? | Timestamp interpretation confirmed? | Changes requested |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Rayna and Trisha integration handover v1
 
-**Status:** proposed contract; neither Rayna nor Trisha has recorded acceptance.
+**Status:** the ML, offline ANC and Quantum Lab components are routed in the shared app. The controlled fixture bridge joins their recorded outputs; neither Rayna nor Trisha has recorded interface acceptance.
 
 The callable entry point is `src.quantasound.service.predict_sound_context(packet, profile="broad")`;
 `profile="focused"` selects the existing 11-output research checkpoint. Both
@@ -29,6 +29,9 @@ control: `automatic_control_allowed=false`. `separation_available` and
 New contexts also include optional, additive `recognition_profile` (`broad` or
 `focused`) and the pinned `checkpoint_sha256`. Consumers should reject a
 profile/hash mismatch and never combine scores from the two profiles.
+They may also include `threshold_version`: `checkpoint-saved-v1` for broad or
+`focused-validation-retuned-v1` for focused. The v1 schema accepts this
+versioned field; older checked-in examples without it remain valid.
 
 The schema rejects unlisted fields (`additionalProperties` is false). A
 future event-timing revision needs a new schema version. A
@@ -54,6 +57,25 @@ two-, three- and four-source mixtures, unwanted references, gains, offsets,
 seed and hashes. `sound_context_broad_mix3.json` and
 `sound_context_focused_mix3.json` are valid examples for the same `audio_id`.
 The generated signals are not human-labeled environmental recordings.
+
+The shared app's **Controlled Integration Demo** and
+`src/quantasound/integration_demo.py` use one fixture `audio_id` across
+SoundContext, the recorded QAOA selection in
+`experiments/anc_qaoa_evaluation_summary.json`, and Rayna's
+`process_audio(...)` with the fixture's aligned reference and desired stem.
+The bridge verifies fixture hashes, the selected configuration against the
+ANC parameter sweep, and SoundContext against its schema. It does not rerun
+QAOA, infer a filter from classifier scores, or evaluate recognition on real
+environmental sounds. Quantum Lab remains the separate interface for running
+the optimizer when its Qiskit dependencies are installed.
+
+To exercise the joined fixture without changing any model or dataset:
+
+```powershell
+$env:PYTHONPATH='src'
+python -c "from quantasound.integration_demo import run_controlled_fixture_demo; r=run_controlled_fixture_demo('focused'); print(r['report']['audio_id'], r['report']['optimization']['filter_config'], r['report']['processing']['metrics'])"
+python -m streamlit run app.py
+```
 
 Validate the original examples with:
 
