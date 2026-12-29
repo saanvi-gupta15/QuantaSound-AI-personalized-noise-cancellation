@@ -1,6 +1,6 @@
 # Rayna and Trisha integration handover v1
 
-**Status:** the ML, offline ANC and Quantum Lab components are routed in the shared app. Rayna accepted the tested manual ANC Studio and controlled-demo paths; SoundContext schema/timestamp sign-off was not explicit. Trisha's acceptance remains pending. The controlled fixture bridge joins recorded outputs and remains a synthetic-signal demonstration.
+**Status:** the ML, offline ANC and Quantum Lab components are routed in the shared app. Rayna accepted the tested manual ANC Studio and controlled-demo paths; her separate SoundContext schema/timestamp sign-off was not explicit. Trisha accepted AudioPacket/SoundContext v1.0 and the tested Quantum Lab and controlled-demo paths on 2026-12-29, subject to the documented research limits. The fixture bridge remains a synthetic-signal demonstration. See `TEAM_INTERFACE_ACCEPTANCE_V1.md` for exact scope and artifact hashes.
 
 The callable entry point is `src.quantasound.service.predict_sound_context(packet, profile="broad")`;
 `profile="focused"` selects the existing 11-output research checkpoint. Both
@@ -96,7 +96,7 @@ python -c "import json; from jsonschema import validate; from pathlib import Pat
 
 Consumers should reject unknown schema versions, missing IDs, mismatched
 `audio_id`, impossible timestamps or sample rates, and an unfamiliar model or
-taxonomy version. Rayna and Trisha should each record their accepted schema
-version, test fixture hash, parsing result, timestamp interpretation and
-requested changes in a team decision record. Until both respond, integration
-acceptance remains pending.
+taxonomy version. The collaborators' reported checks, accepted scopes and
+remaining Rayna schema/timestamp confirmation are recorded in
+`TEAM_INTERFACE_ACCEPTANCE_V1.md`. Those interface checks do not establish
+real-world recognition, physical ANC or quantum advantage.
