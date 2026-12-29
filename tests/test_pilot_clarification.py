@@ -17,8 +17,13 @@ from src.quantasound import ground_truth, review_ui
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = json.loads((ROOT / "data/schemas/pilot_clarification_event_v1.schema.json").read_text())
+LOCAL_PILOT_DATA = (ground_truth.CLARIFICATION_QUEUE.is_file()
+                    and ground_truth.HISTORY.is_file()
+                    and (ROOT / "data/raw/ESC-50-master/audio").is_dir()
+                    and (ROOT / "data/raw/fsd50k_focus").is_dir())
 
 
+@unittest.skipUnless(LOCAL_PILOT_DATA, "Requires Git-ignored pilot annotations, clarification queue and source WAVs")
 class ClarificationTests(unittest.TestCase):
     def test_frozen_queue_contains_only_original_unmapped_labels_and_valid_audio(self):
         queue = ground_truth.rows(ground_truth.CLARIFICATION_QUEUE)

@@ -83,6 +83,10 @@ unittest suite passed 72 tests, all 18 function-style tests under
 ran Quantum Lab's QAOA/classical button without an exception. The controlled
 bridge ran the two-, three- and four-source fixtures. These are software and
 synthetic-signal checks, not independent real-world acceptance results.
+The pilot/ground-truth tests require raw WAVs and append-only review records
+that are deliberately Git-ignored. On a clean checkout, those specific tests
+report skips with an explicit reason; they still run on the source-data
+machine. A clean-checkout skip is not evidence that human review succeeded.
 
 Validate the original examples with:
 

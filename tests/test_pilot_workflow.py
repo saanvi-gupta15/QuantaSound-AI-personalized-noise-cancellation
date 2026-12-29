@@ -18,9 +18,13 @@ from src.quantasound import review_ui
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = json.loads((ROOT / "data/schemas/pilot_annotation_event_v1.schema.json").read_text())
+LOCAL_PILOT_AUDIO = ((ROOT / "data/raw/ESC-50-master/audio").is_dir()
+                     and (ROOT / "data/raw/fsd50k_focus").is_dir())
+LOCAL_PILOT_HISTORY = ground_truth.HISTORY.is_file()
 
 
 class PilotWorkflowTests(unittest.TestCase):
+    @unittest.skipUnless(LOCAL_PILOT_AUDIO, "Requires Git-ignored ESC-50 and FSD50K source WAVs")
     def test_resampled_pilot_crop_obeys_audio_packet_range(self):
         from src.quantasound.contracts import AudioPacket
         item = next(row for row in ground_truth.rows(ground_truth.PILOT)
@@ -30,6 +34,7 @@ class PilotWorkflowTests(unittest.TestCase):
         self.assertLessEqual(float(abs(crop).max()), 1.0)
         AudioPacket.from_array(crop, 16000, "pilot_exact_crop", item["review_id"])
 
+    @unittest.skipUnless(LOCAL_PILOT_AUDIO, "Requires Git-ignored ESC-50 and FSD50K source WAVs")
     def test_streamlit_submit_advances_and_resumes_without_live_history(self):
         with tempfile.TemporaryDirectory() as folder:
             history = Path(folder) / "history.jsonl"
@@ -80,6 +85,7 @@ class PilotWorkflowTests(unittest.TestCase):
         self.assertIn("speech", names)
         self.assertNotIn(names["speech"], trained)
 
+    @unittest.skipUnless(LOCAL_PILOT_AUDIO, "Requires Git-ignored ESC-50 and FSD50K source WAVs")
     def test_selection_is_frozen_unique_source_and_reproducible(self):
         items = ground_truth.rows(ground_truth.PILOT)
         self.assertEqual(items, ground_truth._pilot_selection())
@@ -93,6 +99,8 @@ class PilotWorkflowTests(unittest.TestCase):
         self.assertTrue(all(ground_truth.digest(ROOT / row["audio_path"]) == row["audio_sha256"]
                             for row in items))
 
+    @unittest.skipUnless(LOCAL_PILOT_AUDIO and LOCAL_PILOT_HISTORY,
+                         "Requires Git-ignored pilot annotations and source WAVs")
     def test_submit_resume_correct_export_and_compare(self):
         first = ground_truth.rows(ground_truth.PILOT)[0]
         live_history_before = ground_truth.digest(ground_truth.HISTORY)

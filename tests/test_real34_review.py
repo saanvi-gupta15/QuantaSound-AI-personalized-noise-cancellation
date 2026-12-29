@@ -6,8 +6,12 @@ from pathlib import Path
 from quantasound.ground_truth import (append_pilot_annotation, build_real34_review_manifest,
                                      pilot_export_rows, pilot_progress, rows)
 
+ROOT = Path(__file__).resolve().parents[1]
+LOCAL_REAL34_AUDIO = (ROOT / "data/raw/real_collection_50_v1/analysis_16k_mono").is_dir()
+
 
 class Real34ReviewTests(unittest.TestCase):
+    @unittest.skipUnless(LOCAL_REAL34_AUDIO, "Requires Git-ignored 34-recording analysis WAVs")
     def test_blind_manifest_and_append_only_resume(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
