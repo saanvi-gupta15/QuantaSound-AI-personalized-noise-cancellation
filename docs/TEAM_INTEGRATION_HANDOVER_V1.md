@@ -1,6 +1,6 @@
 # Rayna and Trisha integration handover v1
 
-**Status:** the ML, offline ANC and Quantum Lab components are routed in the shared app. The controlled fixture bridge joins their recorded outputs; neither Rayna nor Trisha has recorded interface acceptance.
+**Status:** the ML, offline ANC and Quantum Lab components are routed in the shared app. Rayna accepted the tested manual ANC Studio and controlled-demo paths; SoundContext schema/timestamp sign-off was not explicit. Trisha's acceptance remains pending. The controlled fixture bridge joins recorded outputs and remains a synthetic-signal demonstration.
 
 The callable entry point is `src.quantasound.service.predict_sound_context(packet, profile="broad")`;
 `profile="focused"` selects the existing 11-output research checkpoint. Both
