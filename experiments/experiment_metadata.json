@@ -1,0 +1,51 @@
+{
+    "timestamp_utc": "2026-12-20T13:06:34.140543+00:00",
+    "data_source": "synthetic",
+    "input_file": "synthetic_benchmark.csv",
+    "number_of_experiments": 4,
+    "number_of_configurations": 4,
+    "objective_weights": {
+        "residual_noise_energy": 0.4,
+        "distortion": 0.25,
+        "latency_ms": 0.15,
+        "preference_error": 0.2
+    },
+    "normalization_ranges": {
+        "residual_noise_energy": {
+            "minimum": 0.15,
+            "maximum": 0.25
+        },
+        "distortion": {
+            "minimum": 0.08,
+            "maximum": 0.12
+        },
+        "latency_ms": {
+            "minimum": 5.0,
+            "maximum": 8.0
+        },
+        "preference_error": {
+            "minimum": 0.1,
+            "maximum": 0.2
+        }
+    },
+    "qubo_penalty": 2.0,
+    "qaoa": {
+        "depth_p": 1,
+        "shots": 1024,
+        "max_iterations": 60,
+        "seeds": [
+            42,
+            123,
+            2026
+        ],
+        "simulator": "Qiskit AerSimulator"
+    },
+    "software": {
+        "python": "3.11.9",
+        "qiskit": "2.6.3",
+        "qiskit_aer": "0.18.4",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "pandas": "3.1.2"
+    }
+}

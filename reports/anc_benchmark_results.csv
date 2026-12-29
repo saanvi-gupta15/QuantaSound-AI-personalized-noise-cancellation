@@ -1,0 +1,4 @@
+experiment_id,audio_id,noise_classes,context,preference_profile_id,algorithm,filter_length,step_size,forgetting_factor,input_snr_db,output_snr_db,residual_noise_energy,distortion,latency_ms,preference_error
+ANC_LMS_REPEATED,synthetic_001,correlated_synthetic_noise,controlled_simulation,default,LMS,8,0.01,,9.900701722752006,22.604097129924522,0.0012481504288716786,7.4290060199509895,557.0409000385553,
+ANC_NLMS_REPEATED,synthetic_001,correlated_synthetic_noise,controlled_simulation,default,NLMS,8,0.05,,9.900701722752006,14.747547358098881,0.007549409321990201,18.31237809358751,687.4425999820232,
+ANC_RLS_REPEATED,synthetic_001,correlated_synthetic_noise,controlled_simulation,default,RLS,8,,0.99,9.900701722752006,14.131766811726113,0.008690294565552903,19.652546552910806,1914.4904000218958,

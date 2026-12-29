@@ -57,10 +57,9 @@ if section == "50-Recording Pilot":
     st.stop()
 
 if section == "Personalized ANC Studio":
-    st.title(section)
-    st.info("Rayna's processing module will be connected here when its branch is ready. "
-            "The classifier already exports versioned sound context and original audio metadata.")
-    st.caption("No processing or cancellation result is presented without Rayna's implementation.")
+    from src.quantasound.anc_studio import render_anc_studio
+
+    render_anc_studio()
     st.stop()
 if section == "Quantum Lab":
     from src.quantum_lab.ui import render
