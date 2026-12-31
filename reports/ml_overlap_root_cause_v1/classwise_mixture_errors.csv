@@ -1,0 +1,177 @@
+split,profile,category,class_id,class_name,support,known_negatives,tp,fp,fn,tn,precision,recall,f1
+validation,active_cnn,two_source,/m/09x0r,Speech,20,17,2,0,18,17,1.0,0.1,0.18181818181818182
+validation,active_cnn,two_source,/m/04rlf,Music,15,17,3,0,12,17,1.0,0.2,0.3333333333333333
+validation,active_cnn,two_source,/m/03kmc9,Siren,13,15,5,0,8,15,1.0,0.38461538461538464,0.5555555555555556
+validation,active_cnn,two_source,/m/07jdr,Train,9,17,5,9,4,8,0.35714285714285715,0.5555555555555556,0.43478260869565216
+validation,active_cnn,two_source,/m/01m2v,Computer keyboard,15,13,2,0,13,13,1.0,0.13333333333333333,0.23529411764705882
+validation,active_cnn,two_source,/m/01yrx,Cat,13,16,2,0,11,16,1.0,0.15384615384615385,0.26666666666666666
+validation,active_cnn,two_source,/m/03qc9zr,Screaming,13,17,3,1,10,16,0.75,0.23076923076923078,0.35294117647058826
+validation,active_cnn,two_source,/m/0912c9,"Vehicle horn, car horn, honking",21,10,2,0,19,10,1.0,0.09523809523809523,0.17391304347826086
+validation,active_cnn,two_source,/m/02mk9,Engine,10,14,1,0,9,14,1.0,0.1,0.18181818181818182
+validation,active_cnn,two_source,/m/06mb1,Rain,18,7,2,0,16,7,1.0,0.1111111111111111,0.2
+validation,active_cnn,two_source,/m/0d31p,Vacuum cleaner,19,10,2,0,17,10,1.0,0.10526315789473684,0.19047619047619047
+validation,active_cnn,three_source,/m/09x0r,Speech,26,3,1,0,25,3,1.0,0.038461538461538464,0.07407407407407407
+validation,active_cnn,three_source,/m/04rlf,Music,24,3,0,0,24,3,0.0,0.0,0.0
+validation,active_cnn,three_source,/m/03kmc9,Siren,14,3,2,0,12,3,1.0,0.14285714285714285,0.25
+validation,active_cnn,three_source,/m/07jdr,Train,17,3,9,3,8,0,0.75,0.5294117647058824,0.6206896551724138
+validation,active_cnn,three_source,/m/01m2v,Computer keyboard,21,2,1,0,20,2,1.0,0.047619047619047616,0.09090909090909091
+validation,active_cnn,three_source,/m/01yrx,Cat,24,3,2,0,22,3,1.0,0.08333333333333333,0.15384615384615385
+validation,active_cnn,three_source,/m/03qc9zr,Screaming,29,3,1,0,28,3,1.0,0.034482758620689655,0.06666666666666667
+validation,active_cnn,three_source,/m/0912c9,"Vehicle horn, car horn, honking",26,1,0,0,26,1,0.0,0.0,0.0
+validation,active_cnn,three_source,/m/02mk9,Engine,21,2,4,0,17,2,1.0,0.19047619047619047,0.32
+validation,active_cnn,three_source,/m/06mb1,Rain,20,1,3,0,17,1,1.0,0.15,0.2608695652173913
+validation,active_cnn,three_source,/m/0d31p,Vacuum cleaner,25,0,0,0,25,0,0.0,0.0,0.0
+validation,clip_source_aware,two_source,/m/09x0r,Speech,20,17,2,0,18,17,1.0,0.1,0.18181818181818182
+validation,clip_source_aware,two_source,/m/04rlf,Music,15,17,3,0,12,17,1.0,0.2,0.3333333333333333
+validation,clip_source_aware,two_source,/m/03kmc9,Siren,13,15,6,0,7,15,1.0,0.46153846153846156,0.631578947368421
+validation,clip_source_aware,two_source,/m/07jdr,Train,9,17,5,10,4,7,0.3333333333333333,0.5555555555555556,0.4166666666666667
+validation,clip_source_aware,two_source,/m/01m2v,Computer keyboard,15,13,2,0,13,13,1.0,0.13333333333333333,0.23529411764705882
+validation,clip_source_aware,two_source,/m/01yrx,Cat,13,16,2,0,11,16,1.0,0.15384615384615385,0.26666666666666666
+validation,clip_source_aware,two_source,/m/03qc9zr,Screaming,13,17,4,1,9,16,0.8,0.3076923076923077,0.4444444444444444
+validation,clip_source_aware,two_source,/m/0912c9,"Vehicle horn, car horn, honking",21,10,1,0,20,10,1.0,0.047619047619047616,0.09090909090909091
+validation,clip_source_aware,two_source,/m/02mk9,Engine,10,14,1,0,9,14,1.0,0.1,0.18181818181818182
+validation,clip_source_aware,two_source,/m/06mb1,Rain,18,7,4,0,14,7,1.0,0.2222222222222222,0.36363636363636365
+validation,clip_source_aware,two_source,/m/0d31p,Vacuum cleaner,19,10,2,0,17,10,1.0,0.10526315789473684,0.19047619047619047
+validation,clip_source_aware,three_source,/m/09x0r,Speech,26,3,1,0,25,3,1.0,0.038461538461538464,0.07407407407407407
+validation,clip_source_aware,three_source,/m/04rlf,Music,24,3,0,0,24,3,0.0,0.0,0.0
+validation,clip_source_aware,three_source,/m/03kmc9,Siren,14,3,3,0,11,3,1.0,0.21428571428571427,0.35294117647058826
+validation,clip_source_aware,three_source,/m/07jdr,Train,17,3,9,3,8,0,0.75,0.5294117647058824,0.6206896551724138
+validation,clip_source_aware,three_source,/m/01m2v,Computer keyboard,21,2,1,0,20,2,1.0,0.047619047619047616,0.09090909090909091
+validation,clip_source_aware,three_source,/m/01yrx,Cat,24,3,1,0,23,3,1.0,0.041666666666666664,0.08
+validation,clip_source_aware,three_source,/m/03qc9zr,Screaming,29,3,3,0,26,3,1.0,0.10344827586206896,0.1875
+validation,clip_source_aware,three_source,/m/0912c9,"Vehicle horn, car horn, honking",26,1,0,0,26,1,0.0,0.0,0.0
+validation,clip_source_aware,three_source,/m/02mk9,Engine,21,2,2,0,19,2,1.0,0.09523809523809523,0.17391304347826086
+validation,clip_source_aware,three_source,/m/06mb1,Rain,20,1,4,0,16,1,1.0,0.2,0.3333333333333333
+validation,clip_source_aware,three_source,/m/0d31p,Vacuum cleaner,25,0,0,0,25,0,0.0,0.0,0.0
+validation,temporal_isolated,two_source,/m/09x0r,Speech,20,17,2,0,18,17,1.0,0.1,0.18181818181818182
+validation,temporal_isolated,two_source,/m/04rlf,Music,15,17,3,0,12,17,1.0,0.2,0.3333333333333333
+validation,temporal_isolated,two_source,/m/03kmc9,Siren,13,15,5,0,8,15,1.0,0.38461538461538464,0.5555555555555556
+validation,temporal_isolated,two_source,/m/07jdr,Train,9,17,4,8,5,9,0.3333333333333333,0.4444444444444444,0.38095238095238093
+validation,temporal_isolated,two_source,/m/01m2v,Computer keyboard,15,13,2,0,13,13,1.0,0.13333333333333333,0.23529411764705882
+validation,temporal_isolated,two_source,/m/01yrx,Cat,13,16,2,0,11,16,1.0,0.15384615384615385,0.26666666666666666
+validation,temporal_isolated,two_source,/m/03qc9zr,Screaming,13,17,3,1,10,16,0.75,0.23076923076923078,0.35294117647058826
+validation,temporal_isolated,two_source,/m/0912c9,"Vehicle horn, car horn, honking",21,10,1,0,20,10,1.0,0.047619047619047616,0.09090909090909091
+validation,temporal_isolated,two_source,/m/02mk9,Engine,10,14,1,0,9,14,1.0,0.1,0.18181818181818182
+validation,temporal_isolated,two_source,/m/06mb1,Rain,18,7,2,0,16,7,1.0,0.1111111111111111,0.2
+validation,temporal_isolated,two_source,/m/0d31p,Vacuum cleaner,19,10,1,0,18,10,1.0,0.05263157894736842,0.1
+validation,temporal_isolated,three_source,/m/09x0r,Speech,26,3,0,0,26,3,0.0,0.0,0.0
+validation,temporal_isolated,three_source,/m/04rlf,Music,24,3,0,0,24,3,0.0,0.0,0.0
+validation,temporal_isolated,three_source,/m/03kmc9,Siren,14,3,2,0,12,3,1.0,0.14285714285714285,0.25
+validation,temporal_isolated,three_source,/m/07jdr,Train,17,3,9,3,8,0,0.75,0.5294117647058824,0.6206896551724138
+validation,temporal_isolated,three_source,/m/01m2v,Computer keyboard,21,2,1,0,20,2,1.0,0.047619047619047616,0.09090909090909091
+validation,temporal_isolated,three_source,/m/01yrx,Cat,24,3,1,0,23,3,1.0,0.041666666666666664,0.08
+validation,temporal_isolated,three_source,/m/03qc9zr,Screaming,29,3,1,0,28,3,1.0,0.034482758620689655,0.06666666666666667
+validation,temporal_isolated,three_source,/m/0912c9,"Vehicle horn, car horn, honking",26,1,0,0,26,1,0.0,0.0,0.0
+validation,temporal_isolated,three_source,/m/02mk9,Engine,21,2,4,0,17,2,1.0,0.19047619047619047,0.32
+validation,temporal_isolated,three_source,/m/06mb1,Rain,20,1,2,0,18,1,1.0,0.1,0.18181818181818182
+validation,temporal_isolated,three_source,/m/0d31p,Vacuum cleaner,25,0,0,0,25,0,0.0,0.0,0.0
+validation,temporal_source_aware,two_source,/m/09x0r,Speech,20,17,2,0,18,17,1.0,0.1,0.18181818181818182
+validation,temporal_source_aware,two_source,/m/04rlf,Music,15,17,3,0,12,17,1.0,0.2,0.3333333333333333
+validation,temporal_source_aware,two_source,/m/03kmc9,Siren,13,15,6,0,7,15,1.0,0.46153846153846156,0.631578947368421
+validation,temporal_source_aware,two_source,/m/07jdr,Train,9,17,6,12,3,5,0.3333333333333333,0.6666666666666666,0.4444444444444444
+validation,temporal_source_aware,two_source,/m/01m2v,Computer keyboard,15,13,2,0,13,13,1.0,0.13333333333333333,0.23529411764705882
+validation,temporal_source_aware,two_source,/m/01yrx,Cat,13,16,2,0,11,16,1.0,0.15384615384615385,0.26666666666666666
+validation,temporal_source_aware,two_source,/m/03qc9zr,Screaming,13,17,3,1,10,16,0.75,0.23076923076923078,0.35294117647058826
+validation,temporal_source_aware,two_source,/m/0912c9,"Vehicle horn, car horn, honking",21,10,1,0,20,10,1.0,0.047619047619047616,0.09090909090909091
+validation,temporal_source_aware,two_source,/m/02mk9,Engine,10,14,1,0,9,14,1.0,0.1,0.18181818181818182
+validation,temporal_source_aware,two_source,/m/06mb1,Rain,18,7,3,0,15,7,1.0,0.16666666666666666,0.2857142857142857
+validation,temporal_source_aware,two_source,/m/0d31p,Vacuum cleaner,19,10,3,0,16,10,1.0,0.15789473684210525,0.2727272727272727
+validation,temporal_source_aware,three_source,/m/09x0r,Speech,26,3,1,0,25,3,1.0,0.038461538461538464,0.07407407407407407
+validation,temporal_source_aware,three_source,/m/04rlf,Music,24,3,0,0,24,3,0.0,0.0,0.0
+validation,temporal_source_aware,three_source,/m/03kmc9,Siren,14,3,3,0,11,3,1.0,0.21428571428571427,0.35294117647058826
+validation,temporal_source_aware,three_source,/m/07jdr,Train,17,3,10,3,7,0,0.7692307692307693,0.5882352941176471,0.6666666666666666
+validation,temporal_source_aware,three_source,/m/01m2v,Computer keyboard,21,2,1,0,20,2,1.0,0.047619047619047616,0.09090909090909091
+validation,temporal_source_aware,three_source,/m/01yrx,Cat,24,3,1,0,23,3,1.0,0.041666666666666664,0.08
+validation,temporal_source_aware,three_source,/m/03qc9zr,Screaming,29,3,2,0,27,3,1.0,0.06896551724137931,0.12903225806451613
+validation,temporal_source_aware,three_source,/m/0912c9,"Vehicle horn, car horn, honking",26,1,0,0,26,1,0.0,0.0,0.0
+validation,temporal_source_aware,three_source,/m/02mk9,Engine,21,2,1,0,20,2,1.0,0.047619047619047616,0.09090909090909091
+validation,temporal_source_aware,three_source,/m/06mb1,Rain,20,1,4,0,16,1,1.0,0.2,0.3333333333333333
+validation,temporal_source_aware,three_source,/m/0d31p,Vacuum cleaner,25,0,0,0,25,0,0.0,0.0,0.0
+test,active_cnn,two_source,/m/09x0r,Speech,22,12,1,0,21,12,1.0,0.045454545454545456,0.08695652173913043
+test,active_cnn,two_source,/m/04rlf,Music,14,12,2,0,12,12,1.0,0.14285714285714285,0.25
+test,active_cnn,two_source,/m/03kmc9,Siren,8,11,1,0,7,11,1.0,0.125,0.2222222222222222
+test,active_cnn,two_source,/m/07jdr,Train,20,10,9,6,11,4,0.6,0.45,0.5142857142857142
+test,active_cnn,two_source,/m/01m2v,Computer keyboard,17,9,3,0,14,9,1.0,0.17647058823529413,0.3
+test,active_cnn,two_source,/m/01yrx,Cat,10,11,1,0,9,11,1.0,0.1,0.18181818181818182
+test,active_cnn,two_source,/m/03qc9zr,Screaming,19,12,1,0,18,12,1.0,0.05263157894736842,0.1
+test,active_cnn,two_source,/m/0912c9,"Vehicle horn, car horn, honking",17,7,0,0,17,7,0.0,0.0,0.0
+test,active_cnn,two_source,/m/02mk9,Engine,14,7,4,0,10,7,1.0,0.2857142857142857,0.4444444444444444
+test,active_cnn,two_source,/m/06mb1,Rain,13,8,2,0,11,8,1.0,0.15384615384615385,0.26666666666666666
+test,active_cnn,two_source,/m/0d31p,Vacuum cleaner,15,9,0,0,15,9,0.0,0.0,0.0
+test,active_cnn,three_source,/m/09x0r,Speech,24,4,1,0,23,4,1.0,0.041666666666666664,0.08
+test,active_cnn,three_source,/m/04rlf,Music,27,4,1,0,26,4,1.0,0.037037037037037035,0.07142857142857142
+test,active_cnn,three_source,/m/03kmc9,Siren,16,3,3,0,13,3,1.0,0.1875,0.3157894736842105
+test,active_cnn,three_source,/m/07jdr,Train,18,4,10,4,8,0,0.7142857142857143,0.5555555555555556,0.625
+test,active_cnn,three_source,/m/01m2v,Computer keyboard,20,4,0,0,20,4,0.0,0.0,0.0
+test,active_cnn,three_source,/m/01yrx,Cat,22,4,2,0,20,4,1.0,0.09090909090909091,0.16666666666666666
+test,active_cnn,three_source,/m/03qc9zr,Screaming,26,4,1,0,25,4,1.0,0.038461538461538464,0.07407407407407407
+test,active_cnn,three_source,/m/0912c9,"Vehicle horn, car horn, honking",22,2,0,0,22,2,0.0,0.0,0.0
+test,active_cnn,three_source,/m/02mk9,Engine,24,2,2,0,22,2,1.0,0.08333333333333333,0.15384615384615385
+test,active_cnn,three_source,/m/06mb1,Rain,28,0,2,0,26,0,1.0,0.07142857142857142,0.13333333333333333
+test,active_cnn,three_source,/m/0d31p,Vacuum cleaner,22,1,1,0,21,1,1.0,0.045454545454545456,0.08695652173913043
+test,clip_source_aware,two_source,/m/09x0r,Speech,22,12,1,0,21,12,1.0,0.045454545454545456,0.08695652173913043
+test,clip_source_aware,two_source,/m/04rlf,Music,14,12,2,0,12,12,1.0,0.14285714285714285,0.25
+test,clip_source_aware,two_source,/m/03kmc9,Siren,8,11,1,0,7,11,1.0,0.125,0.2222222222222222
+test,clip_source_aware,two_source,/m/07jdr,Train,20,10,7,6,13,4,0.5384615384615384,0.35,0.42424242424242425
+test,clip_source_aware,two_source,/m/01m2v,Computer keyboard,17,9,3,0,14,9,1.0,0.17647058823529413,0.3
+test,clip_source_aware,two_source,/m/01yrx,Cat,10,11,1,0,9,11,1.0,0.1,0.18181818181818182
+test,clip_source_aware,two_source,/m/03qc9zr,Screaming,19,12,1,0,18,12,1.0,0.05263157894736842,0.1
+test,clip_source_aware,two_source,/m/0912c9,"Vehicle horn, car horn, honking",17,7,0,0,17,7,0.0,0.0,0.0
+test,clip_source_aware,two_source,/m/02mk9,Engine,14,7,4,0,10,7,1.0,0.2857142857142857,0.4444444444444444
+test,clip_source_aware,two_source,/m/06mb1,Rain,13,8,4,0,9,8,1.0,0.3076923076923077,0.47058823529411764
+test,clip_source_aware,two_source,/m/0d31p,Vacuum cleaner,15,9,1,0,14,9,1.0,0.06666666666666667,0.125
+test,clip_source_aware,three_source,/m/09x0r,Speech,24,4,1,0,23,4,1.0,0.041666666666666664,0.08
+test,clip_source_aware,three_source,/m/04rlf,Music,27,4,1,0,26,4,1.0,0.037037037037037035,0.07142857142857142
+test,clip_source_aware,three_source,/m/03kmc9,Siren,16,3,3,0,13,3,1.0,0.1875,0.3157894736842105
+test,clip_source_aware,three_source,/m/07jdr,Train,18,4,10,4,8,0,0.7142857142857143,0.5555555555555556,0.625
+test,clip_source_aware,three_source,/m/01m2v,Computer keyboard,20,4,0,0,20,4,0.0,0.0,0.0
+test,clip_source_aware,three_source,/m/01yrx,Cat,22,4,2,0,20,4,1.0,0.09090909090909091,0.16666666666666666
+test,clip_source_aware,three_source,/m/03qc9zr,Screaming,26,4,1,0,25,4,1.0,0.038461538461538464,0.07407407407407407
+test,clip_source_aware,three_source,/m/0912c9,"Vehicle horn, car horn, honking",22,2,0,0,22,2,0.0,0.0,0.0
+test,clip_source_aware,three_source,/m/02mk9,Engine,24,2,1,0,23,2,1.0,0.041666666666666664,0.08
+test,clip_source_aware,three_source,/m/06mb1,Rain,28,0,4,0,24,0,1.0,0.14285714285714285,0.25
+test,clip_source_aware,three_source,/m/0d31p,Vacuum cleaner,22,1,2,0,20,1,1.0,0.09090909090909091,0.16666666666666666
+test,temporal_isolated,two_source,/m/09x0r,Speech,22,12,1,0,21,12,1.0,0.045454545454545456,0.08695652173913043
+test,temporal_isolated,two_source,/m/04rlf,Music,14,12,2,0,12,12,1.0,0.14285714285714285,0.25
+test,temporal_isolated,two_source,/m/03kmc9,Siren,8,11,1,0,7,11,1.0,0.125,0.2222222222222222
+test,temporal_isolated,two_source,/m/07jdr,Train,20,10,7,6,13,4,0.5384615384615384,0.35,0.42424242424242425
+test,temporal_isolated,two_source,/m/01m2v,Computer keyboard,17,9,3,0,14,9,1.0,0.17647058823529413,0.3
+test,temporal_isolated,two_source,/m/01yrx,Cat,10,11,1,0,9,11,1.0,0.1,0.18181818181818182
+test,temporal_isolated,two_source,/m/03qc9zr,Screaming,19,12,1,0,18,12,1.0,0.05263157894736842,0.1
+test,temporal_isolated,two_source,/m/0912c9,"Vehicle horn, car horn, honking",17,7,0,0,17,7,0.0,0.0,0.0
+test,temporal_isolated,two_source,/m/02mk9,Engine,14,7,4,0,10,7,1.0,0.2857142857142857,0.4444444444444444
+test,temporal_isolated,two_source,/m/06mb1,Rain,13,8,1,0,12,8,1.0,0.07692307692307693,0.14285714285714285
+test,temporal_isolated,two_source,/m/0d31p,Vacuum cleaner,15,9,0,0,15,9,0.0,0.0,0.0
+test,temporal_isolated,three_source,/m/09x0r,Speech,24,4,1,0,23,4,1.0,0.041666666666666664,0.08
+test,temporal_isolated,three_source,/m/04rlf,Music,27,4,1,0,26,4,1.0,0.037037037037037035,0.07142857142857142
+test,temporal_isolated,three_source,/m/03kmc9,Siren,16,3,3,0,13,3,1.0,0.1875,0.3157894736842105
+test,temporal_isolated,three_source,/m/07jdr,Train,18,4,10,4,8,0,0.7142857142857143,0.5555555555555556,0.625
+test,temporal_isolated,three_source,/m/01m2v,Computer keyboard,20,4,0,0,20,4,0.0,0.0,0.0
+test,temporal_isolated,three_source,/m/01yrx,Cat,22,4,2,0,20,4,1.0,0.09090909090909091,0.16666666666666666
+test,temporal_isolated,three_source,/m/03qc9zr,Screaming,26,4,1,0,25,4,1.0,0.038461538461538464,0.07407407407407407
+test,temporal_isolated,three_source,/m/0912c9,"Vehicle horn, car horn, honking",22,2,0,0,22,2,0.0,0.0,0.0
+test,temporal_isolated,three_source,/m/02mk9,Engine,24,2,2,0,22,2,1.0,0.08333333333333333,0.15384615384615385
+test,temporal_isolated,three_source,/m/06mb1,Rain,28,0,2,0,26,0,1.0,0.07142857142857142,0.13333333333333333
+test,temporal_isolated,three_source,/m/0d31p,Vacuum cleaner,22,1,0,0,22,1,0.0,0.0,0.0
+test,temporal_source_aware,two_source,/m/09x0r,Speech,22,12,1,0,21,12,1.0,0.045454545454545456,0.08695652173913043
+test,temporal_source_aware,two_source,/m/04rlf,Music,14,12,2,0,12,12,1.0,0.14285714285714285,0.25
+test,temporal_source_aware,two_source,/m/03kmc9,Siren,8,11,1,0,7,11,1.0,0.125,0.2222222222222222
+test,temporal_source_aware,two_source,/m/07jdr,Train,20,10,12,8,8,2,0.6,0.6,0.6
+test,temporal_source_aware,two_source,/m/01m2v,Computer keyboard,17,9,4,0,13,9,1.0,0.23529411764705882,0.38095238095238093
+test,temporal_source_aware,two_source,/m/01yrx,Cat,10,11,1,0,9,11,1.0,0.1,0.18181818181818182
+test,temporal_source_aware,two_source,/m/03qc9zr,Screaming,19,12,1,0,18,12,1.0,0.05263157894736842,0.1
+test,temporal_source_aware,two_source,/m/0912c9,"Vehicle horn, car horn, honking",17,7,0,0,17,7,0.0,0.0,0.0
+test,temporal_source_aware,two_source,/m/02mk9,Engine,14,7,4,0,10,7,1.0,0.2857142857142857,0.4444444444444444
+test,temporal_source_aware,two_source,/m/06mb1,Rain,13,8,4,0,9,8,1.0,0.3076923076923077,0.47058823529411764
+test,temporal_source_aware,two_source,/m/0d31p,Vacuum cleaner,15,9,1,0,14,9,1.0,0.06666666666666667,0.125
+test,temporal_source_aware,three_source,/m/09x0r,Speech,24,4,1,0,23,4,1.0,0.041666666666666664,0.08
+test,temporal_source_aware,three_source,/m/04rlf,Music,27,4,1,0,26,4,1.0,0.037037037037037035,0.07142857142857142
+test,temporal_source_aware,three_source,/m/03kmc9,Siren,16,3,3,0,13,3,1.0,0.1875,0.3157894736842105
+test,temporal_source_aware,three_source,/m/07jdr,Train,18,4,13,4,5,0,0.7647058823529411,0.7222222222222222,0.7428571428571429
+test,temporal_source_aware,three_source,/m/01m2v,Computer keyboard,20,4,0,0,20,4,0.0,0.0,0.0
+test,temporal_source_aware,three_source,/m/01yrx,Cat,22,4,2,0,20,4,1.0,0.09090909090909091,0.16666666666666666
+test,temporal_source_aware,three_source,/m/03qc9zr,Screaming,26,4,1,0,25,4,1.0,0.038461538461538464,0.07407407407407407
+test,temporal_source_aware,three_source,/m/0912c9,"Vehicle horn, car horn, honking",22,2,0,0,22,2,0.0,0.0,0.0
+test,temporal_source_aware,three_source,/m/02mk9,Engine,24,2,1,0,23,2,1.0,0.041666666666666664,0.08
+test,temporal_source_aware,three_source,/m/06mb1,Rain,28,0,2,0,26,0,1.0,0.07142857142857142,0.13333333333333333
+test,temporal_source_aware,three_source,/m/0d31p,Vacuum cleaner,22,1,2,0,20,1,1.0,0.09090909090909091,0.16666666666666666

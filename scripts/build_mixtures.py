@@ -43,15 +43,26 @@ def read_source(row: dict, root: Path, duration_s: float, rng: np.random.Generat
 
 def generate(source_manifest: Path, output_dir: Path, count_per_split: int = 100,
              min_sources: int = 2, max_sources: int = 4, duration_s: float = 4.0,
-             snr_min_db: float = -5.0, snr_max_db: float = 10.0, seed: int = 42) -> Path:
+             snr_min_db: float = -5.0, snr_max_db: float = 10.0, seed: int = 42,
+             sampling: str = "recording", peak_safe: bool = False) -> Path:
     if count_per_split < 1 or min_sources < 2 or max_sources < min_sources or duration_s <= 0 or snr_min_db > snr_max_db:
         raise ValueError("Invalid mixture-generation settings")
+    if sampling not in {"recording", "balanced_class"}:
+        raise ValueError("Unknown source sampling method")
     rows = load_manifest(source_manifest)
     by_split = {name: [row for row in rows if row.get("split") == name]
                 for name in ("train", "validation", "test")}
     for split, sources in by_split.items():
         if len(sources) < min_sources:
             raise ValueError(f"Need at least {min_sources} source recordings in {split}; found {len(sources)}")
+    classes_by_split = {}
+    if sampling == "balanced_class":
+        for split, sources in by_split.items():
+            classes = sorted({label for row in sources for label in row["labels"]})
+            if len(classes) < max_sources:
+                raise ValueError(f"Not enough labeled classes for {split} mixtures")
+            classes_by_split[split] = {label: [row for row in sources if label in row["labels"]]
+                                       for label in classes}
 
     rng = np.random.default_rng(seed)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -62,7 +73,17 @@ def generate(source_manifest: Path, output_dir: Path, count_per_split: int = 100
             mixed = None
             for _attempt in range(200):
                 number = int(rng.integers(min_sources, min(max_sources, len(sources)) + 1))
-                selected = [sources[i] for i in rng.choice(len(sources), size=number, replace=False)]
+                if sampling == "balanced_class":
+                    class_pool = classes_by_split[split]
+                    chosen_classes = rng.choice(list(class_pool), size=number, replace=False)
+                    selected = [class_pool[label][int(rng.integers(len(class_pool[label])))]
+                                for label in chosen_classes]
+                else:
+                    selected = [sources[i] for i in rng.choice(len(sources), size=number, replace=False)]
+                # A mixture must have distinct original recordings and uploader/session groups.
+                if sampling == "balanced_class" and (len({row.get("source_id", row["recording_id"])
+                        for row in selected}) != number or len({row["group_id"] for row in selected}) != number):
+                    continue
                 try:
                     signals_and_offsets = [read_source(row, source_manifest.parent, duration_s, rng)
                                            for row in selected]
@@ -70,14 +91,21 @@ def generate(source_manifest: Path, output_dir: Path, count_per_split: int = 100
                     crop_starts = [item[1] for item in signals_and_offsets]
                     snrs = rng.uniform(snr_min_db, snr_max_db, size=number - 1).tolist()
                     mixture, scaled = mix_sources_at_snr(signals, snrs)
-                    mixed = (selected, signals, crop_starts, snrs, mixture, scaled)
+                    peak_scale = 1.0
+                    if peak_safe:
+                        peak = float(np.max(np.abs(mixture)))
+                        if peak > 0.99:
+                            peak_scale = 0.99 / peak
+                            mixture *= peak_scale
+                            scaled = [stem * peak_scale for stem in scaled]
+                    mixed = (selected, signals, crop_starts, snrs, mixture, scaled, peak_scale)
                     break
                 except ValueError:
                     continue
             if mixed is None:
                 raise RuntimeError(f"Could not draw a non-silent {split} mixture after 200 attempts")
 
-            selected, signals, crop_starts, snrs, mixture, scaled = mixed
+            selected, signals, crop_starts, snrs, mixture, scaled, peak_scale = mixed
             source_ids = [str(row["recording_id"]) for row in selected]
             digest = hashlib.sha256("|".join(sorted(source_ids)).encode("utf-8")).hexdigest()[:16]
             recording_id = f"mix_{split}_{index:04d}_{digest}"
@@ -122,11 +150,17 @@ def generate(source_manifest: Path, output_dir: Path, count_per_split: int = 100
                 "split": split,
                 "synthetic": True,
                 "mixture_sources": source_ids,
+                **({"mixture_source_ids": [row.get("source_id", row["recording_id"])
+                                             for row in selected],
+                    "mixture_source_group_ids": [row["group_id"] for row in selected]}
+                   if sampling == "balanced_class" or peak_safe else {}),
                 "mixture_stem_uris": stem_uris,
                 "mixture_crop_starts_s": crop_starts,
                 "mixture_reference_index": 0,
                 "mixture_snr_db": snrs,
                 "source_gains_rms": gains,
+                **({"peak_safe_scale": peak_scale, "source_sampling": sampling}
+                   if sampling == "balanced_class" or peak_safe else {}),
             }
             if observed is not None:
                 row["observed_labels"] = observed
@@ -148,9 +182,12 @@ def main() -> None:
     parser.add_argument("--snr-min-db", type=float, default=-5.0)
     parser.add_argument("--snr-max-db", type=float, default=10.0)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--sampling", choices=("recording", "balanced_class"), default="recording")
+    parser.add_argument("--peak-safe", action="store_true")
     args = parser.parse_args()
     path = generate(args.sources, args.output_dir, args.count_per_split, args.min_sources,
-                    args.max_sources, args.duration, args.snr_min_db, args.snr_max_db, args.seed)
+                    args.max_sources, args.duration, args.snr_min_db, args.snr_max_db, args.seed,
+                    args.sampling, args.peak_safe)
     print(f"Wrote source stems and mixture manifest: {path}")
 
 

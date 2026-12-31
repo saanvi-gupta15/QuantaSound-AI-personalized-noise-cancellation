@@ -1,0 +1,82 @@
+{
+  "validation:active_cnn:2_source": {
+    "recordings": 80,
+    "detections_on_unknown_class_decisions": 38,
+    "recordings_with_unknown_class_detection": 31
+  },
+  "validation:active_cnn:3_source": {
+    "recordings": 80,
+    "detections_on_unknown_class_decisions": 22,
+    "recordings_with_unknown_class_detection": 22
+  },
+  "validation:clip_source_aware:2_source": {
+    "recordings": 80,
+    "detections_on_unknown_class_decisions": 36,
+    "recordings_with_unknown_class_detection": 31
+  },
+  "validation:clip_source_aware:3_source": {
+    "recordings": 80,
+    "detections_on_unknown_class_decisions": 21,
+    "recordings_with_unknown_class_detection": 21
+  },
+  "validation:temporal_isolated:2_source": {
+    "recordings": 80,
+    "detections_on_unknown_class_decisions": 34,
+    "recordings_with_unknown_class_detection": 29
+  },
+  "validation:temporal_isolated:3_source": {
+    "recordings": 80,
+    "detections_on_unknown_class_decisions": 20,
+    "recordings_with_unknown_class_detection": 20
+  },
+  "validation:temporal_source_aware:2_source": {
+    "recordings": 80,
+    "detections_on_unknown_class_decisions": 45,
+    "recordings_with_unknown_class_detection": 38
+  },
+  "validation:temporal_source_aware:3_source": {
+    "recordings": 80,
+    "detections_on_unknown_class_decisions": 36,
+    "recordings_with_unknown_class_detection": 35
+  },
+  "test:active_cnn:2_source": {
+    "recordings": 80,
+    "detections_on_unknown_class_decisions": 23,
+    "recordings_with_unknown_class_detection": 21
+  },
+  "test:active_cnn:3_source": {
+    "recordings": 80,
+    "detections_on_unknown_class_decisions": 27,
+    "recordings_with_unknown_class_detection": 27
+  },
+  "test:clip_source_aware:2_source": {
+    "recordings": 80,
+    "detections_on_unknown_class_decisions": 23,
+    "recordings_with_unknown_class_detection": 21
+  },
+  "test:clip_source_aware:3_source": {
+    "recordings": 80,
+    "detections_on_unknown_class_decisions": 23,
+    "recordings_with_unknown_class_detection": 23
+  },
+  "test:temporal_isolated:2_source": {
+    "recordings": 80,
+    "detections_on_unknown_class_decisions": 23,
+    "recordings_with_unknown_class_detection": 21
+  },
+  "test:temporal_isolated:3_source": {
+    "recordings": 80,
+    "detections_on_unknown_class_decisions": 22,
+    "recordings_with_unknown_class_detection": 22
+  },
+  "test:temporal_source_aware:2_source": {
+    "recordings": 80,
+    "detections_on_unknown_class_decisions": 33,
+    "recordings_with_unknown_class_detection": 30
+  },
+  "test:temporal_source_aware:3_source": {
+    "recordings": 80,
+    "detections_on_unknown_class_decisions": 37,
+    "recordings_with_unknown_class_detection": 36
+  }
+}

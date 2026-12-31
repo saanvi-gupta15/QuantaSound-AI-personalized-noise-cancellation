@@ -1,0 +1,237 @@
+split,source_count,weak_tag_combination,all_tagged_detected,one_or_more_missed
+test,2,Cat+Computer keyboard,0,2
+test,2,Cat+Music,1,1
+test,2,Cat+Rain,0,3
+test,2,Cat+Screaming,0,1
+test,2,Cat+Train,0,1
+test,2,"Cat+Vehicle horn, car horn, honking",0,1
+test,2,Computer keyboard+Engine+Speech,0,1
+test,2,Computer keyboard+Music,0,1
+test,2,Computer keyboard+Music+Speech,0,1
+test,2,Computer keyboard+Music+Train,0,1
+test,2,Computer keyboard+Rain,0,1
+test,2,Computer keyboard+Screaming,0,1
+test,2,Computer keyboard+Speech,0,1
+test,2,"Computer keyboard+Speech+Vehicle horn, car horn, honking",0,1
+test,2,Computer keyboard+Train,0,2
+test,2,Computer keyboard+Vacuum cleaner,0,2
+test,2,"Computer keyboard+Vehicle horn, car horn, honking",0,3
+test,2,Engine+Music,0,2
+test,2,Engine+Rain,0,1
+test,2,Engine+Screaming,0,1
+test,2,Engine+Screaming+Speech,0,1
+test,2,Engine+Siren,0,1
+test,2,Engine+Speech,0,3
+test,2,Engine+Train,1,0
+test,2,Engine+Vacuum cleaner,0,1
+test,2,"Engine+Vehicle horn, car horn, honking",0,2
+test,2,Music+Rain+Train,0,1
+test,2,Music+Siren,0,1
+test,2,Music+Speech+Train,0,1
+test,2,Music+Vacuum cleaner,0,3
+test,2,"Music+Vehicle horn, car horn, honking",0,1
+test,2,Rain+Screaming,0,4
+test,2,Rain+Speech,0,1
+test,2,Rain+Vacuum cleaner,0,1
+test,2,"Rain+Vehicle horn, car horn, honking",0,1
+test,2,Screaming+Siren,0,1
+test,2,Screaming+Speech,0,1
+test,2,Screaming+Speech+Vacuum cleaner,0,1
+test,2,Screaming+Train,0,5
+test,2,Screaming+Vacuum cleaner,0,2
+test,2,"Screaming+Vehicle horn, car horn, honking",0,1
+test,2,Siren+Speech,1,2
+test,2,Siren+Train,0,1
+test,2,"Siren+Vehicle horn, car horn, honking",0,1
+test,2,Speech+Train,0,1
+test,2,"Speech+Train+Vehicle horn, car horn, honking",0,1
+test,2,Speech+Vacuum cleaner,0,3
+test,2,"Speech+Vehicle horn, car horn, honking",0,2
+test,2,Train+Vacuum cleaner,0,2
+test,2,"Train+Vehicle horn, car horn, honking",0,3
+test,3,Cat+Computer keyboard+Engine,0,1
+test,3,Cat+Computer keyboard+Siren,0,1
+test,3,Cat+Computer keyboard+Train,0,1
+test,3,Cat+Engine+Screaming,0,1
+test,3,Cat+Engine+Siren,0,1
+test,3,Cat+Engine+Train,0,1
+test,3,Cat+Engine+Vacuum cleaner,0,1
+test,3,Cat+Music+Rain,0,2
+test,3,Cat+Music+Rain+Siren,0,1
+test,3,Cat+Music+Speech,0,1
+test,3,Cat+Music+Train,0,1
+test,3,Cat+Music+Vacuum cleaner,0,2
+test,3,"Cat+Music+Vehicle horn, car horn, honking",0,1
+test,3,Cat+Rain+Screaming+Speech,0,1
+test,3,Cat+Screaming+Speech,0,1
+test,3,Cat+Screaming+Vacuum cleaner,0,1
+test,3,"Cat+Screaming+Vehicle horn, car horn, honking",0,1
+test,3,"Cat+Speech+Vehicle horn, car horn, honking",0,1
+test,3,"Cat+Train+Vehicle horn, car horn, honking",0,2
+test,3,Computer keyboard+Engine+Rain,0,2
+test,3,Computer keyboard+Engine+Rain+Speech,0,1
+test,3,Computer keyboard+Engine+Screaming,0,1
+test,3,Computer keyboard+Engine+Screaming+Speech,0,1
+test,3,Computer keyboard+Engine+Siren,0,1
+test,3,Computer keyboard+Music+Siren,0,1
+test,3,Computer keyboard+Music+Vacuum cleaner,0,1
+test,3,Computer keyboard+Rain+Siren,0,1
+test,3,Computer keyboard+Rain+Train,0,1
+test,3,Computer keyboard+Screaming+Siren,0,1
+test,3,"Computer keyboard+Screaming+Vehicle horn, car horn, honking",0,1
+test,3,Computer keyboard+Siren+Speech,0,1
+test,3,Computer keyboard+Siren+Train,0,1
+test,3,Computer keyboard+Speech+Vacuum cleaner,0,2
+test,3,"Computer keyboard+Speech+Vehicle horn, car horn, honking",0,1
+test,3,Engine+Music+Rain,0,1
+test,3,Engine+Music+Screaming,0,1
+test,3,Engine+Music+Speech,0,1
+test,3,Engine+Rain+Siren,0,1
+test,3,Engine+Rain+Speech,0,1
+test,3,Engine+Rain+Train,0,1
+test,3,Engine+Rain+Vacuum cleaner,0,1
+test,3,"Engine+Rain+Vehicle horn, car horn, honking",0,1
+test,3,Engine+Screaming+Speech,0,2
+test,3,Engine+Screaming+Train,0,1
+test,3,Engine+Screaming+Vacuum cleaner,0,1
+test,3,Engine+Train+Vacuum cleaner,0,1
+test,3,"Music+Rain+Train+Vehicle horn, car horn, honking",0,1
+test,3,Music+Rain+Vacuum cleaner,0,1
+test,3,"Music+Rain+Vehicle horn, car horn, honking",0,1
+test,3,Music+Screaming+Siren+Speech+Train,0,1
+test,3,Music+Screaming+Speech,0,1
+test,3,Music+Screaming+Train,0,2
+test,3,Music+Screaming+Vacuum cleaner,0,1
+test,3,"Music+Screaming+Vehicle horn, car horn, honking",0,1
+test,3,"Music+Siren+Speech+Vehicle horn, car horn, honking",0,1
+test,3,"Music+Siren+Vehicle horn, car horn, honking",0,1
+test,3,"Music+Speech+Vehicle horn, car horn, honking",0,1
+test,3,"Music+Train+Vehicle horn, car horn, honking",0,1
+test,3,"Music+Vacuum cleaner+Vehicle horn, car horn, honking",0,1
+test,3,Rain+Screaming+Speech,0,1
+test,3,Rain+Screaming+Vacuum cleaner,0,3
+test,3,Rain+Siren+Vacuum cleaner,0,1
+test,3,Rain+Speech+Vacuum cleaner,0,2
+test,3,"Rain+Speech+Vehicle horn, car horn, honking",0,1
+test,3,"Rain+Train+Vehicle horn, car horn, honking",0,1
+test,3,"Rain+Vacuum cleaner+Vehicle horn, car horn, honking",0,1
+test,3,"Screaming+Siren+Vehicle horn, car horn, honking",0,1
+test,3,"Screaming+Vacuum cleaner+Vehicle horn, car horn, honking",0,1
+test,3,Siren+Speech+Train+Vacuum cleaner,0,1
+test,3,"Speech+Train+Vehicle horn, car horn, honking",0,1
+validation,2,Cat+Computer keyboard,0,1
+validation,2,Cat+Engine,0,2
+validation,2,Cat+Music,0,1
+validation,2,Cat+Music+Siren,0,1
+validation,2,Cat+Screaming,0,1
+validation,2,Cat+Siren,0,1
+validation,2,Cat+Train,0,2
+validation,2,Cat+Vacuum cleaner,0,3
+validation,2,"Cat+Vehicle horn, car horn, honking",0,1
+validation,2,Computer keyboard+Music,0,1
+validation,2,Computer keyboard+Rain,0,4
+validation,2,Computer keyboard+Screaming,0,1
+validation,2,Computer keyboard+Siren,0,1
+validation,2,Computer keyboard+Speech,0,2
+validation,2,Computer keyboard+Train,0,1
+validation,2,Computer keyboard+Vacuum cleaner,0,2
+validation,2,"Computer keyboard+Vehicle horn, car horn, honking",0,2
+validation,2,Engine+Music,0,1
+validation,2,Engine+Rain,0,2
+validation,2,Engine+Siren,0,2
+validation,2,Engine+Speech,0,1
+validation,2,Engine+Train,0,1
+validation,2,"Engine+Vehicle horn, car horn, honking",0,1
+validation,2,Music+Rain,0,2
+validation,2,Music+Screaming+Speech,0,1
+validation,2,Music+Siren,0,1
+validation,2,Music+Siren+Speech,1,0
+validation,2,"Music+Train+Vehicle horn, car horn, honking",0,1
+validation,2,Music+Vacuum cleaner,0,2
+validation,2,"Music+Vehicle horn, car horn, honking",1,2
+validation,2,Rain+Screaming,0,1
+validation,2,Rain+Speech,0,2
+validation,2,Rain+Train,0,1
+validation,2,Rain+Vacuum cleaner,0,4
+validation,2,"Rain+Vehicle horn, car horn, honking",0,2
+validation,2,Screaming+Siren,1,0
+validation,2,Screaming+Siren+Speech,1,0
+validation,2,Screaming+Speech,0,2
+validation,2,Screaming+Speech+Train,0,1
+validation,2,Screaming+Train,0,1
+validation,2,Screaming+Vacuum cleaner,0,1
+validation,2,"Screaming+Vehicle horn, car horn, honking",0,2
+validation,2,Siren+Speech,0,1
+validation,2,Siren+Vacuum cleaner,0,1
+validation,2,"Siren+Vehicle horn, car horn, honking",0,2
+validation,2,Speech+Train,0,1
+validation,2,Speech+Vacuum cleaner,0,3
+validation,2,"Speech+Vehicle horn, car horn, honking",0,4
+validation,2,"Vacuum cleaner+Vehicle horn, car horn, honking",0,3
+validation,3,Cat+Computer keyboard+Rain,0,1
+validation,3,Cat+Computer keyboard+Screaming,0,1
+validation,3,"Cat+Computer keyboard+Vehicle horn, car horn, honking",0,1
+validation,3,Cat+Engine+Rain,0,1
+validation,3,Cat+Engine+Siren,0,1
+validation,3,Cat+Engine+Train,0,1
+validation,3,Cat+Music+Screaming,0,1
+validation,3,Cat+Music+Siren+Speech,0,2
+validation,3,Cat+Music+Vacuum cleaner,0,1
+validation,3,"Cat+Music+Vehicle horn, car horn, honking",0,1
+validation,3,Cat+Rain+Train,0,1
+validation,3,Cat+Rain+Vacuum cleaner,0,1
+validation,3,"Cat+Rain+Vehicle horn, car horn, honking",0,1
+validation,3,Cat+Screaming+Siren,0,1
+validation,3,Cat+Screaming+Speech,0,1
+validation,3,Cat+Screaming+Speech+Train,0,2
+validation,3,Cat+Speech+Vacuum cleaner,0,2
+validation,3,"Cat+Speech+Vehicle horn, car horn, honking",0,1
+validation,3,"Cat+Train+Vehicle horn, car horn, honking",0,2
+validation,3,"Cat+Vacuum cleaner+Vehicle horn, car horn, honking",0,1
+validation,3,Computer keyboard+Engine+Rain,0,1
+validation,3,Computer keyboard+Engine+Screaming,0,2
+validation,3,"Computer keyboard+Engine+Vehicle horn, car horn, honking",0,1
+validation,3,Computer keyboard+Music+Rain,0,1
+validation,3,Computer keyboard+Music+Siren,0,1
+validation,3,Computer keyboard+Music+Speech,0,2
+validation,3,Computer keyboard+Music+Train,0,1
+validation,3,Computer keyboard+Music+Vacuum cleaner,0,1
+validation,3,Computer keyboard+Rain+Speech,0,1
+validation,3,Computer keyboard+Rain+Vacuum cleaner,0,1
+validation,3,Computer keyboard+Screaming+Train,0,1
+validation,3,Computer keyboard+Speech+Vacuum cleaner,0,1
+validation,3,"Computer keyboard+Speech+Vehicle horn, car horn, honking",0,2
+validation,3,"Computer keyboard+Train+Vehicle horn, car horn, honking",0,1
+validation,3,"Computer keyboard+Vacuum cleaner+Vehicle horn, car horn, honking",0,1
+validation,3,Engine+Music+Vacuum cleaner,0,1
+validation,3,Engine+Rain+Speech,0,1
+validation,3,Engine+Rain+Vacuum cleaner,0,1
+validation,3,Engine+Screaming+Siren,0,2
+validation,3,Engine+Screaming+Speech,0,1
+validation,3,Engine+Screaming+Train,0,1
+validation,3,Engine+Screaming+Vacuum cleaner,0,2
+validation,3,"Engine+Screaming+Vehicle horn, car horn, honking",0,2
+validation,3,Engine+Siren+Train,0,1
+validation,3,Engine+Speech+Train,0,1
+validation,3,"Engine+Speech+Vehicle horn, car horn, honking",0,1
+validation,3,Music+Rain+Screaming,0,1
+validation,3,Music+Rain+Screaming+Siren+Speech,0,1
+validation,3,Music+Rain+Siren+Speech,0,1
+validation,3,Music+Rain+Vacuum cleaner,0,1
+validation,3,Music+Screaming+Speech,0,2
+validation,3,"Music+Screaming+Vehicle horn, car horn, honking",0,1
+validation,3,Music+Speech+Train,0,1
+validation,3,Music+Speech+Vacuum cleaner,0,1
+validation,3,Music+Train+Vacuum cleaner,0,1
+validation,3,"Music+Vacuum cleaner+Vehicle horn, car horn, honking",0,2
+validation,3,Rain+Screaming+Vacuum cleaner,0,1
+validation,3,"Rain+Screaming+Vehicle horn, car horn, honking",0,2
+validation,3,"Rain+Siren+Vehicle horn, car horn, honking",0,1
+validation,3,"Rain+Vacuum cleaner+Vehicle horn, car horn, honking",0,1
+validation,3,Screaming+Siren+Vacuum cleaner,0,1
+validation,3,"Screaming+Speech+Vehicle horn, car horn, honking",0,1
+validation,3,Screaming+Train+Vacuum cleaner,0,1
+validation,3,"Screaming+Vacuum cleaner+Vehicle horn, car horn, honking",0,1
+validation,3,Siren+Train+Vacuum cleaner,0,1
+validation,3,"Siren+Train+Vehicle horn, car horn, honking",0,1
+validation,3,"Speech+Vacuum cleaner+Vehicle horn, car horn, honking",0,1

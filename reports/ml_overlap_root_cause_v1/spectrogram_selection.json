@@ -1,0 +1,24 @@
+{
+  "two_source_missed_horn": {
+    "recording_id": "mix_validation_0003_8d54f9d134ef101b",
+    "weak_tags": [
+      "/m/03kmc9",
+      "/m/0912c9"
+    ]
+  },
+  "two_source_all_tagged_found": {
+    "recording_id": "mix_validation_0009_54eed5ed0e9e3dd2",
+    "weak_tags": [
+      "/m/04rlf",
+      "/m/0912c9"
+    ]
+  },
+  "three_source_missed_horn": {
+    "recording_id": "mix_validation_0000_ef94e177aa8834a8",
+    "weak_tags": [
+      "/m/02mk9",
+      "/m/03qc9zr",
+      "/m/0912c9"
+    ]
+  }
+}

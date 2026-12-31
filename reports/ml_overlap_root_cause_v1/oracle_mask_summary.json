@@ -1,0 +1,613 @@
+{
+  "split": "validation",
+  "synthetic_mixtures": 40,
+  "selection": "First 20 recording IDs for each of two- and three-source validation recipes; fixed before scoring.",
+  "oracle_limit": "Masks use exact known stems. This is a privileged feasibility diagnostic, not a deployable source separator, real-audio validation, or ANC.",
+  "label_limit": "Weak clip/source tags, not verified audibility or exact-crop ground truth.",
+  "checkpoint_sha256": "472019f1ffb4e4c3561b71460501a960d46735c4cb5d02288b04877fa9e140d2",
+  "thresholds_by_class_id": {
+    "/m/09x0r": 0.9500000000000004,
+    "/m/04rlf": 0.975,
+    "/m/03kmc9": 0.9250000000000004,
+    "/m/07jdr": 0.9250000000000004,
+    "/m/01m2v": 0.975,
+    "/m/01yrx": 0.8750000000000003,
+    "/m/03qc9zr": 0.9250000000000004,
+    "/m/0912c9": 0.5000000000000002,
+    "/m/02mk9": 0.32500000000000007,
+    "/m/06mb1": 0.9500000000000004,
+    "/m/0d31p": 0.8250000000000003
+  },
+  "methods": {
+    "raw_mixture": {
+      "recordings": 40,
+      "all_tagged_detected": 1,
+      "recordings_with_known_negative_fp": 3,
+      "fn": 92,
+      "tp": 10,
+      "tn": 41,
+      "fp": 3,
+      "micro_f1": 0.17391304347826086,
+      "precision": 0.7692307692307693,
+      "recall": 0.09803921568627451,
+      "per_class": {
+        "/m/09x0r": {
+          "fn": 13,
+          "tn": 5
+        },
+        "/m/04rlf": {
+          "tn": 5,
+          "fn": 11,
+          "tp": 1
+        },
+        "/m/03kmc9": {
+          "tn": 4,
+          "fn": 4
+        },
+        "/m/07jdr": {
+          "fp": 2,
+          "tn": 3,
+          "fn": 5,
+          "tp": 1
+        },
+        "/m/01m2v": {
+          "tn": 5,
+          "fn": 11,
+          "tp": 2
+        },
+        "/m/01yrx": {
+          "tn": 4,
+          "fn": 6,
+          "tp": 1
+        },
+        "/m/03qc9zr": {
+          "fn": 8,
+          "tn": 4,
+          "fp": 1
+        },
+        "/m/0912c9": {
+          "tn": 3,
+          "fn": 14,
+          "tp": 2
+        },
+        "/m/02mk9": {
+          "fn": 8,
+          "tn": 3,
+          "tp": 2
+        },
+        "/m/06mb1": {
+          "tp": 1,
+          "fn": 5,
+          "tn": 1
+        },
+        "/m/0d31p": {
+          "tn": 4,
+          "fn": 7
+        }
+      }
+    },
+    "oracle_masked_sources_max": {
+      "recordings": 40,
+      "all_tagged_detected": 12,
+      "recordings_with_known_negative_fp": 2,
+      "tp": 57,
+      "fn": 45,
+      "tn": 39,
+      "fp": 5,
+      "micro_f1": 0.6951219512195121,
+      "precision": 0.9193548387096774,
+      "recall": 0.5588235294117647,
+      "per_class": {
+        "/m/09x0r": {
+          "tp": 11,
+          "tn": 3,
+          "fp": 2,
+          "fn": 2
+        },
+        "/m/04rlf": {
+          "tn": 4,
+          "tp": 12,
+          "fp": 1
+        },
+        "/m/03kmc9": {
+          "tn": 3,
+          "tp": 3,
+          "fn": 1,
+          "fp": 1
+        },
+        "/m/07jdr": {
+          "tn": 5,
+          "fn": 6
+        },
+        "/m/01m2v": {
+          "tn": 5,
+          "tp": 9,
+          "fn": 4
+        },
+        "/m/01yrx": {
+          "tn": 4,
+          "tp": 5,
+          "fn": 2
+        },
+        "/m/03qc9zr": {
+          "tp": 8,
+          "tn": 4,
+          "fp": 1
+        },
+        "/m/0912c9": {
+          "tn": 3,
+          "fn": 10,
+          "tp": 6
+        },
+        "/m/02mk9": {
+          "fn": 7,
+          "tp": 3,
+          "tn": 3
+        },
+        "/m/06mb1": {
+          "fn": 6,
+          "tn": 1
+        },
+        "/m/0d31p": {
+          "tn": 4,
+          "fn": 7
+        }
+      }
+    },
+    "exact_clean_stems_max": {
+      "recordings": 40,
+      "all_tagged_detected": 15,
+      "recordings_with_known_negative_fp": 4,
+      "tp": 65,
+      "tn": 39,
+      "fp": 5,
+      "fn": 37,
+      "micro_f1": 0.7558139534883721,
+      "precision": 0.9285714285714286,
+      "recall": 0.6372549019607843,
+      "per_class": {
+        "/m/09x0r": {
+          "tp": 11,
+          "tn": 4,
+          "fp": 1,
+          "fn": 2
+        },
+        "/m/04rlf": {
+          "tn": 5,
+          "tp": 10,
+          "fn": 2
+        },
+        "/m/03kmc9": {
+          "tn": 4,
+          "tp": 3,
+          "fn": 1
+        },
+        "/m/07jdr": {
+          "fp": 3,
+          "tn": 2,
+          "fn": 2,
+          "tp": 4
+        },
+        "/m/01m2v": {
+          "tn": 5,
+          "tp": 9,
+          "fn": 4
+        },
+        "/m/01yrx": {
+          "tn": 4,
+          "tp": 5,
+          "fn": 2
+        },
+        "/m/03qc9zr": {
+          "tp": 8,
+          "tn": 4,
+          "fp": 1
+        },
+        "/m/0912c9": {
+          "tn": 3,
+          "fn": 11,
+          "tp": 5
+        },
+        "/m/02mk9": {
+          "tp": 6,
+          "fn": 4,
+          "tn": 3
+        },
+        "/m/06mb1": {
+          "tp": 4,
+          "fn": 2,
+          "tn": 1
+        },
+        "/m/0d31p": {
+          "tn": 4,
+          "fn": 7
+        }
+      }
+    }
+  },
+  "by_source_count": {
+    "2": {
+      "raw_mixture": {
+        "recordings": 20,
+        "all_tagged_detected": 1,
+        "recordings_with_known_negative_fp": 2,
+        "fn": 34,
+        "tp": 6,
+        "tn": 34,
+        "fp": 2,
+        "micro_f1": 0.25,
+        "precision": 0.75,
+        "recall": 0.15,
+        "per_class": {
+          "/m/09x0r": {
+            "fn": 6,
+            "tn": 4
+          },
+          "/m/04rlf": {
+            "tn": 4,
+            "fn": 4,
+            "tp": 1
+          },
+          "/m/03kmc9": {
+            "tn": 3,
+            "fn": 2
+          },
+          "/m/07jdr": {
+            "fp": 1,
+            "tn": 3,
+            "fn": 1,
+            "tp": 1
+          },
+          "/m/01m2v": {
+            "tn": 4,
+            "fn": 3,
+            "tp": 1
+          },
+          "/m/01yrx": {
+            "tn": 3,
+            "fn": 4
+          },
+          "/m/03qc9zr": {
+            "fn": 1,
+            "tn": 3,
+            "fp": 1
+          },
+          "/m/0912c9": {
+            "tn": 3,
+            "fn": 5,
+            "tp": 2
+          },
+          "/m/02mk9": {
+            "fn": 4,
+            "tn": 2
+          },
+          "/m/06mb1": {
+            "tp": 1,
+            "fn": 2,
+            "tn": 1
+          },
+          "/m/0d31p": {
+            "tn": 4,
+            "fn": 2
+          }
+        }
+      },
+      "oracle_masked_sources_max": {
+        "recordings": 20,
+        "all_tagged_detected": 7,
+        "recordings_with_known_negative_fp": 1,
+        "tp": 21,
+        "fn": 19,
+        "tn": 34,
+        "fp": 2,
+        "micro_f1": 0.6666666666666666,
+        "precision": 0.9130434782608695,
+        "recall": 0.525,
+        "per_class": {
+          "/m/09x0r": {
+            "tp": 5,
+            "tn": 3,
+            "fp": 1,
+            "fn": 1
+          },
+          "/m/04rlf": {
+            "tn": 4,
+            "tp": 5
+          },
+          "/m/03kmc9": {
+            "tn": 3,
+            "tp": 1,
+            "fn": 1
+          },
+          "/m/07jdr": {
+            "tn": 4,
+            "fn": 2
+          },
+          "/m/01m2v": {
+            "tn": 4,
+            "tp": 3,
+            "fn": 1
+          },
+          "/m/01yrx": {
+            "tn": 3,
+            "tp": 2,
+            "fn": 2
+          },
+          "/m/03qc9zr": {
+            "tp": 1,
+            "tn": 3,
+            "fp": 1
+          },
+          "/m/0912c9": {
+            "tn": 3,
+            "fn": 4,
+            "tp": 3
+          },
+          "/m/02mk9": {
+            "fn": 3,
+            "tp": 1,
+            "tn": 2
+          },
+          "/m/06mb1": {
+            "fn": 3,
+            "tn": 1
+          },
+          "/m/0d31p": {
+            "tn": 4,
+            "fn": 2
+          }
+        }
+      },
+      "exact_clean_stems_max": {
+        "recordings": 20,
+        "all_tagged_detected": 9,
+        "recordings_with_known_negative_fp": 3,
+        "tp": 25,
+        "tn": 32,
+        "fp": 4,
+        "fn": 15,
+        "micro_f1": 0.7246376811594203,
+        "precision": 0.8620689655172413,
+        "recall": 0.625,
+        "per_class": {
+          "/m/09x0r": {
+            "tp": 5,
+            "tn": 3,
+            "fp": 1,
+            "fn": 1
+          },
+          "/m/04rlf": {
+            "tn": 4,
+            "tp": 5
+          },
+          "/m/03kmc9": {
+            "tn": 3,
+            "tp": 1,
+            "fn": 1
+          },
+          "/m/07jdr": {
+            "fp": 2,
+            "tn": 2,
+            "fn": 1,
+            "tp": 1
+          },
+          "/m/01m2v": {
+            "tn": 4,
+            "tp": 3,
+            "fn": 1
+          },
+          "/m/01yrx": {
+            "tn": 3,
+            "tp": 2,
+            "fn": 2
+          },
+          "/m/03qc9zr": {
+            "tp": 1,
+            "tn": 3,
+            "fp": 1
+          },
+          "/m/0912c9": {
+            "tn": 3,
+            "fn": 4,
+            "tp": 3
+          },
+          "/m/02mk9": {
+            "tp": 2,
+            "fn": 2,
+            "tn": 2
+          },
+          "/m/06mb1": {
+            "tp": 2,
+            "fn": 1,
+            "tn": 1
+          },
+          "/m/0d31p": {
+            "tn": 4,
+            "fn": 2
+          }
+        }
+      }
+    },
+    "3": {
+      "raw_mixture": {
+        "recordings": 20,
+        "all_tagged_detected": 0,
+        "recordings_with_known_negative_fp": 1,
+        "fn": 58,
+        "fp": 1,
+        "tn": 7,
+        "tp": 4,
+        "micro_f1": 0.11940298507462686,
+        "precision": 0.8,
+        "recall": 0.06451612903225806,
+        "per_class": {
+          "/m/09x0r": {
+            "tn": 1,
+            "fn": 7
+          },
+          "/m/04rlf": {
+            "fn": 7,
+            "tn": 1
+          },
+          "/m/03kmc9": {
+            "tn": 1,
+            "fn": 2
+          },
+          "/m/07jdr": {
+            "fn": 4,
+            "fp": 1
+          },
+          "/m/01m2v": {
+            "fn": 8,
+            "tn": 1,
+            "tp": 1
+          },
+          "/m/01yrx": {
+            "tn": 1,
+            "tp": 1,
+            "fn": 2
+          },
+          "/m/03qc9zr": {
+            "fn": 7,
+            "tn": 1
+          },
+          "/m/0912c9": {
+            "fn": 9
+          },
+          "/m/02mk9": {
+            "fn": 4,
+            "tn": 1,
+            "tp": 2
+          },
+          "/m/06mb1": {
+            "fn": 3
+          },
+          "/m/0d31p": {
+            "fn": 5
+          }
+        }
+      },
+      "oracle_masked_sources_max": {
+        "recordings": 20,
+        "all_tagged_detected": 5,
+        "recordings_with_known_negative_fp": 1,
+        "fn": 26,
+        "tp": 36,
+        "tn": 5,
+        "fp": 3,
+        "micro_f1": 0.7128712871287128,
+        "precision": 0.9230769230769231,
+        "recall": 0.5806451612903226,
+        "per_class": {
+          "/m/09x0r": {
+            "fp": 1,
+            "tp": 6,
+            "fn": 1
+          },
+          "/m/04rlf": {
+            "tp": 7,
+            "fp": 1
+          },
+          "/m/03kmc9": {
+            "fp": 1,
+            "tp": 2
+          },
+          "/m/07jdr": {
+            "fn": 4,
+            "tn": 1
+          },
+          "/m/01m2v": {
+            "fn": 3,
+            "tn": 1,
+            "tp": 6
+          },
+          "/m/01yrx": {
+            "tn": 1,
+            "tp": 3
+          },
+          "/m/03qc9zr": {
+            "tp": 7,
+            "tn": 1
+          },
+          "/m/0912c9": {
+            "fn": 6,
+            "tp": 3
+          },
+          "/m/02mk9": {
+            "fn": 4,
+            "tn": 1,
+            "tp": 2
+          },
+          "/m/06mb1": {
+            "fn": 3
+          },
+          "/m/0d31p": {
+            "fn": 5
+          }
+        }
+      },
+      "exact_clean_stems_max": {
+        "recordings": 20,
+        "all_tagged_detected": 6,
+        "recordings_with_known_negative_fp": 1,
+        "fn": 22,
+        "tp": 40,
+        "fp": 1,
+        "tn": 7,
+        "micro_f1": 0.7766990291262136,
+        "precision": 0.975609756097561,
+        "recall": 0.6451612903225806,
+        "per_class": {
+          "/m/09x0r": {
+            "tn": 1,
+            "tp": 6,
+            "fn": 1
+          },
+          "/m/04rlf": {
+            "tp": 5,
+            "fn": 2,
+            "tn": 1
+          },
+          "/m/03kmc9": {
+            "tn": 1,
+            "tp": 2
+          },
+          "/m/07jdr": {
+            "tp": 3,
+            "fp": 1,
+            "fn": 1
+          },
+          "/m/01m2v": {
+            "fn": 3,
+            "tp": 6,
+            "tn": 1
+          },
+          "/m/01yrx": {
+            "tn": 1,
+            "tp": 3
+          },
+          "/m/03qc9zr": {
+            "tp": 7,
+            "tn": 1
+          },
+          "/m/0912c9": {
+            "fn": 7,
+            "tp": 2
+          },
+          "/m/02mk9": {
+            "fn": 2,
+            "tn": 1,
+            "tp": 4
+          },
+          "/m/06mb1": {
+            "tp": 2,
+            "fn": 1
+          },
+          "/m/0d31p": {
+            "fn": 5
+          }
+        }
+      }
+    }
+  }
+}

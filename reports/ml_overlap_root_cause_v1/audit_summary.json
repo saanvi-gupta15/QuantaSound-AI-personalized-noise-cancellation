@@ -1,0 +1,63 @@
+{
+  "label_masks": {
+    "test:2_source": {
+      "mixtures": 80,
+      "source_rows_with_weak_labels": 160,
+      "fully_observed_rows": 12,
+      "mean_positive_classes": 2.1125,
+      "mean_known_negative_classes": 1.35,
+      "mean_unknown_classes": 7.5375,
+      "rows_without_known_negative": 68
+    },
+    "test:3_source": {
+      "mixtures": 80,
+      "source_rows_with_weak_labels": 240,
+      "fully_observed_rows": 4,
+      "mean_positive_classes": 3.1125,
+      "mean_known_negative_classes": 0.4,
+      "mean_unknown_classes": 7.4875,
+      "rows_without_known_negative": 76
+    },
+    "train:2_source": {
+      "mixtures": 80,
+      "source_rows_with_weak_labels": 160,
+      "fully_observed_rows": 12,
+      "mean_positive_classes": 2.0875,
+      "mean_known_negative_classes": 1.35,
+      "mean_unknown_classes": 7.5625,
+      "rows_without_known_negative": 68
+    },
+    "train:3_source": {
+      "mixtures": 80,
+      "source_rows_with_weak_labels": 240,
+      "fully_observed_rows": 6,
+      "mean_positive_classes": 3.1375,
+      "mean_known_negative_classes": 0.6,
+      "mean_unknown_classes": 7.2625,
+      "rows_without_known_negative": 74
+    },
+    "validation:2_source": {
+      "mixtures": 80,
+      "source_rows_with_weak_labels": 160,
+      "fully_observed_rows": 17,
+      "mean_positive_classes": 2.075,
+      "mean_known_negative_classes": 1.9125,
+      "mean_unknown_classes": 7.0125,
+      "rows_without_known_negative": 63
+    },
+    "validation:3_source": {
+      "mixtures": 80,
+      "source_rows_with_weak_labels": 240,
+      "fully_observed_rows": 3,
+      "mean_positive_classes": 3.0875,
+      "mean_known_negative_classes": 0.3,
+      "mean_unknown_classes": 7.6125,
+      "rows_without_known_negative": 77
+    }
+  },
+  "exact_crop_human_verified_positives": 0,
+  "exact_crop_human_verified_negatives": 0,
+  "label_limit": "Source tags and benchmark absences are weak; propagation correctness is not audibility or ground-truth verification.",
+  "audibility_limit": "Stem RMS and time-frequency dominance are acoustic proxies, not blinded human audibility judgements.",
+  "time_frequency_validation_sources": 400
+}

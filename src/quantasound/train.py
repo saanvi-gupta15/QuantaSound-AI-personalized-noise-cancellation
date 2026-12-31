@@ -156,11 +156,17 @@ def run(manifest: Path, taxonomy_path: Path, output_dir: Path, epochs: int = 20,
         max_pos_weight: float | None = None, balanced_sampling: bool = False,
         cache_features: bool = False, pooling: str = "avg",
         mixup_probability: float = 0.0, feature_cache_dir: Path | None = None,
-        evaluate_test: bool = True) -> dict:
+        evaluate_test: bool = True, init_checkpoint: Path | None = None,
+        mixture_sampling_weight: float = 1.0,
+        freeze_batch_norm_stats: bool = False) -> dict:
     if epochs < 1 or batch_size < 1 or learning_rate <= 0:
         raise ValueError("epochs and batch size must be positive, and learning rate must be positive")
     if (pooling == "avg_max" or mixup_probability) and evaluate_test:
         raise ValueError("Experimental pooling/mixup must pass validation before test evaluation")
+    if mixture_sampling_weight <= 0:
+        raise ValueError("mixture_sampling_weight must be positive")
+    if freeze_batch_norm_stats and init_checkpoint is None:
+        raise ValueError("Freezing batch-normalization statistics requires an initial checkpoint")
     seed_everything(seed)
     torch.set_num_threads(min(4, torch.get_num_threads()))
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -198,7 +204,8 @@ def run(manifest: Path, taxonomy_path: Path, output_dir: Path, epochs: int = 20,
     sampler=None
     if balanced_sampling:
         highest=max(positive_counts.values(), default=1)
-        sample_weights=[max((min(4.0,(highest/max(1,positive_counts[class_id]))**0.5)
+        sample_weights=[(mixture_sampling_weight if row.get("synthetic") else 1.0) *
+                        max((min(4.0,(highest/max(1,positive_counts[class_id]))**0.5)
                              for class_id in row["labels"]),default=1.0)
                         for row in train_set.records]
         sampler=WeightedRandomSampler(sample_weights,num_samples=len(train_set),replacement=True)
@@ -209,10 +216,26 @@ def run(manifest: Path, taxonomy_path: Path, output_dir: Path, epochs: int = 20,
                  if test_data is not None else None)
     device=torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model=QuantaSoundCNN(len(taxonomy),pooling=pooling).to(device)
+    parent_sha256=None
+    if init_checkpoint is not None:
+        checkpoint=torch.load(init_checkpoint,map_location="cpu",weights_only=True)
+        if checkpoint.get("class_ids") != train_set.class_ids:
+            raise ValueError("Initial checkpoint class order differs from training taxonomy")
+        if checkpoint.get("pooling", "avg") != pooling:
+            raise ValueError("Initial checkpoint pooling differs from training architecture")
+        if checkpoint.get("pretrained_weights") is not False:
+            raise ValueError("Initial checkpoint must be a documented project-trained model")
+        model.load_state_dict(checkpoint["model_state_dict"])
+        parent_sha256=hashlib.sha256(init_checkpoint.read_bytes()).hexdigest()
     optimizer=torch.optim.Adam(model.parameters(),lr=learning_rate)
     best=float("inf"); best_state=None; best_optimizer_state=None; patience=5; stale=0; history=[]
     for epoch in range(epochs):
         model.train(); losses=[]
+        if freeze_batch_norm_stats:
+            # Keep the source-domain running moments while fine-tuning on mixtures.
+            for module in model.modules():
+                if isinstance(module, nn.modules.batchnorm._BatchNorm):
+                    module.eval()
         for features,targets,observed in train_loader:
             features,targets,observed=features.to(device),targets.to(device),observed.to(device)
             optimizer.zero_grad(set_to_none=True)
@@ -281,12 +304,16 @@ def run(manifest: Path, taxonomy_path: Path, output_dir: Path, epochs: int = 20,
                 "display_names":[r["display_name"] for r in taxonomy],
                 "thresholds":thresholds,"feature_config":{"sample_rate":16000,"duration_s":4.0,
                 "n_fft":1024,"hop_length":256,"n_mels":128},"seed":seed,
-                "initialization":"random","pretrained_weights":False,
+                "initialization":"project_checkpoint_finetune" if init_checkpoint else "random",
+                "pretrained_weights":False,
                 "training_manifest_sha256":__import__("hashlib").sha256(manifest.read_bytes()).hexdigest(),
                 "taxonomy_sha256":__import__("hashlib").sha256(taxonomy_path.read_bytes()).hexdigest(),
                 "max_pos_weight":max_pos_weight,"balanced_sampling":balanced_sampling,
                 "cache_features":cache_features,"pooling":pooling,
                 "mixup_probability":mixup_probability,
+                "parent_checkpoint_sha256":parent_sha256,
+                "mixture_sampling_weight":mixture_sampling_weight,
+                "freeze_batch_norm_stats":freeze_batch_norm_stats,
                 "threshold_selection":threshold_selection},
                output_dir/"quantasound_cnn.pt")
     report={"best_validation_loss":best,"epochs_run":len(history),"history":history,
@@ -295,6 +322,9 @@ def run(manifest: Path, taxonomy_path: Path, output_dir: Path, epochs: int = 20,
             "max_pos_weight":max_pos_weight,"balanced_sampling":balanced_sampling,
             "cache_features":cache_features,"pooling":pooling,
             "mixup_probability":mixup_probability,
+            "parent_checkpoint_sha256":parent_sha256,
+            "mixture_sampling_weight":mixture_sampling_weight,
+            "freeze_batch_norm_stats":freeze_batch_norm_stats,
             "training_positive_counts":positive_counts,"training_observed_counts":observed_counts}
     (output_dir/"training_report.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
     try:
@@ -326,11 +356,15 @@ def main() -> None:
     parser.add_argument("--waveform-mixup-probability",type=float,default=0.0)
     parser.add_argument("--feature-cache-dir",type=Path)
     parser.add_argument("--skip-test-evaluation",action="store_true")
+    parser.add_argument("--init-checkpoint",type=Path)
+    parser.add_argument("--mixture-sampling-weight",type=float,default=1.0)
+    parser.add_argument("--freeze-batchnorm-stats",action="store_true")
     args=parser.parse_args()
     report=run(args.manifest,args.taxonomy,args.output_dir,args.epochs,args.batch_size,
                args.learning_rate,args.seed,args.max_pos_weight,args.balanced_sampling,
                args.cache_features,args.pooling,args.waveform_mixup_probability,
-               args.feature_cache_dir,not args.skip_test_evaluation)
+               args.feature_cache_dir,not args.skip_test_evaluation,
+               args.init_checkpoint,args.mixture_sampling_weight,args.freeze_batchnorm_stats)
     print(json.dumps({k:v for k,v in report.items() if k!="history"},indent=2))
 
 

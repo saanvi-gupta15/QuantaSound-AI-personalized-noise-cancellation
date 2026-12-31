@@ -1,6 +1,7 @@
 """Retune a trained candidate's thresholds on validation only, without retraining."""
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -26,15 +27,23 @@ GRID = np.r_[np.arange(.05, .951, .025), .975, .99, .995, .999]
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--checkpoint", type=Path, default=INPUT)
+    parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--report", type=Path, default=REPORT)
+    parser.add_argument("--manifest", type=Path, default=MANIFEST)
+    parser.add_argument("--cache-dir", type=Path, default=ARTIFACTS / "feature_cache")
+    parser.add_argument("--skip-test-evaluation", action="store_true")
+    args = parser.parse_args()
     torch.set_num_threads(4)
-    model, checkpoint, taxonomy, device = load_model(INPUT, TAXONOMY, "cpu")
-    records = load_manifest(MANIFEST)
-    manifest_digest = hashlib.sha256(MANIFEST.read_bytes()).hexdigest()
+    model, checkpoint, taxonomy, device = load_model(args.checkpoint, TAXONOMY, "cpu")
+    records = load_manifest(args.manifest)
+    manifest_digest = hashlib.sha256(args.manifest.read_bytes()).hexdigest()
     taxonomy_digest = hashlib.sha256(TAXONOMY.read_bytes()).hexdigest()
     loaders = {}
-    for split in ("validation", "test"):
-        source = ManifestAudioDataset(records, load_taxonomy(TAXONOMY), split, MANIFEST.parent)
-        cached = FeatureCacheDataset(source, ARTIFACTS / "feature_cache", split,
+    for split in (("validation",) if args.skip_test_evaluation else ("validation", "test")):
+        source = ManifestAudioDataset(records, load_taxonomy(TAXONOMY), split, args.manifest.parent)
+        cached = FeatureCacheDataset(source, args.cache_dir, split,
                                      manifest_digest, taxonomy_digest)
         loaders[split] = DataLoader(cached, batch_size=32)
     truths, scores, masks = [], [], []
@@ -53,27 +62,29 @@ def main() -> None:
         values = [f1_score(y[known, index], p[known, index] >= value,
                            zero_division=0) for value in GRID]
         thresholds.append(float(GRID[int(np.argmax(values))]))
-    raw = torch.load(INPUT, map_location="cpu", weights_only=True)
+    raw = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
     raw["thresholds"] = thresholds
-    raw["threshold_selection"] = "per-class validation F1 on expanded grid; exploratory after initial test inspection"
+    raw["threshold_selection"] = "per-class isolated validation F1 on expanded grid; exploratory"
     raw["threshold_grid"] = GRID.tolist()
-    raw["parent_checkpoint_sha256"] = hashlib.sha256(INPUT.read_bytes()).hexdigest()
-    torch.save(raw, OUTPUT)
+    raw["threshold_parent_checkpoint_sha256"] = hashlib.sha256(args.checkpoint.read_bytes()).hexdigest()
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    torch.save(raw, args.output)
     tuned = torch.tensor(thresholds)
     report = {
         "decision_scope": "Exploratory threshold revision. The initial test report was inspected before this revision; another independent test is required for an unbiased release estimate.",
         "weights_changed": False,
-        "parent_checkpoint_sha256": raw["parent_checkpoint_sha256"],
-        "checkpoint_sha256": hashlib.sha256(OUTPUT.read_bytes()).hexdigest(),
+        "parent_checkpoint_sha256": raw["threshold_parent_checkpoint_sha256"],
+        "checkpoint_sha256": hashlib.sha256(args.output.read_bytes()).hexdigest(),
         "thresholds_by_class": {row["display_name"]: value for row, value in zip(taxonomy, thresholds)},
         "validation": evaluate(model, loaders["validation"], tuned, device),
-        "test_exploratory": evaluate(model, loaders["test"], tuned, device),
     }
-    REPORT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({"checkpoint": str(OUTPUT),
+    if not args.skip_test_evaluation:
+        report["test_exploratory"] = evaluate(model, loaders["test"], tuned, device)
+    args.report.parent.mkdir(parents=True, exist_ok=True)
+    args.report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({"checkpoint": str(args.output),
                       "validation_micro_f1": report["validation"]["micro_f1"],
-                      "test_micro_f1_exploratory": report["test_exploratory"]["micro_f1"],
-                      "test_map_exploratory": report["test_exploratory"]["mean_average_precision"]}, indent=2))
+                      "test_micro_f1_exploratory": report.get("test_exploratory", {}).get("micro_f1")}, indent=2))
 
 
 if __name__ == "__main__":
